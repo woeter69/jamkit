@@ -1,0 +1,12 @@
+.DS_Store
+.env
+*.key
+*.p8
+*.pem
+*.mobileprovision
+build/
+.gradle/
+.swiftpm/
+DerivedData/
+
+.git-data/

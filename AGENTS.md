@@ -1,0 +1,3 @@
+# Project instructions
+
+This repository currently defines the intended product and architecture. Do not infer that described features exist. Before implementation, inspect the repository, installed toolchains, official platform APIs, and current Apple Music terms. Keep implementation in small verified stages. Use Go, Swift, Kotlin, native UI, gRPC, Protocol Buffers, PostgreSQL, pgx, and explicit SQL. Keep active room state in memory. Do not introduce JavaScript, Node.js, an ORM, Redis, Kubernetes, or QUIC in the initial implementation. Benchmark before optimization. Never claim a platform build, MusicKit behavior, or benchmark result without evidence. Document significant design changes in docs/adr.
