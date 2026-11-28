@@ -2,7 +2,7 @@
 
 **Different devices. Same beat.**
 
-appljamkit is a proposed native collaborative listening platform for Apple Music and independent demo audio. This repository is a **project definition only**. It contains no running server, mobile app, generated protocol code, or verified MusicKit integration.
+appljamkit is a proposed native collaborative listening platform for Apple Music and independent demo audio. The repository now contains a Go room actor with a bounded shared queue and server-enforced permissions, clock estimator, versioned playback timeline, headless demonstrations, a standalone TLS gRPC server with JWT verification, shared Protocol Buffers, and an initial PostgreSQL schema. It does not yet contain a mobile app or verified MusicKit integration.
 
 ## Product goal
 
@@ -31,9 +31,10 @@ No JavaScript, TypeScript, Node.js, React, React Native, Electron, Flutter, prim
 - [Native clients](docs/clients.md)
 - [MusicKit limits](docs/musickit-limitations.md)
 - [Development plan](docs/development.md)
+- [Current implementation status](docs/status.md)
 - [Benchmarks and acceptance](docs/benchmarks.md)
 - [Decisions](docs/adr/README.md)
 
 ## Status
 
-Planning. No performance target is a measured result. No Apple Music permission or technical capability is assumed. Implementation starts only after this definition is reviewed.
+Early implementation. Run `cd backend && go run ./cmd/simulator` for a deterministic three-participant virtual schedule. Run `go run ./cmd/simulator -network` for three TLS loopback gRPC clients with independent simulated wall clocks, clock probes, a shared queue item, preparation, readiness, scheduled start, Go timer dispatch, a synthetic drift assessment, and a reconnect snapshot. Run `go test ./cmd/participant -run TestThreeSeparateProcessesSynchronize -v` for a separate-process server and three headless clients. These are control-plane demonstrations, not audio synchronization measurements or performance benchmarks. No performance target is a measured result. No Apple Music synchronization permission is assumed.

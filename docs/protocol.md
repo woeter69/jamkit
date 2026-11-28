@@ -4,6 +4,8 @@
 
 `JamService` exposes unary `CreateRoom`, `JoinRoom`, and `GetRoomState`, plus bidirectional streaming `Connect`. Shared versioned Protocol Buffers define the service and event envelopes. Buf will lint, check breaking changes, and generate Go, Swift, and Kotlin code with native plugins.
 
+The first Go implementation includes a demo gRPC server, a standalone JWT-verified TLS server, and generated Go stubs. Demo identity comes from `x-demo-user` metadata plus one shared bearer token; the runnable demo uses an ephemeral certificate and TLS on loopback, but that shared token does not prevent impersonation. The standalone server derives identity from a verified Ed25519 JWT subject and ignores `x-demo-user`. Integration tests cover invitation checks, queue addition, preparation, readiness, a common scheduled timestamp, the `Playing` transition, a targeted drift assessment, a clean reconnect, TLS authentication, and graceful shutdown. A reconnect receives a full room snapshot containing queue and playback state. Retained event replay, interrupted connection takeover, account login, and exponential backoff remain unimplemented.
+
 ## Envelope fields
 
 Client events carry request ID, authenticated session identity, expected state version where mutation requires it, and oneof payload. Server events carry room event sequence, resulting state version, server timestamp, and oneof payload. Message types cover hello/reconnect, snapshot, presence, queue mutation and snapshot, prepare, readiness, scheduled play, playback state, clock probe/reply, drift report, host transfer, permissions, leave/end, heartbeat, and structured error.

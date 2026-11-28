@@ -4,6 +4,8 @@ PostgreSQL stores durable user accounts, preferences, persistent playlists and p
 
 Use versioned SQL migrations, explicit SQL in `backend/queries`, pgx connections, and sqlc-generated query methods. Account, credential, device, and playlist mutations commit before success is returned. Noncritical history uses bounded asynchronous workers with documented drop or retry behavior; history queue overflow must not slow playback. Do not use an ORM or query PostgreSQL for every tick.
 
+The initial migration and queries now generate `backend/internal/storage/db` with sqlc v1.31.1. `storage.Open` creates and pings a pgx pool. A PostgreSQL integration test creates its own schema, applies the migration, commits a user and preferences, and reads the user through a separate connection. The test requires `JAMKIT_TEST_DATABASE_URL`; CI provisions an ephemeral PostgreSQL service. Active room state remains in memory, and the runtime server is not yet wired to this store.
+
 ## Draft entities
 
 | Entity | Key fields | Durability |

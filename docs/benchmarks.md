@@ -1,5 +1,24 @@
 # Performance and validation plan
 
+## Current measurement status
+
+An initial room-actor microbenchmark has been recorded below. No gRPC capacity or audio timing measurement has been recorded yet. The TLS loopback demo reports one run's Go timer dispatch and virtual clock estimates; those values are diagnostics for that run, not a capacity or audio synchronization claim.
+
+### Room-actor baseline, 2026-11-28
+
+Command, from `backend/`: `go test ./internal/room -run '^$' -bench '^BenchmarkRoom' -benchmem -benchtime=1s -count=3`. [Raw output](../benchmarks/room-actor-2026-11-28.txt). Host: Linux 6.18.53, Go 1.26.7, amd64, Intel Core i7-13620H, 16 logical CPUs, 15 GiB RAM. These were three local runs per workload on an otherwise normally used development machine, without CPU pinning or a controlled power profile.
+
+`State` sends a sequential state-read command to an actor with one participant and an empty queue. `Queue fan-out` sends sequential move mutations on a one-item queue with 1, 8, or 32 participants. Every participant event is consumed before the next mutation. The benchmark percentiles include client channel submission, actor work, response wait, and, for fan-out, reading all participant channels. They do not isolate server event-processing time or include protobuf, gRPC, TLS, a network, or audio.
+
+| Workload | ns/op across 3 runs | p50 ns | p95 ns | p99 ns | B/op | allocs/op |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| State, 1 participant | 1,920–2,166 | 1,688–1,823 | 3,525–4,201 | 7,280–8,443 | 416 | 3 |
+| Queue fan-out, 1 participant | 3,034–3,096 | 2,513–2,683 | 6,311–6,466 | 10,395–10,694 | 631 | 6 |
+| Queue fan-out, 8 participants | 3,664–4,285 | 2,918–3,583 | 7,725–8,361 | 11,698–13,173 | 743 | 6 |
+| Queue fan-out, 32 participants | 6,671–6,944 | 5,888–6,037 | 10,225–10,839 | 13,518–16,532 | 1,126 | 6 |
+
+This is a baseline for later changes to the room actor. It cannot validate the p99 server target or a concurrent-connection target. CPU utilization, RSS, GC pauses, and network fan-out latency still need a controlled load run.
+
 These are targets, not measurements: server event processing p99 below 1 ms under a defined workload; 10,000 concurrent connections per instance as a scaling target; typical control payload below 256 bytes before transport overhead; favorable LAN clock error below 5 ms; controlled LAN test-audio alignment below 10 ms; controlled remote test-audio alignment below 50 ms.
 
 ## Required measurements

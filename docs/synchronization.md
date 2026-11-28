@@ -23,6 +23,8 @@ Expected position at server time `t` is `base_position + max(0, t - reference_ti
 
 Initial experimental bands: below 50 ms ignore; 50–150 ms observe; 150–500 ms correct only after persistence and if provider supports it; above 500 ms consider seeking. Apply hysteresis, cooldown, and correction budgets to avoid oscillation. Never manipulate protected audio or assume playback rate control. Expose uncertainty and unsupported correction capability in diagnostics.
 
+The Go room actor now emits a versioned `Playing` state at the scheduled deadline. Its drift policy compares a participant's reported position with the server timeline, rejects stale versions, and returns `Ignore`, `Observe`, or `SuggestSeek`. Medium drift requires three same-direction reports; suggestions have a five-second cooldown and require seek capability with at most 50 ms reported clock uncertainty. The server does not perform a seek. These thresholds and provider-reported positions have not been validated against audible output.
+
 ## Failure cases
 
 Buffering, provider failure, unavailable catalog track, suspend, lost packets, late event, and host disconnect produce explicit state transitions. Host migration follows deterministic server rules, with an audit event. Failed participants may become unsynchronized without blocking others. Reconnection invalidates uncertain schedules and fetches a fresh timeline as needed.
