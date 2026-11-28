@@ -1,0 +1,21 @@
+Command: cd backend && go test ./internal/room -run '^$' -bench '^BenchmarkRoom' -benchmem -benchtime=1s -count=3
+Host: Linux 6.18.53, Go 1.26.7, Intel Core i7-13620H, 16 logical CPUs, 15 GiB RAM
+
+goos: linux
+goarch: amd64
+pkg: appljamkit/backend/internal/room
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkRoomState-16          	  525837	      2166 ns/op	      1823 p50-ns/op	      4201 p95-ns/op	      8443 p99-ns/op	     416 B/op	       3 allocs/op
+BenchmarkRoomState-16          	  954904	      2056 ns/op	      1751 p50-ns/op	      3866 p95-ns/op	      7853 p99-ns/op	     416 B/op	       3 allocs/op
+BenchmarkRoomState-16          	 1000000	      1920 ns/op	      1688 p50-ns/op	      3525 p95-ns/op	      7280 p99-ns/op	     416 B/op	       3 allocs/op
+BenchmarkRoomQueueFanout/1_participants-16         	  770163	      3071 ns/op	      2683 p50-ns/op	      6311 p95-ns/op	     10395 p99-ns/op	     631 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/1_participants-16         	  635947	      3034 ns/op	      2513 p50-ns/op	      6353 p95-ns/op	     10596 p99-ns/op	     631 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/1_participants-16         	  740800	      3096 ns/op	      2629 p50-ns/op	      6466 p95-ns/op	     10694 p99-ns/op	     631 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/8_participants-16         	  532564	      3664 ns/op	      2918 p50-ns/op	      7725 p95-ns/op	     11698 p99-ns/op	     743 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/8_participants-16         	  449866	      3938 ns/op	      3209 p50-ns/op	      7881 p95-ns/op	     11837 p99-ns/op	     743 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/8_participants-16         	  398989	      4285 ns/op	      3583 p50-ns/op	      8361 p95-ns/op	     13173 p99-ns/op	     743 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/32_participants-16        	  169668	      6944 ns/op	      6037 p50-ns/op	     10839 p95-ns/op	     16532 p99-ns/op	    1126 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/32_participants-16        	  188970	      6770 ns/op	      5947 p50-ns/op	     10575 p95-ns/op	     13743 p99-ns/op	    1126 B/op	       6 allocs/op
+BenchmarkRoomQueueFanout/32_participants-16        	  176791	      6671 ns/op	      5888 p50-ns/op	     10225 p95-ns/op	     13518 p99-ns/op	    1126 B/op	       6 allocs/op
+PASS
+ok  appljamkit/backend/internal/room 23.747s
