@@ -1,0 +1,63 @@
+syntax = "proto3";
+package appljamkit.v1;
+option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
+
+import "appljamkit/v1/clock.proto";
+import "appljamkit/v1/playback.proto";
+import "appljamkit/v1/queue.proto";
+
+message ConnectHello { string room_id = 1; string participant_id = 2; uint64 last_seen_sequence = 3; }
+message LeaveRoom { string reason = 1; }
+message Heartbeat { int64 client_unix_nanos = 1; }
+message HostTransfer { string new_host_id = 1; }
+message PermissionChange { bool collaborative_playback = 1; }
+
+message RoomState {
+  string room_id = 1;
+  string host_id = 2;
+  repeated string participant_ids = 3;
+  QueueState queue = 4;
+  PlaybackState playback = 5;
+  uint64 state_version = 6;
+  uint64 last_sequence = 7;
+  bool collaborative_playback = 8;
+  int64 last_activity_unix_nanos = 9;
+}
+
+message ClientEvent {
+  string request_id = 1;
+  uint64 expected_state_version = 2;
+  oneof payload {
+    ConnectHello hello = 3;
+    LeaveRoom leave = 4;
+    Heartbeat heartbeat = 5;
+    ClockProbe clock_probe = 6;
+    PlayRequest play = 7;
+    Readiness readiness = 8;
+    DriftReport drift = 9;
+    QueueMutation queue = 10;
+    HostTransfer host_transfer = 11;
+    PermissionChange permission_change = 12;
+  }
+}
+
+message Presence { string participant_id = 1; bool joined = 2; bool host = 3; }
+message RoomError { string code = 1; string message = 2; string request_id = 3; }
+message ServerEvent {
+  uint64 sequence = 1;
+  uint64 state_version = 2;
+  int64 server_unix_nanos = 3;
+  oneof payload {
+    Presence presence = 4;
+    TrackPrepare prepare = 5;
+    PlaybackSchedule schedule = 6;
+    QueueState queue = 7;
+    ClockReply clock_reply = 8;
+    RoomError error = 9;
+    Heartbeat heartbeat = 10;
+    HostTransfer host_transfer = 11;
+    RoomState snapshot = 12;
+    PlaybackState playback_state = 13;
+    DriftAssessment drift_assessment = 14;
+  }
+}

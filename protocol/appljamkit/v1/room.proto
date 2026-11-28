@@ -1,0 +1,18 @@
+syntax = "proto3";
+package appljamkit.v1;
+option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
+
+import "appljamkit/v1/events.proto";
+
+service JamService {
+  rpc CreateRoom(CreateRoomRequest) returns (CreateRoomResponse);
+  rpc JoinRoom(JoinRoomRequest) returns (JoinRoomResponse);
+  rpc Connect(stream ClientEvent) returns (stream ServerEvent);
+  rpc GetRoomState(GetRoomStateRequest) returns (RoomState);
+}
+
+message CreateRoomRequest { string name = 1; bool collaborative_playback = 2; }
+message CreateRoomResponse { string room_id = 1; string invite_code = 2; int64 invite_expires_unix_nanos = 3; }
+message JoinRoomRequest { string invite_code = 1; }
+message JoinRoomResponse { string room_id = 1; string participant_id = 2; }
+message GetRoomStateRequest { string room_id = 1; }

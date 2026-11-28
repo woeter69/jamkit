@@ -1,0 +1,20 @@
+syntax = "proto3";
+package appljamkit.v1;
+option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
+
+message ClockProbe {
+  int64 client_send_unix_nanos = 1;
+}
+
+message ClockReply {
+  int64 client_send_unix_nanos = 1;
+  int64 server_receive_unix_nanos = 2;
+  int64 server_send_unix_nanos = 3;
+}
+
+message ClockMeasurement {
+  int64 round_trip_nanos = 1;
+  int64 offset_nanos = 2;
+  int64 uncertainty_nanos = 3;
+  int64 jitter_nanos = 4;
+}

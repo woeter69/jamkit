@@ -10,3 +10,4 @@ build/
 DerivedData/
 
 .git-data/
+.tooling/

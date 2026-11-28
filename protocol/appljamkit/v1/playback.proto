@@ -1,0 +1,48 @@
+syntax = "proto3";
+package appljamkit.v1;
+option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
+
+enum PlaybackStatus {
+  PLAYBACK_STATUS_UNSPECIFIED = 0;
+  PLAYBACK_STATUS_IDLE = 1;
+  PLAYBACK_STATUS_PREPARING = 2;
+  PLAYBACK_STATUS_SCHEDULED = 3;
+  PLAYBACK_STATUS_PLAYING = 4;
+  PLAYBACK_STATUS_PAUSED = 5;
+  PLAYBACK_STATUS_BUFFERING = 6;
+}
+
+message PlaybackState {
+  string track_id = 1;
+  int64 position_millis = 2;
+  PlaybackStatus status = 3;
+  int64 reference_server_unix_nanos = 4;
+  int64 scheduled_start_unix_nanos = 5;
+  uint64 state_version = 6;
+}
+
+message PlayRequest { string track_id = 1; }
+message TrackPrepare { string track_id = 1; uint64 generation = 2; }
+message Readiness { uint64 generation = 1; bool ready = 2; int64 preparation_millis = 3; string failure = 4; }
+message PlaybackSchedule { PlaybackState state = 1; uint64 generation = 2; }
+message DriftReport {
+  int64 reported_position_millis = 1;
+  int64 observed_server_unix_nanos = 2;
+  uint64 playback_state_version = 3;
+  bool can_seek = 4;
+  int64 clock_uncertainty_nanos = 5;
+}
+
+enum DriftAction {
+  DRIFT_ACTION_UNSPECIFIED = 0;
+  DRIFT_ACTION_IGNORE = 1;
+  DRIFT_ACTION_OBSERVE = 2;
+  DRIFT_ACTION_SUGGEST_SEEK = 3;
+}
+
+message DriftAssessment {
+  int64 drift_millis = 1;
+  int64 expected_position_millis = 2;
+  DriftAction action = 3;
+  uint64 correction_count = 4;
+}
