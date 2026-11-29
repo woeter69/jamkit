@@ -18,8 +18,27 @@ export JAMKIT_SWIFT_FIXTURE="$repo_dir/.tooling/jamkit-swift-fixture"
 export JAMKIT_SWIFT_NETWORK_FIXTURE="$repo_dir/.tooling/jamkit-client-fixture"
 export JAMKIT_SWIFT_SERVER="$repo_dir/.tooling/jamkit-swift-server"
 export JAMKIT_SWIFT_DEVCREDENTIALS="$repo_dir/.tooling/jamkit-devcredentials"
+report=""
+expect_report=false
+for argument in "$@"; do
+    if "$expect_report"; then
+        report="$argument"
+        expect_report=false
+    elif [ "$argument" = --xunit-output ]; then
+        expect_report=true
+    else
+        case "$argument" in --xunit-output=*) report=${argument#--xunit-output=} ;; esac
+    fi
+done
+if [ -z "$report" ]; then
+    report="$repo_dir/apple/.build/swift-tests.xml"
+    set -- --xunit-output "$report" "$@"
+fi
+# Do not let an old passing report stand in for an aborted or missing new run.
+rm -f -- "$report"
 if [ -n "${JAMKIT_SWIFT_BUILD_SYSTEM:-}" ]; then
     swift test --build-system "$JAMKIT_SWIFT_BUILD_SYSTEM" --cache-path "$repo_dir/.tooling/swift-cache" --config-path "$repo_dir/.tooling/swift-config" --security-path "$repo_dir/.tooling/swift-security" --package-path "$repo_dir/apple" --jobs 2 --disable-swift-testing --parallel --num-workers 2 "$@"
 else
     swift test --cache-path "$repo_dir/.tooling/swift-cache" --config-path "$repo_dir/.tooling/swift-config" --security-path "$repo_dir/.tooling/swift-security" --package-path "$repo_dir/apple" --jobs 2 --disable-swift-testing --parallel --num-workers 2 "$@"
 fi
+swift "$repo_dir/scripts/check-swift-tests.swift" "$report" 1

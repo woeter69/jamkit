@@ -6,10 +6,14 @@ import FoundationXML
 final class TestReport: NSObject, XMLParserDelegate {
     var cases = 0
     var invalid = false
+    var depth = 0
+    var complete = false
     func parser(
         _ parser: XMLParser, didStartElement name: String, namespaceURI: String?,
         qualifiedName: String?, attributes: [String: String]
     ) {
+        if depth == 0, !["testsuites", "testsuite"].contains(name) { invalid = true }
+        depth += 1
         if name == "testcase" { cases += 1 }
         if ["failure", "error", "skipped"].contains(name) { invalid = true }
         if name == "testsuite" || name == "testsuites" {
@@ -17,6 +21,12 @@ final class TestReport: NSObject, XMLParserDelegate {
                 if let value = attributes[key], Int(value) != 0 { invalid = true }
             }
         }
+    }
+    func parser(
+        _ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?
+    ) {
+        depth -= 1
+        if depth == 0 { complete = true }
     }
 }
 
@@ -29,7 +39,7 @@ else {
 }
 let report = TestReport()
 parser.delegate = report
-guard parser.parse(), !report.invalid, report.cases >= minimum else {
+guard parser.parse(), report.complete, report.depth == 0, !report.invalid, report.cases >= minimum else {
     FileHandle.standardError.write(
         Data("XCTest report rejected: \(report.cases) cases; failure, skip, truncation or missing coverage\n".utf8))
     exit(1)
