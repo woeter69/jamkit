@@ -31,6 +31,8 @@ jobs:
       CC: clang
     steps:
       - uses: actions/checkout@v4
+      - name: Trust checked-out workspace in the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/setup-go@v5
         with:
           go-version-file: backend/go.mod
@@ -42,7 +44,8 @@ jobs:
       - name: Check generated Swift contracts
         run: |
           ./scripts/generate-swift-proto.sh
-          test -z "$(git status --porcelain -- apple/Sources/JamkitProtocol apple/Package.resolved)"
+          generated_status=$(git status --porcelain -- apple/Sources/JamkitProtocol apple/Package.resolved)
+          test -z "$generated_status"
       - name: Test Go wire fixture
         working-directory: backend
         run: |
