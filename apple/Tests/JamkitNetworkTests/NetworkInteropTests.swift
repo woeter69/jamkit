@@ -269,7 +269,7 @@ final class NetworkInteropTests: XCTestCase, @unchecked Sendable {
                 // timeout budget; other Unavailable errors must still fail.
                 let canceledReset =
                     error.code == .unavailable
-                    && error.message.contains("RST_STREAM") && error.message.contains("CANCEL")
+                    && error.message == "Stream unexpectedly closed: received RST_STREAM frame (0x8: cancel)."
                 XCTAssertTrue(error.code == .deadlineExceeded || canceledReset, "Unexpected deadline error: \(error)")
             }
             var create = Appljamkit_V1_CreateRoomRequest()
