@@ -291,7 +291,7 @@
             }
             phase("construct")
             let clock = AudioTestClock()
-            let driver = try AVEngineDemoDriver(nowNanos: { clock.now() }, offline: true)
+            let driver = try AVEngineDemoDriver(nowNanos: { clock.now() }, offline: true, diagnostics: true)
             let provider = AppleDemoAudioProvider(
                 driver: driver, nowNanos: { clock.now() }, hostNow: { AVAudioTime.hostTime(forSeconds: 1) })
             addTeardownBlock { await provider.close() }

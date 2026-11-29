@@ -57,7 +57,7 @@ jobs:
         if: failure()
         timeout-minutes: 3
         run: |
-          xcrun lldb --batch -o "settings set target.process.stop-on-exec false" -o run -o "thread backtrace all" -- apple/.build/debug/JamkitPackageTests.xctest/Contents/MacOS/JamkitPackageTests JamkitAudioTests.AVEngineDemoDriverTests/testPublicProviderPreparesAndCancelsARealOfflineSchedule 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-crash.txt"
+          xcrun lldb --batch -o "settings set target.process.stop-on-exec false" -o run -o "thread backtrace all" -- "$(xcrun --find xctest)" -XCTest JamkitAudioTests.AVEngineDemoDriverTests/testPublicProviderPreparesAndCancelsARealOfflineSchedule apple/.build/debug/JamkitPackageTests.xctest 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-crash.txt"
       - name: Build release library with the macOS SDK
         run: swift build --package-path apple --configuration release --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-release.txt"
       - name: Build release audio library with the macOS SDK
