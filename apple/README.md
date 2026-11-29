@@ -6,7 +6,7 @@ This Swift package provides generated shared contracts and ordered room-state va
 - `JamkitNetwork`: a scoped TLS 1.3 POSIX transport, per-call memory credentials, bounded protobuf codecs and typed room/library RPC wrappers, plus an actor-owned room session with bounded retry, command outcomes, managed clock sampling and a demo playback controller.
 - `JamkitCore`: a value-type room replica with transactional validation, explicit recovery completion, unsigned sequence/version checks, clock/session fencing, playback bounds, generation handling, command stamping, a bounded event decoder, a bounded elapsed-clock estimator, an injectable elapsed clock, playback timeline math and a main-actor audio-provider contract.
 
-The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. These are deployment declarations; Apple SDK builds have not been verified. There is no SwiftUI application target, native audio provider, native Apple networking adapter, Keychain adapter or MusicKit implementation yet.
+The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. There is no SwiftUI application target, native audio provider, native Apple networking adapter, Keychain adapter or MusicKit implementation yet.
 
 ## Generate and test
 
@@ -25,9 +25,9 @@ The test script builds a bounded Go binary-wire fixture, an ephemeral loopback G
 
 ## Validation boundary
 
-The [Linux foundation record](../docs/validation/2026-11-29-swift-foundation.md) lists toolchains, checks and remaining work. On this Arch-based development host, the official Ubuntu toolchain uses local compatibility libraries and `JAMKIT_SWIFT_BUILD_SYSTEM=native`; this is a host workaround for linker environment propagation, not an Apple platform check. The native backend is deprecated in Swift 6.4. CI is configured to use the official Swift Ubuntu container and its default backend, but the new workflow has not run on GitHub.
+The [Linux foundation record](../docs/validation/2026-11-29-swift-foundation.md) lists toolchains, checks and remaining work. On this Arch-based development host, the official Ubuntu toolchain uses local compatibility libraries and `JAMKIT_SWIFT_BUILD_SYSTEM=native`; this is a host workaround for linker environment propagation, not an Apple platform check. The native backend is deprecated in Swift 6.4. CI uses the official Swift Ubuntu container and its default backend; a separate macOS 15/Xcode 26.3 job checks Apple SDK library builds. See the publication record for the exact tested revisions, reports and remaining gates.
 
-Native UI, AVAudioEngine scheduling, system audio/lifecycle behavior, secure credential storage, native Apple networking validation, native clock/provider integration, Apple SDK compilation and device audio measurements remain required. Distributed Apple Music playback stays behind the [policy and capability gate](../docs/musickit-limitations.md).
+Native UI, AVAudioEngine scheduling, system audio/lifecycle behavior, secure credential storage, native Apple networking validation, native clock/provider integration, iOS builds and device audio measurements remain required. Library-only SDK checks do not validate those features. Distributed Apple Music playback stays behind the [policy and capability gate](../docs/musickit-limitations.md).
 
 
 ## Network ownership and errors

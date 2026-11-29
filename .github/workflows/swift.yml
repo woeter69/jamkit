@@ -54,11 +54,14 @@ jobs:
       - name: Lint handwritten Swift
         run: swift format lint --strict --configuration apple/.swift-format apple/Package.swift apple/Sources/JamkitCore/*.swift apple/Sources/JamkitNetwork/*.swift apple/Tests/JamkitCoreTests/*.swift apple/Tests/JamkitNetworkTests/*.swift
       - name: Test Swift foundation, binary and TLS interoperability
-        run: ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
+        run: |
+          ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
+          test -s "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
       - name: Retain test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: swift-foundation-tests
-          if-no-files-found: ignore
+          if-no-files-found: error
+          include-hidden-files: true
           path: apple/.build/swift-tests*.xml

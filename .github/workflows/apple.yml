@@ -46,7 +46,9 @@ jobs:
         working-directory: backend
         run: go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
       - name: Test Swift libraries with the macOS SDK
-        run: ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-tests.txt"
+        run: |
+          ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-tests.txt"
+          test -s "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml"
       - name: Build release library with the macOS SDK
         run: swift build --package-path apple --configuration release --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-release.txt"
       - name: Retain SDK validation reports
@@ -54,7 +56,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apple-sdk-validation
-          if-no-files-found: ignore
+          if-no-files-found: error
+          include-hidden-files: true
           path: |
             apple/.build/swift-tests-macos*.xml
             ${{ runner.temp }}/jamkit-apple-*.txt
