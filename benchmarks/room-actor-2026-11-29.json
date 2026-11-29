@@ -1,0 +1,151 @@
+{
+  "implementation_commit": "560aaf8c6f11fc73363c03a96ae0e5af3338e361",
+  "command": "cd backend && go test ./internal/room -run '^$' -bench '^BenchmarkRoom' -benchmem -benchtime=1s -count=3",
+  "os": "Linux 7.3.6-3-cachyos x86_64",
+  "go": "go1.27.4-X:nodwarf5 linux/amd64",
+  "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+  "logical_cpus": 12,
+  "physical_cores": 6,
+  "memory_kib": 14147944,
+  "gomaxprocs_reported": 12,
+  "cpu_pinning": false,
+  "controlled_power_profile": false,
+  "cgroup_quota_files_visible": false,
+  "scope": "sequential client/actor round trips; fan-out drains participant channels; no gRPC/TLS/network/audio",
+  "raw_sha256": "08fcb44defe36e7b1ffbe8a949b9d1de10d05e10949dd63fd8b57f3ee3c42c60",
+  "source_sha256": {
+    "backend/internal/room/completion_test.go": "062ea7a8f4fcb7a8f85a38ba1a5ee48273cce53f6bff3abd6d8b11b7ad1fa6f6",
+    "backend/internal/room/lifecycle_test.go": "6586d69f2fb256d1de61bff28481d2a27eb72d870cd52249f5973cd08aea1790",
+    "backend/internal/room/room.go": "466ce08c0857163ebfb813f6e6d4d471e4c07b4304039d417aa6d1386d065614",
+    "backend/internal/room/room_bench_test.go": "8e2af7c1ceec20a213cab6c37cd760e77107792a403761f5af071d3fab4a5434",
+    "backend/internal/room/room_test.go": "e3ca6d754c9220f40077397798edb1565e7fd580af4677abee5baf45c314c018",
+    "backend/internal/room/selection.go": "085a9e8a4a691ba37247fe3222d179b2f17a1b24d00069504c5798ac89189607",
+    "backend/internal/room/session.go": "733bb3d6a8a6d5bcd3f333a7f115c840d55ffd097231ca5daf0a1d1c180b5a47",
+    "backend/internal/queue/queue.go": "9d38c263019d233c5b74be1c3a4a849321e14946a5e7d6c62434e2fd443f903d",
+    "backend/internal/queue/queue_test.go": "33a6ce1e4f3e6d804d861d2f940cb11b2112f8eba86cb1ec2e302ce9b697fde1",
+    "backend/go.mod": "72aa5e0bee588c91de587606d04b5b07b6b4a27b3d97153c408276f1744e5b09",
+    "backend/go.sum": "2d67db258de1f26ff843417de0749f144733c6d1c4a9f1f2d8cb643fed4c4e13"
+  },
+  "runs": [
+    {
+      "benchmark": "BenchmarkRoomState-12",
+      "iterations": 1000000,
+      "ns_per_op": 1037.0,
+      "p50_nanos": 842.0,
+      "p95_nanos": 1523.0,
+      "p99_nanos": 3025.0,
+      "bytes_per_op": 544,
+      "allocations_per_op": 3
+    },
+    {
+      "benchmark": "BenchmarkRoomState-12",
+      "iterations": 1000000,
+      "ns_per_op": 1043.0,
+      "p50_nanos": 851.0,
+      "p95_nanos": 1523.0,
+      "p99_nanos": 3036.0,
+      "bytes_per_op": 544,
+      "allocations_per_op": 3
+    },
+    {
+      "benchmark": "BenchmarkRoomState-12",
+      "iterations": 1000000,
+      "ns_per_op": 1047.0,
+      "p50_nanos": 852.0,
+      "p95_nanos": 1543.0,
+      "p99_nanos": 3036.0,
+      "bytes_per_op": 544,
+      "allocations_per_op": 3
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/1_participants-12",
+      "iterations": 634860,
+      "ns_per_op": 1899.0,
+      "p50_nanos": 1543.0,
+      "p95_nanos": 3277.0,
+      "p99_nanos": 5150.0,
+      "bytes_per_op": 904,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/1_participants-12",
+      "iterations": 581078,
+      "ns_per_op": 1905.0,
+      "p50_nanos": 1552.0,
+      "p95_nanos": 3286.0,
+      "p99_nanos": 5190.0,
+      "bytes_per_op": 904,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/1_participants-12",
+      "iterations": 617985,
+      "ns_per_op": 1890.0,
+      "p50_nanos": 1543.0,
+      "p95_nanos": 3236.0,
+      "p99_nanos": 5099.0,
+      "bytes_per_op": 904,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/8_participants-12",
+      "iterations": 393048,
+      "ns_per_op": 2921.0,
+      "p50_nanos": 2335.0,
+      "p95_nanos": 4789.0,
+      "p99_nanos": 7384.0,
+      "bytes_per_op": 1128,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/8_participants-12",
+      "iterations": 371565,
+      "ns_per_op": 2941.0,
+      "p50_nanos": 2344.0,
+      "p95_nanos": 4999.0,
+      "p99_nanos": 7494.0,
+      "bytes_per_op": 1128,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/8_participants-12",
+      "iterations": 378225,
+      "ns_per_op": 2965.0,
+      "p50_nanos": 2355.0,
+      "p95_nanos": 5030.0,
+      "p99_nanos": 7785.0,
+      "bytes_per_op": 1128,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/32_participants-12",
+      "iterations": 132996,
+      "ns_per_op": 9038.0,
+      "p50_nanos": 8536.0,
+      "p95_nanos": 12603.0,
+      "p99_nanos": 16631.0,
+      "bytes_per_op": 1896,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/32_participants-12",
+      "iterations": 127255,
+      "ns_per_op": 9170.0,
+      "p50_nanos": 8636.0,
+      "p95_nanos": 13095.0,
+      "p99_nanos": 17042.0,
+      "bytes_per_op": 1896,
+      "allocations_per_op": 8
+    },
+    {
+      "benchmark": "BenchmarkRoomQueueFanout/32_participants-12",
+      "iterations": 129950,
+      "ns_per_op": 8947.0,
+      "p50_nanos": 8376.0,
+      "p95_nanos": 13094.0,
+      "p99_nanos": 16641.0,
+      "bytes_per_op": 1896,
+      "allocations_per_op": 8
+    }
+  ]
+}

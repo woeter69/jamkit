@@ -1,0 +1,18 @@
+goos: linux
+goarch: amd64
+pkg: appljamkit/backend/internal/room
+cpu: AMD Ryzen 5 5600H with Radeon Graphics         
+BenchmarkRoomState-12          	 1000000	      1037 ns/op	       842.0 p50-ns/op	      1523 p95-ns/op	      3025 p99-ns/op	     544 B/op	       3 allocs/op
+BenchmarkRoomState-12          	 1000000	      1043 ns/op	       851.0 p50-ns/op	      1523 p95-ns/op	      3036 p99-ns/op	     544 B/op	       3 allocs/op
+BenchmarkRoomState-12          	 1000000	      1047 ns/op	       852.0 p50-ns/op	      1543 p95-ns/op	      3036 p99-ns/op	     544 B/op	       3 allocs/op
+BenchmarkRoomQueueFanout/1_participants-12         	  634860	      1899 ns/op	      1543 p50-ns/op	      3277 p95-ns/op	      5150 p99-ns/op	     904 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/1_participants-12         	  581078	      1905 ns/op	      1552 p50-ns/op	      3286 p95-ns/op	      5190 p99-ns/op	     904 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/1_participants-12         	  617985	      1890 ns/op	      1543 p50-ns/op	      3236 p95-ns/op	      5099 p99-ns/op	     904 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/8_participants-12         	  393048	      2921 ns/op	      2335 p50-ns/op	      4789 p95-ns/op	      7384 p99-ns/op	    1128 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/8_participants-12         	  371565	      2941 ns/op	      2344 p50-ns/op	      4999 p95-ns/op	      7494 p99-ns/op	    1128 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/8_participants-12         	  378225	      2965 ns/op	      2355 p50-ns/op	      5030 p95-ns/op	      7785 p99-ns/op	    1128 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/32_participants-12        	  132996	      9038 ns/op	      8536 p50-ns/op	     12603 p95-ns/op	     16631 p99-ns/op	    1896 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/32_participants-12        	  127255	      9170 ns/op	      8636 p50-ns/op	     13095 p95-ns/op	     17042 p99-ns/op	    1896 B/op	       8 allocs/op
+BenchmarkRoomQueueFanout/32_participants-12        	  129950	      8947 ns/op	      8376 p50-ns/op	     13094 p95-ns/op	     16641 p99-ns/op	    1896 B/op	       8 allocs/op
+PASS
+ok  	appljamkit/backend/internal/room	14.271s
