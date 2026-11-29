@@ -288,7 +288,8 @@
         func testPublicProviderPreparesAndCancelsARealOfflineSchedule() async throws {
             let clock = AudioTestClock()
             let driver = try AVEngineDemoDriver(nowNanos: { clock.now() }, offline: true)
-            let provider = AppleDemoAudioProvider(driver: driver, nowNanos: { clock.now() })
+            let provider = AppleDemoAudioProvider(
+                driver: driver, nowNanos: { clock.now() }, hostNow: { AVAudioTime.hostTime(forSeconds: 1) })
             addTeardownBlock { await provider.close() }
             try await provider.prepare("demo:copper-lines")
             let file = try XCTUnwrap(driver.temporaryFile)
