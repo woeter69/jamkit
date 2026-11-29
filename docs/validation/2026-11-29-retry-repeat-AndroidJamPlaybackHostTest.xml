@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:30:51.574Z" hostname="cachyos-x8664" time="0.902">
+  <properties/>
+  <testcase name="nativeBindingStaysRegisteredWhileParkedAndExplicitRetryUsesSameSession[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.706"/>
+  <testcase name="missingConnectivityServiceDoesNotTerminateRoomSession[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.02"/>
+  <testcase name="runningBindingOwnsRegistrationAndCloseUnregistersAndFencesLateCallbacks[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.018"/>
+  <testcase name="closeBeforeRunDoesNotRegisterPlatformCallback[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.012"/>
+  <testcase name="nativeBindingStaysRegisteredWhileParkedAndExplicitRetryUsesSameSession" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.087"/>
+  <testcase name="missingConnectivityServiceDoesNotTerminateRoomSession" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.02"/>
+  <testcase name="runningBindingOwnsRegistrationAndCloseUnregistersAndFencesLateCallbacks" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.021"/>
+  <testcase name="closeBeforeRunDoesNotRegisterPlatformCallback" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

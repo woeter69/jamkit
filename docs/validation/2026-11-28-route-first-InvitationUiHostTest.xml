@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.ui.InvitationUiHostTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:00:17.448Z" hostname="cachyos-x8664" time="0.827">
+  <properties/>
+  <testcase name="matchingReadyConnectionRequiresExplicitConfirmation" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.087"/>
+  <testcase name="shareUsesNativeChooserWithExactLinkCodeAndServer" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.095"/>
+  <testcase name="endedRoomExplainsRevocationInsteadOfPromisingReconnection" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.078"/>
+  <testcase name="reconnectingRoomDoesNotSharePotentiallyStaleInvite" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.078"/>
+  <testcase name="differentServerCannotJoinOrSilentlyChangeConnection" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.057"/>
+  <testcase name="expiredInviteDisablesShareAndQr" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.071"/>
+  <testcase name="activeRoomRequiresLeavingBeforeInvitationJoin" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.071"/>
+  <testcase name="launcherStaysOnListenAndNewInvitationNavigatesOnceWithoutTakingOverLaterTabChoice" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.235"/>
+  <testcase name="invalidInputHasDismissWithoutDisplayingRawUntrustedUri" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

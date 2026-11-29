@@ -81,7 +81,7 @@ func TestStandaloneServerProcessLoad(t *testing.T) {
 	if !ready {
 		t.Fatalf("standalone server did not start: %s", logs.String())
 	}
-	output, err := exec.CommandContext(ctx, loadtest, "-addr", grpcAddr, "-ca", filepath.Join(credsDir, "tls-server.pem"), "-signing-key", filepath.Join(credsDir, "jwt-private.pem"), "-rooms", "2", "-participants", "4", "-operations", "20", "-probes", "2").CombinedOutput()
+	output, err := exec.CommandContext(ctx, loadtest, "-addr", grpcAddr, "-ca", filepath.Join(credsDir, "tls-ca.pem"), "-signing-key", filepath.Join(credsDir, "jwt-private.pem"), "-rooms", "2", "-participants", "4", "-operations", "20", "-probes", "2").CombinedOutput()
 	if err != nil {
 		t.Fatalf("standalone load failed: %v: %s", err, output)
 	}
@@ -141,12 +141,12 @@ func TestLoadGeneratorTLSFanout(t *testing.T) {
 	pb.RegisterJamServiceServer(server, service)
 	go func() { _ = server.Serve(listener) }()
 	defer server.Stop()
-	o := options{addr: listener.Addr().String(), cert: certPath, signingKey: keyPath, issuer: "appljamkit", audience: "jamkit-client", rooms: 2, participants: 4, operations: 20, probes: 5, timeout: 10 * time.Second}
+	o := options{addr: listener.Addr().String(), cert: certPath, signingKey: keyPath, issuer: "appljamkit", audience: "jamkit-client", rooms: 2, participants: 4, operations: 100, probes: 5, timeout: 10 * time.Second, interval: 50 * time.Millisecond}
 	result, err := run(ctx, o)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Rooms != 2 || result.Connections != 8 || result.QueueOperations != 40 || result.Deliveries != 160 || result.ClockProbes != 40 || result.FanoutP50Micros > result.FanoutP95Micros || result.FanoutP95Micros > result.FanoutP99Micros || result.ClockRTTP50Micros > result.ClockRTTP95Micros || result.ClockRTTP95Micros > result.ClockRTTP99Micros {
+	if result.Rooms != 2 || result.Connections != 8 || result.QueueOperations != 200 || result.Deliveries != 800 || result.ClockProbes != 40 || result.FanoutP50Micros > result.FanoutP95Micros || result.FanoutP95Micros > result.FanoutP99Micros || result.ClockRTTP50Micros > result.ClockRTTP95Micros || result.ClockRTTP95Micros > result.ClockRTTP99Micros {
 		t.Fatalf("invalid load report: %+v", result)
 	}
 }

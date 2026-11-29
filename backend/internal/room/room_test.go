@@ -43,6 +43,7 @@ func TestPermissionsStaleDuplicateAndSlowConsumer(t *testing.T) {
 		t.Fatalf("duplicate: %v", err)
 	}
 	// Guest does not read and is evicted on the next broadcast. Host keeps up.
+	<-hostEvents
 	s, err = r.Start(ctx, "host", "tone-2", "y", s.Version)
 	if err != nil {
 		t.Fatal(err)
@@ -81,7 +82,7 @@ func TestHostMigrationAndReadinessDeadline(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	prepareGeneration := s.Playback.Version
+	prepareGeneration := s.Playback.Generation
 	if err := r.Leave(ctx, "host"); err != nil {
 		t.Fatal(err)
 	}
@@ -112,18 +113,18 @@ func TestHostMigrationAndReadinessDeadline(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if s.Playback.Status == playback.Scheduled {
+		if s.Playback.Status == playback.Paused {
 			break
 		}
 		select {
 		case <-deadline:
-			t.Fatal("readiness deadline did not schedule")
+			t.Fatal("zero-readiness deadline did not pause")
 		default:
 			time.Sleep(time.Millisecond)
 		}
 	}
-	if !s.Playback.ScheduledStartTime.Equal(fixed.Add(500 * time.Millisecond)) {
-		t.Fatal(s.Playback.ScheduledStartTime)
+	if !s.Playback.ScheduledStartTime.IsZero() {
+		t.Fatal("failed preparation retained a schedule")
 	}
 }
 
@@ -221,7 +222,7 @@ func TestScheduledPlaybackTransitionsToPlaying(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s, err = r.Ready(ctx, "alice", s.Playback.Version)
+	s, err = r.Ready(ctx, "alice", s.Playback.Generation)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,7 +260,27 @@ func TestScheduledPlaybackTransitionsToPlaying(t *testing.T) {
 	if !found {
 		t.Fatal("playing event absent")
 	}
-	assessment, err := r.ReportDrift(ctx, "alice", s.Playback.Version, 2600, 0, true)
+	session, _, _, err := r.Attach(ctx, "alice")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A perfect sample delayed by 600ms must not be classified as drift.
+	observed := start.Add(1400 * time.Millisecond)
+	assessment, err := session.ReportDriftAt(ctx, s.Playback.Version, 1400, 0, true, observed)
+	if err != nil || assessment.Drift != 0 || assessment.Action != syncengine.Ignore {
+		t.Fatalf("delayed report: %+v %v", assessment, err)
+	}
+	for _, invalid := range []time.Time{time.Unix(0, -1), start.Add(-time.Millisecond), start.Add(3 * time.Second)} {
+		if _, err := session.ReportDriftAt(ctx, s.Playback.Version, 1400, 0, true, invalid); !errors.Is(err, ErrInvalidDrift) {
+			t.Fatalf("invalid observation %v: %v", invalid, err)
+		}
+	}
+	nowNanos.Store(start.Add(8 * time.Second).UnixNano())
+	if _, err := session.ReportDriftAt(ctx, s.Playback.Version, 1400, 0, true, observed); !errors.Is(err, ErrInvalidDrift) {
+		t.Fatalf("expired report: %v", err)
+	}
+	nowNanos.Store(start.Add(2 * time.Second).UnixNano())
+	assessment, err = r.ReportDrift(ctx, "alice", s.Playback.Version, 2600, 0, true)
 	if err != nil || assessment.Action != syncengine.SuggestSeek || assessment.ExpectedPosition != 2*time.Second {
 		t.Fatalf("drift assessment: %+v %v", assessment, err)
 	}

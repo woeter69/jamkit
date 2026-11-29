@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.audio.WaveAudioTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:30:26.572Z" hostname="cachyos-x8664" time="0.009">
+  <properties/>
+  <testcase name="pcmHeaderSizeAndAmplitudeAreBounded" classname="dev.jamkit.android.audio.WaveAudioTest" time="0.005"/>
+  <testcase name="synthesisIsDeterministic" classname="dev.jamkit.android.audio.WaveAudioTest" time="0.003"/>
+  <testcase name="catalogSearchResolveAndDurationsAgree" classname="dev.jamkit.android.audio.WaveAudioTest" time="0.0"/>
+  <testcase name="rejectsInvalidOrUnboundedAudio" classname="dev.jamkit.android.audio.WaveAudioTest" time="0.0"/>
+  <testcase name="cancelledGenerationStopsAtAChunkBoundary" classname="dev.jamkit.android.audio.WaveAudioTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

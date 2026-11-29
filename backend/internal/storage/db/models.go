@@ -44,6 +44,7 @@ type Preference struct {
 	UserID    pgtype.UUID
 	Settings  []byte
 	UpdatedAt pgtype.Timestamptz
+	Revision  int64
 }
 
 type SavedRoom struct {
@@ -52,6 +53,7 @@ type SavedRoom struct {
 	Name         string
 	Settings     []byte
 	LastOpenedAt pgtype.Timestamptz
+	Revision     int64
 }
 
 type SessionHistory struct {

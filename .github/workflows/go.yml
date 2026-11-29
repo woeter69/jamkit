@@ -8,6 +8,7 @@ on:
       - 'buf.yaml'
       - 'buf.gen.yaml'
       - 'scripts/generate-proto.sh'
+      - 'scripts/generate-sql.sh'
       - '.github/workflows/go.yml'
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - 'buf.yaml'
       - 'buf.gen.yaml'
       - 'scripts/generate-proto.sh'
+      - 'scripts/generate-sql.sh'
       - '.github/workflows/go.yml'
 
 jobs:
@@ -37,11 +39,14 @@ jobs:
           --health-retries 10
     env:
       JAMKIT_TEST_DATABASE_URL: postgres://appljamkit@localhost:5432/appljamkit_test?sslmode=disable
+      DATABASE_URL: postgres://appljamkit@localhost:5432/appljamkit_test?sslmode=disable
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: backend/go.mod
@@ -52,15 +57,32 @@ jobs:
           ./scripts/generate-proto.sh
           git diff --exit-code -- backend/gen
           test -z "$(git ls-files --others --exclude-standard backend/gen)"
+      - name: Check protocol compatibility
+        working-directory: .
+        env:
+          BUF_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BUF_BASE_SHA" ] || [ "$BUF_BASE_SHA" = 0000000000000000000000000000000000000000 ]; then
+            echo "No previous commit is available for a protocol baseline."
+          else
+            git cat-file -e "$BUF_BASE_SHA^{commit}" || git fetch --no-tags origin "$BUF_BASE_SHA"
+            if git cat-file -e "$BUF_BASE_SHA:buf.yaml"; then
+              .tooling/bin/buf breaking --against ".git#ref=$BUF_BASE_SHA"
+            else
+              echo "The previous commit has no protocol configuration."
+            fi
+          fi
       - name: Generate SQL access code
         working-directory: .
         run: |
           ./scripts/generate-sql.sh
           git diff --exit-code -- backend/internal/storage/db
           test -z "$(git ls-files --others --exclude-standard backend/internal/storage/db)"
+      - name: Apply database migrations
+        run: go run ./cmd/migrate
       - name: Test
-        run: go test ./...
+        run: go test -count=1 ./...
       - name: Race detector
-        run: go test -race ./...
+        run: go test -race -count=1 ./...
       - name: Vet
         run: go vet ./...

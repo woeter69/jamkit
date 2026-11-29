@@ -3,13 +3,19 @@ package appljamkit.v1;
 option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
 
 message ClockProbe {
-  int64 client_send_unix_nanos = 1;
+  int64 client_send_unix_nanos = 1 [deprecated = true];
+  uint64 probe_id = 2;
+  int64 client_send_elapsed_nanos = 3;
 }
 
 message ClockReply {
-  int64 client_send_unix_nanos = 1;
-  int64 server_receive_unix_nanos = 2;
-  int64 server_send_unix_nanos = 3;
+  int64 client_send_unix_nanos = 1 [deprecated = true];
+  int64 server_receive_unix_nanos = 2 [deprecated = true];
+  int64 server_send_unix_nanos = 3 [deprecated = true];
+  uint64 probe_id = 4;
+  int64 client_send_elapsed_nanos = 5;
+  int64 server_receive_elapsed_nanos = 6;
+  int64 server_send_elapsed_nanos = 7;
 }
 
 message ClockMeasurement {

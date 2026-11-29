@@ -22,12 +22,16 @@ const (
 )
 
 type ConnectHello struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	RoomId           string                 `protobuf:"bytes,1,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
-	ParticipantId    string                 `protobuf:"bytes,2,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
-	LastSeenSequence uint64                 `protobuf:"varint,3,opt,name=last_seen_sequence,json=lastSeenSequence,proto3" json:"last_seen_sequence,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RoomId             string                 `protobuf:"bytes,1,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
+	ParticipantId      string                 `protobuf:"bytes,2,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
+	LastSeenSequence   uint64                 `protobuf:"varint,3,opt,name=last_seen_sequence,json=lastSeenSequence,proto3" json:"last_seen_sequence,omitempty"`
+	KnownRoomSessionId string                 `protobuf:"bytes,4,opt,name=known_room_session_id,json=knownRoomSessionId,proto3" json:"known_room_session_id,omitempty"`
+	KnownClockId       string                 `protobuf:"bytes,5,opt,name=known_clock_id,json=knownClockId,proto3" json:"known_clock_id,omitempty"`
+	UseElapsedTime     bool                   `protobuf:"varint,6,opt,name=use_elapsed_time,json=useElapsedTime,proto3" json:"use_elapsed_time,omitempty"`
+	CommandResults     bool                   `protobuf:"varint,7,opt,name=command_results,json=commandResults,proto3" json:"command_results,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ConnectHello) Reset() {
@@ -79,6 +83,34 @@ func (x *ConnectHello) GetLastSeenSequence() uint64 {
 		return x.LastSeenSequence
 	}
 	return 0
+}
+
+func (x *ConnectHello) GetKnownRoomSessionId() string {
+	if x != nil {
+		return x.KnownRoomSessionId
+	}
+	return ""
+}
+
+func (x *ConnectHello) GetKnownClockId() string {
+	if x != nil {
+		return x.KnownClockId
+	}
+	return ""
+}
+
+func (x *ConnectHello) GetUseElapsedTime() bool {
+	if x != nil {
+		return x.UseElapsedTime
+	}
+	return false
+}
+
+func (x *ConnectHello) GetCommandResults() bool {
+	if x != nil {
+		return x.CommandResults
+	}
+	return false
 }
 
 type LeaveRoom struct {
@@ -257,24 +289,109 @@ func (x *PermissionChange) GetCollaborativePlayback() bool {
 	return false
 }
 
+type RemoveParticipant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParticipantId string                 `protobuf:"bytes,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveParticipant) Reset() {
+	*x = RemoveParticipant{}
+	mi := &file_appljamkit_v1_events_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveParticipant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveParticipant) ProtoMessage() {}
+
+func (x *RemoveParticipant) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_events_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveParticipant.ProtoReflect.Descriptor instead.
+func (*RemoveParticipant) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *RemoveParticipant) GetParticipantId() string {
+	if x != nil {
+		return x.ParticipantId
+	}
+	return ""
+}
+
+type EndRoom struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EndRoom) Reset() {
+	*x = EndRoom{}
+	mi := &file_appljamkit_v1_events_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndRoom) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndRoom) ProtoMessage() {}
+
+func (x *EndRoom) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_events_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EndRoom.ProtoReflect.Descriptor instead.
+func (*EndRoom) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{6}
+}
+
 type RoomState struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	RoomId                string                 `protobuf:"bytes,1,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
-	HostId                string                 `protobuf:"bytes,2,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
-	ParticipantIds        []string               `protobuf:"bytes,3,rep,name=participant_ids,json=participantIds,proto3" json:"participant_ids,omitempty"`
-	Queue                 *QueueState            `protobuf:"bytes,4,opt,name=queue,proto3" json:"queue,omitempty"`
-	Playback              *PlaybackState         `protobuf:"bytes,5,opt,name=playback,proto3" json:"playback,omitempty"`
-	StateVersion          uint64                 `protobuf:"varint,6,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
-	LastSequence          uint64                 `protobuf:"varint,7,opt,name=last_sequence,json=lastSequence,proto3" json:"last_sequence,omitempty"`
-	CollaborativePlayback bool                   `protobuf:"varint,8,opt,name=collaborative_playback,json=collaborativePlayback,proto3" json:"collaborative_playback,omitempty"`
-	LastActivityUnixNanos int64                  `protobuf:"varint,9,opt,name=last_activity_unix_nanos,json=lastActivityUnixNanos,proto3" json:"last_activity_unix_nanos,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	RoomId                   string                 `protobuf:"bytes,1,opt,name=room_id,json=roomId,proto3" json:"room_id,omitempty"`
+	HostId                   string                 `protobuf:"bytes,2,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
+	ParticipantIds           []string               `protobuf:"bytes,3,rep,name=participant_ids,json=participantIds,proto3" json:"participant_ids,omitempty"`
+	Queue                    *QueueState            `protobuf:"bytes,4,opt,name=queue,proto3" json:"queue,omitempty"`
+	Playback                 *PlaybackState         `protobuf:"bytes,5,opt,name=playback,proto3" json:"playback,omitempty"`
+	StateVersion             uint64                 `protobuf:"varint,6,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
+	LastSequence             uint64                 `protobuf:"varint,7,opt,name=last_sequence,json=lastSequence,proto3" json:"last_sequence,omitempty"`
+	CollaborativePlayback    bool                   `protobuf:"varint,8,opt,name=collaborative_playback,json=collaborativePlayback,proto3" json:"collaborative_playback,omitempty"`
+	LastActivityUnixNanos    int64                  `protobuf:"varint,9,opt,name=last_activity_unix_nanos,json=lastActivityUnixNanos,proto3" json:"last_activity_unix_nanos,omitempty"`
+	ClockId                  string                 `protobuf:"bytes,10,opt,name=clock_id,json=clockId,proto3" json:"clock_id,omitempty"`
+	RoomSessionId            string                 `protobuf:"bytes,11,opt,name=room_session_id,json=roomSessionId,proto3" json:"room_session_id,omitempty"`
+	ServerElapsedNanos       int64                  `protobuf:"varint,12,opt,name=server_elapsed_nanos,json=serverElapsedNanos,proto3" json:"server_elapsed_nanos,omitempty"`
+	LastActivityElapsedNanos int64                  `protobuf:"varint,13,opt,name=last_activity_elapsed_nanos,json=lastActivityElapsedNanos,proto3" json:"last_activity_elapsed_nanos,omitempty"`
+	Name                     string                 `protobuf:"bytes,14,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *RoomState) Reset() {
 	*x = RoomState{}
-	mi := &file_appljamkit_v1_events_proto_msgTypes[5]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -286,7 +403,7 @@ func (x *RoomState) String() string {
 func (*RoomState) ProtoMessage() {}
 
 func (x *RoomState) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_events_proto_msgTypes[5]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -299,7 +416,7 @@ func (x *RoomState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomState.ProtoReflect.Descriptor instead.
 func (*RoomState) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{5}
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *RoomState) GetRoomId() string {
@@ -365,8 +482,166 @@ func (x *RoomState) GetLastActivityUnixNanos() int64 {
 	return 0
 }
 
+func (x *RoomState) GetClockId() string {
+	if x != nil {
+		return x.ClockId
+	}
+	return ""
+}
+
+func (x *RoomState) GetRoomSessionId() string {
+	if x != nil {
+		return x.RoomSessionId
+	}
+	return ""
+}
+
+func (x *RoomState) GetServerElapsedNanos() int64 {
+	if x != nil {
+		return x.ServerElapsedNanos
+	}
+	return 0
+}
+
+func (x *RoomState) GetLastActivityElapsedNanos() int64 {
+	if x != nil {
+		return x.LastActivityElapsedNanos
+	}
+	return 0
+}
+
+func (x *RoomState) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type RecoveryComplete struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ThroughSequence    uint64                 `protobuf:"varint,1,opt,name=through_sequence,json=throughSequence,proto3" json:"through_sequence,omitempty"`
+	StateVersion       uint64                 `protobuf:"varint,2,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
+	PlaybackGeneration uint64                 `protobuf:"varint,3,opt,name=playback_generation,json=playbackGeneration,proto3" json:"playback_generation,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RecoveryComplete) Reset() {
+	*x = RecoveryComplete{}
+	mi := &file_appljamkit_v1_events_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecoveryComplete) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecoveryComplete) ProtoMessage() {}
+
+func (x *RecoveryComplete) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_events_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecoveryComplete.ProtoReflect.Descriptor instead.
+func (*RecoveryComplete) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *RecoveryComplete) GetThroughSequence() uint64 {
+	if x != nil {
+		return x.ThroughSequence
+	}
+	return 0
+}
+
+func (x *RecoveryComplete) GetStateVersion() uint64 {
+	if x != nil {
+		return x.StateVersion
+	}
+	return 0
+}
+
+func (x *RecoveryComplete) GetPlaybackGeneration() uint64 {
+	if x != nil {
+		return x.PlaybackGeneration
+	}
+	return 0
+}
+
+// Opt-in private confirmation; through_sequence fences local catchup before a new command.
+type CommandAccepted struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	RequestId       string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	ThroughSequence uint64                 `protobuf:"varint,2,opt,name=through_sequence,json=throughSequence,proto3" json:"through_sequence,omitempty"`
+	StateVersion    uint64                 `protobuf:"varint,3,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CommandAccepted) Reset() {
+	*x = CommandAccepted{}
+	mi := &file_appljamkit_v1_events_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandAccepted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandAccepted) ProtoMessage() {}
+
+func (x *CommandAccepted) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_events_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandAccepted.ProtoReflect.Descriptor instead.
+func (*CommandAccepted) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CommandAccepted) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *CommandAccepted) GetThroughSequence() uint64 {
+	if x != nil {
+		return x.ThroughSequence
+	}
+	return 0
+}
+
+func (x *CommandAccepted) GetStateVersion() uint64 {
+	if x != nil {
+		return x.StateVersion
+	}
+	return 0
+}
+
 type ClientEvent struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
+	ClockId              string                 `protobuf:"bytes,17,opt,name=clock_id,json=clockId,proto3" json:"clock_id,omitempty"`
+	RoomSessionId        string                 `protobuf:"bytes,18,opt,name=room_session_id,json=roomSessionId,proto3" json:"room_session_id,omitempty"`
 	RequestId            string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	ExpectedStateVersion uint64                 `protobuf:"varint,2,opt,name=expected_state_version,json=expectedStateVersion,proto3" json:"expected_state_version,omitempty"`
 	// Types that are valid to be assigned to Payload:
@@ -381,6 +656,10 @@ type ClientEvent struct {
 	//	*ClientEvent_Queue
 	//	*ClientEvent_HostTransfer
 	//	*ClientEvent_PermissionChange
+	//	*ClientEvent_Pause
+	//	*ClientEvent_Seek
+	//	*ClientEvent_RemoveParticipant
+	//	*ClientEvent_EndRoom
 	Payload       isClientEvent_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -388,7 +667,7 @@ type ClientEvent struct {
 
 func (x *ClientEvent) Reset() {
 	*x = ClientEvent{}
-	mi := &file_appljamkit_v1_events_proto_msgTypes[6]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -400,7 +679,7 @@ func (x *ClientEvent) String() string {
 func (*ClientEvent) ProtoMessage() {}
 
 func (x *ClientEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_events_proto_msgTypes[6]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -413,7 +692,21 @@ func (x *ClientEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientEvent.ProtoReflect.Descriptor instead.
 func (*ClientEvent) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{6}
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ClientEvent) GetClockId() string {
+	if x != nil {
+		return x.ClockId
+	}
+	return ""
+}
+
+func (x *ClientEvent) GetRoomSessionId() string {
+	if x != nil {
+		return x.RoomSessionId
+	}
+	return ""
 }
 
 func (x *ClientEvent) GetRequestId() string {
@@ -527,6 +820,42 @@ func (x *ClientEvent) GetPermissionChange() *PermissionChange {
 	return nil
 }
 
+func (x *ClientEvent) GetPause() *PauseRequest {
+	if x != nil {
+		if x, ok := x.Payload.(*ClientEvent_Pause); ok {
+			return x.Pause
+		}
+	}
+	return nil
+}
+
+func (x *ClientEvent) GetSeek() *SeekRequest {
+	if x != nil {
+		if x, ok := x.Payload.(*ClientEvent_Seek); ok {
+			return x.Seek
+		}
+	}
+	return nil
+}
+
+func (x *ClientEvent) GetRemoveParticipant() *RemoveParticipant {
+	if x != nil {
+		if x, ok := x.Payload.(*ClientEvent_RemoveParticipant); ok {
+			return x.RemoveParticipant
+		}
+	}
+	return nil
+}
+
+func (x *ClientEvent) GetEndRoom() *EndRoom {
+	if x != nil {
+		if x, ok := x.Payload.(*ClientEvent_EndRoom); ok {
+			return x.EndRoom
+		}
+	}
+	return nil
+}
+
 type isClientEvent_Payload interface {
 	isClientEvent_Payload()
 }
@@ -571,6 +900,22 @@ type ClientEvent_PermissionChange struct {
 	PermissionChange *PermissionChange `protobuf:"bytes,12,opt,name=permission_change,json=permissionChange,proto3,oneof"`
 }
 
+type ClientEvent_Pause struct {
+	Pause *PauseRequest `protobuf:"bytes,13,opt,name=pause,proto3,oneof"`
+}
+
+type ClientEvent_Seek struct {
+	Seek *SeekRequest `protobuf:"bytes,14,opt,name=seek,proto3,oneof"`
+}
+
+type ClientEvent_RemoveParticipant struct {
+	RemoveParticipant *RemoveParticipant `protobuf:"bytes,15,opt,name=remove_participant,json=removeParticipant,proto3,oneof"`
+}
+
+type ClientEvent_EndRoom struct {
+	EndRoom *EndRoom `protobuf:"bytes,16,opt,name=end_room,json=endRoom,proto3,oneof"`
+}
+
 func (*ClientEvent_Hello) isClientEvent_Payload() {}
 
 func (*ClientEvent_Leave) isClientEvent_Payload() {}
@@ -591,6 +936,14 @@ func (*ClientEvent_HostTransfer) isClientEvent_Payload() {}
 
 func (*ClientEvent_PermissionChange) isClientEvent_Payload() {}
 
+func (*ClientEvent_Pause) isClientEvent_Payload() {}
+
+func (*ClientEvent_Seek) isClientEvent_Payload() {}
+
+func (*ClientEvent_RemoveParticipant) isClientEvent_Payload() {}
+
+func (*ClientEvent_EndRoom) isClientEvent_Payload() {}
+
 type Presence struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ParticipantId string                 `protobuf:"bytes,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
@@ -602,7 +955,7 @@ type Presence struct {
 
 func (x *Presence) Reset() {
 	*x = Presence{}
-	mi := &file_appljamkit_v1_events_proto_msgTypes[7]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -614,7 +967,7 @@ func (x *Presence) String() string {
 func (*Presence) ProtoMessage() {}
 
 func (x *Presence) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_events_proto_msgTypes[7]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -627,7 +980,7 @@ func (x *Presence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Presence.ProtoReflect.Descriptor instead.
 func (*Presence) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{7}
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Presence) GetParticipantId() string {
@@ -662,7 +1015,7 @@ type RoomError struct {
 
 func (x *RoomError) Reset() {
 	*x = RoomError{}
-	mi := &file_appljamkit_v1_events_proto_msgTypes[8]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -674,7 +1027,7 @@ func (x *RoomError) String() string {
 func (*RoomError) ProtoMessage() {}
 
 func (x *RoomError) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_events_proto_msgTypes[8]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -687,7 +1040,7 @@ func (x *RoomError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomError.ProtoReflect.Descriptor instead.
 func (*RoomError) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{8}
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RoomError) GetCode() string {
@@ -712,10 +1065,13 @@ func (x *RoomError) GetRequestId() string {
 }
 
 type ServerEvent struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Sequence        uint64                 `protobuf:"varint,1,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	StateVersion    uint64                 `protobuf:"varint,2,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
-	ServerUnixNanos int64                  `protobuf:"varint,3,opt,name=server_unix_nanos,json=serverUnixNanos,proto3" json:"server_unix_nanos,omitempty"`
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ClockId            string                 `protobuf:"bytes,17,opt,name=clock_id,json=clockId,proto3" json:"clock_id,omitempty"`
+	RoomSessionId      string                 `protobuf:"bytes,18,opt,name=room_session_id,json=roomSessionId,proto3" json:"room_session_id,omitempty"`
+	ServerElapsedNanos int64                  `protobuf:"varint,19,opt,name=server_elapsed_nanos,json=serverElapsedNanos,proto3" json:"server_elapsed_nanos,omitempty"`
+	Sequence           uint64                 `protobuf:"varint,1,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	StateVersion       uint64                 `protobuf:"varint,2,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
+	ServerUnixNanos    int64                  `protobuf:"varint,3,opt,name=server_unix_nanos,json=serverUnixNanos,proto3" json:"server_unix_nanos,omitempty"`
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*ServerEvent_Presence
@@ -729,6 +1085,10 @@ type ServerEvent struct {
 	//	*ServerEvent_Snapshot
 	//	*ServerEvent_PlaybackState
 	//	*ServerEvent_DriftAssessment
+	//	*ServerEvent_PermissionChange
+	//	*ServerEvent_RoomEnded
+	//	*ServerEvent_RecoveryComplete
+	//	*ServerEvent_CommandAccepted
 	Payload       isServerEvent_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -736,7 +1096,7 @@ type ServerEvent struct {
 
 func (x *ServerEvent) Reset() {
 	*x = ServerEvent{}
-	mi := &file_appljamkit_v1_events_proto_msgTypes[9]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -748,7 +1108,7 @@ func (x *ServerEvent) String() string {
 func (*ServerEvent) ProtoMessage() {}
 
 func (x *ServerEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_events_proto_msgTypes[9]
+	mi := &file_appljamkit_v1_events_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -761,7 +1121,28 @@ func (x *ServerEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerEvent.ProtoReflect.Descriptor instead.
 func (*ServerEvent) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{9}
+	return file_appljamkit_v1_events_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ServerEvent) GetClockId() string {
+	if x != nil {
+		return x.ClockId
+	}
+	return ""
+}
+
+func (x *ServerEvent) GetRoomSessionId() string {
+	if x != nil {
+		return x.RoomSessionId
+	}
+	return ""
+}
+
+func (x *ServerEvent) GetServerElapsedNanos() int64 {
+	if x != nil {
+		return x.ServerElapsedNanos
+	}
+	return 0
 }
 
 func (x *ServerEvent) GetSequence() uint64 {
@@ -891,6 +1272,42 @@ func (x *ServerEvent) GetDriftAssessment() *DriftAssessment {
 	return nil
 }
 
+func (x *ServerEvent) GetPermissionChange() *PermissionChange {
+	if x != nil {
+		if x, ok := x.Payload.(*ServerEvent_PermissionChange); ok {
+			return x.PermissionChange
+		}
+	}
+	return nil
+}
+
+func (x *ServerEvent) GetRoomEnded() *EndRoom {
+	if x != nil {
+		if x, ok := x.Payload.(*ServerEvent_RoomEnded); ok {
+			return x.RoomEnded
+		}
+	}
+	return nil
+}
+
+func (x *ServerEvent) GetRecoveryComplete() *RecoveryComplete {
+	if x != nil {
+		if x, ok := x.Payload.(*ServerEvent_RecoveryComplete); ok {
+			return x.RecoveryComplete
+		}
+	}
+	return nil
+}
+
+func (x *ServerEvent) GetCommandAccepted() *CommandAccepted {
+	if x != nil {
+		if x, ok := x.Payload.(*ServerEvent_CommandAccepted); ok {
+			return x.CommandAccepted
+		}
+	}
+	return nil
+}
+
 type isServerEvent_Payload interface {
 	isServerEvent_Payload()
 }
@@ -939,6 +1356,22 @@ type ServerEvent_DriftAssessment struct {
 	DriftAssessment *DriftAssessment `protobuf:"bytes,14,opt,name=drift_assessment,json=driftAssessment,proto3,oneof"`
 }
 
+type ServerEvent_PermissionChange struct {
+	PermissionChange *PermissionChange `protobuf:"bytes,15,opt,name=permission_change,json=permissionChange,proto3,oneof"`
+}
+
+type ServerEvent_RoomEnded struct {
+	RoomEnded *EndRoom `protobuf:"bytes,16,opt,name=room_ended,json=roomEnded,proto3,oneof"`
+}
+
+type ServerEvent_RecoveryComplete struct {
+	RecoveryComplete *RecoveryComplete `protobuf:"bytes,20,opt,name=recovery_complete,json=recoveryComplete,proto3,oneof"`
+}
+
+type ServerEvent_CommandAccepted struct {
+	CommandAccepted *CommandAccepted `protobuf:"bytes,21,opt,name=command_accepted,json=commandAccepted,proto3,oneof"`
+}
+
 func (*ServerEvent_Presence) isServerEvent_Payload() {}
 
 func (*ServerEvent_Prepare) isServerEvent_Payload() {}
@@ -961,15 +1394,27 @@ func (*ServerEvent_PlaybackState) isServerEvent_Payload() {}
 
 func (*ServerEvent_DriftAssessment) isServerEvent_Payload() {}
 
+func (*ServerEvent_PermissionChange) isServerEvent_Payload() {}
+
+func (*ServerEvent_RoomEnded) isServerEvent_Payload() {}
+
+func (*ServerEvent_RecoveryComplete) isServerEvent_Payload() {}
+
+func (*ServerEvent_CommandAccepted) isServerEvent_Payload() {}
+
 var File_appljamkit_v1_events_proto protoreflect.FileDescriptor
 
 const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\n" +
-	"\x1aappljamkit/v1/events.proto\x12\rappljamkit.v1\x1a\x19appljamkit/v1/clock.proto\x1a\x1cappljamkit/v1/playback.proto\x1a\x19appljamkit/v1/queue.proto\"|\n" +
+	"\x1aappljamkit/v1/events.proto\x12\rappljamkit.v1\x1a\x19appljamkit/v1/clock.proto\x1a\x1cappljamkit/v1/playback.proto\x1a\x19appljamkit/v1/queue.proto\"\xa8\x02\n" +
 	"\fConnectHello\x12\x17\n" +
 	"\aroom_id\x18\x01 \x01(\tR\x06roomId\x12%\n" +
 	"\x0eparticipant_id\x18\x02 \x01(\tR\rparticipantId\x12,\n" +
-	"\x12last_seen_sequence\x18\x03 \x01(\x04R\x10lastSeenSequence\"#\n" +
+	"\x12last_seen_sequence\x18\x03 \x01(\x04R\x10lastSeenSequence\x121\n" +
+	"\x15known_room_session_id\x18\x04 \x01(\tR\x12knownRoomSessionId\x12$\n" +
+	"\x0eknown_clock_id\x18\x05 \x01(\tR\fknownClockId\x12(\n" +
+	"\x10use_elapsed_time\x18\x06 \x01(\bR\x0euseElapsedTime\x12'\n" +
+	"\x0fcommand_results\x18\a \x01(\bR\x0ecommandResults\"#\n" +
 	"\tLeaveRoom\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason\"7\n" +
 	"\tHeartbeat\x12*\n" +
@@ -977,7 +1422,10 @@ const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\fHostTransfer\x12\x1e\n" +
 	"\vnew_host_id\x18\x01 \x01(\tR\tnewHostId\"I\n" +
 	"\x10PermissionChange\x125\n" +
-	"\x16collaborative_playback\x18\x01 \x01(\bR\x15collaborativePlayback\"\x8b\x03\n" +
+	"\x16collaborative_playback\x18\x01 \x01(\bR\x15collaborativePlayback\":\n" +
+	"\x11RemoveParticipant\x12%\n" +
+	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\"\t\n" +
+	"\aEndRoom\"\xd3\x04\n" +
 	"\tRoomState\x12\x17\n" +
 	"\aroom_id\x18\x01 \x01(\tR\x06roomId\x12\x17\n" +
 	"\ahost_id\x18\x02 \x01(\tR\x06hostId\x12'\n" +
@@ -987,8 +1435,25 @@ const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\rstate_version\x18\x06 \x01(\x04R\fstateVersion\x12#\n" +
 	"\rlast_sequence\x18\a \x01(\x04R\flastSequence\x125\n" +
 	"\x16collaborative_playback\x18\b \x01(\bR\x15collaborativePlayback\x127\n" +
-	"\x18last_activity_unix_nanos\x18\t \x01(\x03R\x15lastActivityUnixNanos\"\xb6\x05\n" +
-	"\vClientEvent\x12\x1d\n" +
+	"\x18last_activity_unix_nanos\x18\t \x01(\x03R\x15lastActivityUnixNanos\x12\x19\n" +
+	"\bclock_id\x18\n" +
+	" \x01(\tR\aclockId\x12&\n" +
+	"\x0froom_session_id\x18\v \x01(\tR\rroomSessionId\x120\n" +
+	"\x14server_elapsed_nanos\x18\f \x01(\x03R\x12serverElapsedNanos\x12=\n" +
+	"\x1blast_activity_elapsed_nanos\x18\r \x01(\x03R\x18lastActivityElapsedNanos\x12\x12\n" +
+	"\x04name\x18\x0e \x01(\tR\x04name\"\x93\x01\n" +
+	"\x10RecoveryComplete\x12)\n" +
+	"\x10through_sequence\x18\x01 \x01(\x04R\x0fthroughSequence\x12#\n" +
+	"\rstate_version\x18\x02 \x01(\x04R\fstateVersion\x12/\n" +
+	"\x13playback_generation\x18\x03 \x01(\x04R\x12playbackGeneration\"\x80\x01\n" +
+	"\x0fCommandAccepted\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x01 \x01(\tR\trequestId\x12)\n" +
+	"\x10through_sequence\x18\x02 \x01(\x04R\x0fthroughSequence\x12#\n" +
+	"\rstate_version\x18\x03 \x01(\x04R\fstateVersion\"\xe8\a\n" +
+	"\vClientEvent\x12\x19\n" +
+	"\bclock_id\x18\x11 \x01(\tR\aclockId\x12&\n" +
+	"\x0froom_session_id\x18\x12 \x01(\tR\rroomSessionId\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tR\trequestId\x124\n" +
 	"\x16expected_state_version\x18\x02 \x01(\x04R\x14expectedStateVersion\x123\n" +
@@ -1003,7 +1468,11 @@ const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\x05queue\x18\n" +
 	" \x01(\v2\x1c.appljamkit.v1.QueueMutationH\x00R\x05queue\x12B\n" +
 	"\rhost_transfer\x18\v \x01(\v2\x1b.appljamkit.v1.HostTransferH\x00R\fhostTransfer\x12N\n" +
-	"\x11permission_change\x18\f \x01(\v2\x1f.appljamkit.v1.PermissionChangeH\x00R\x10permissionChangeB\t\n" +
+	"\x11permission_change\x18\f \x01(\v2\x1f.appljamkit.v1.PermissionChangeH\x00R\x10permissionChange\x123\n" +
+	"\x05pause\x18\r \x01(\v2\x1b.appljamkit.v1.PauseRequestH\x00R\x05pause\x120\n" +
+	"\x04seek\x18\x0e \x01(\v2\x1a.appljamkit.v1.SeekRequestH\x00R\x04seek\x12Q\n" +
+	"\x12remove_participant\x18\x0f \x01(\v2 .appljamkit.v1.RemoveParticipantH\x00R\x11removeParticipant\x123\n" +
+	"\bend_room\x18\x10 \x01(\v2\x16.appljamkit.v1.EndRoomH\x00R\aendRoomB\t\n" +
 	"\apayload\"]\n" +
 	"\bPresence\x12%\n" +
 	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\x12\x16\n" +
@@ -1013,8 +1482,11 @@ const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x03 \x01(\tR\trequestId\"\xa1\x06\n" +
-	"\vServerEvent\x12\x1a\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\"\xbc\t\n" +
+	"\vServerEvent\x12\x19\n" +
+	"\bclock_id\x18\x11 \x01(\tR\aclockId\x12&\n" +
+	"\x0froom_session_id\x18\x12 \x01(\tR\rroomSessionId\x120\n" +
+	"\x14server_elapsed_nanos\x18\x13 \x01(\x03R\x12serverElapsedNanos\x12\x1a\n" +
 	"\bsequence\x18\x01 \x01(\x04R\bsequence\x12#\n" +
 	"\rstate_version\x18\x02 \x01(\x04R\fstateVersion\x12*\n" +
 	"\x11server_unix_nanos\x18\x03 \x01(\x03R\x0fserverUnixNanos\x125\n" +
@@ -1030,7 +1502,12 @@ const file_appljamkit_v1_events_proto_rawDesc = "" +
 	"\rhost_transfer\x18\v \x01(\v2\x1b.appljamkit.v1.HostTransferH\x00R\fhostTransfer\x126\n" +
 	"\bsnapshot\x18\f \x01(\v2\x18.appljamkit.v1.RoomStateH\x00R\bsnapshot\x12E\n" +
 	"\x0eplayback_state\x18\r \x01(\v2\x1c.appljamkit.v1.PlaybackStateH\x00R\rplaybackState\x12K\n" +
-	"\x10drift_assessment\x18\x0e \x01(\v2\x1e.appljamkit.v1.DriftAssessmentH\x00R\x0fdriftAssessmentB\t\n" +
+	"\x10drift_assessment\x18\x0e \x01(\v2\x1e.appljamkit.v1.DriftAssessmentH\x00R\x0fdriftAssessment\x12N\n" +
+	"\x11permission_change\x18\x0f \x01(\v2\x1f.appljamkit.v1.PermissionChangeH\x00R\x10permissionChange\x127\n" +
+	"\n" +
+	"room_ended\x18\x10 \x01(\v2\x16.appljamkit.v1.EndRoomH\x00R\troomEnded\x12N\n" +
+	"\x11recovery_complete\x18\x14 \x01(\v2\x1f.appljamkit.v1.RecoveryCompleteH\x00R\x10recoveryComplete\x12K\n" +
+	"\x10command_accepted\x18\x15 \x01(\v2\x1e.appljamkit.v1.CommandAcceptedH\x00R\x0fcommandAcceptedB\t\n" +
 	"\apayloadB3Z1appljamkit/backend/gen/appljamkit/v1;appljamkitv1b\x06proto3"
 
 var (
@@ -1045,59 +1522,73 @@ func file_appljamkit_v1_events_proto_rawDescGZIP() []byte {
 	return file_appljamkit_v1_events_proto_rawDescData
 }
 
-var file_appljamkit_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_appljamkit_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_appljamkit_v1_events_proto_goTypes = []any{
-	(*ConnectHello)(nil),     // 0: appljamkit.v1.ConnectHello
-	(*LeaveRoom)(nil),        // 1: appljamkit.v1.LeaveRoom
-	(*Heartbeat)(nil),        // 2: appljamkit.v1.Heartbeat
-	(*HostTransfer)(nil),     // 3: appljamkit.v1.HostTransfer
-	(*PermissionChange)(nil), // 4: appljamkit.v1.PermissionChange
-	(*RoomState)(nil),        // 5: appljamkit.v1.RoomState
-	(*ClientEvent)(nil),      // 6: appljamkit.v1.ClientEvent
-	(*Presence)(nil),         // 7: appljamkit.v1.Presence
-	(*RoomError)(nil),        // 8: appljamkit.v1.RoomError
-	(*ServerEvent)(nil),      // 9: appljamkit.v1.ServerEvent
-	(*QueueState)(nil),       // 10: appljamkit.v1.QueueState
-	(*PlaybackState)(nil),    // 11: appljamkit.v1.PlaybackState
-	(*ClockProbe)(nil),       // 12: appljamkit.v1.ClockProbe
-	(*PlayRequest)(nil),      // 13: appljamkit.v1.PlayRequest
-	(*Readiness)(nil),        // 14: appljamkit.v1.Readiness
-	(*DriftReport)(nil),      // 15: appljamkit.v1.DriftReport
-	(*QueueMutation)(nil),    // 16: appljamkit.v1.QueueMutation
-	(*TrackPrepare)(nil),     // 17: appljamkit.v1.TrackPrepare
-	(*PlaybackSchedule)(nil), // 18: appljamkit.v1.PlaybackSchedule
-	(*ClockReply)(nil),       // 19: appljamkit.v1.ClockReply
-	(*DriftAssessment)(nil),  // 20: appljamkit.v1.DriftAssessment
+	(*ConnectHello)(nil),      // 0: appljamkit.v1.ConnectHello
+	(*LeaveRoom)(nil),         // 1: appljamkit.v1.LeaveRoom
+	(*Heartbeat)(nil),         // 2: appljamkit.v1.Heartbeat
+	(*HostTransfer)(nil),      // 3: appljamkit.v1.HostTransfer
+	(*PermissionChange)(nil),  // 4: appljamkit.v1.PermissionChange
+	(*RemoveParticipant)(nil), // 5: appljamkit.v1.RemoveParticipant
+	(*EndRoom)(nil),           // 6: appljamkit.v1.EndRoom
+	(*RoomState)(nil),         // 7: appljamkit.v1.RoomState
+	(*RecoveryComplete)(nil),  // 8: appljamkit.v1.RecoveryComplete
+	(*CommandAccepted)(nil),   // 9: appljamkit.v1.CommandAccepted
+	(*ClientEvent)(nil),       // 10: appljamkit.v1.ClientEvent
+	(*Presence)(nil),          // 11: appljamkit.v1.Presence
+	(*RoomError)(nil),         // 12: appljamkit.v1.RoomError
+	(*ServerEvent)(nil),       // 13: appljamkit.v1.ServerEvent
+	(*QueueState)(nil),        // 14: appljamkit.v1.QueueState
+	(*PlaybackState)(nil),     // 15: appljamkit.v1.PlaybackState
+	(*ClockProbe)(nil),        // 16: appljamkit.v1.ClockProbe
+	(*PlayRequest)(nil),       // 17: appljamkit.v1.PlayRequest
+	(*Readiness)(nil),         // 18: appljamkit.v1.Readiness
+	(*DriftReport)(nil),       // 19: appljamkit.v1.DriftReport
+	(*QueueMutation)(nil),     // 20: appljamkit.v1.QueueMutation
+	(*PauseRequest)(nil),      // 21: appljamkit.v1.PauseRequest
+	(*SeekRequest)(nil),       // 22: appljamkit.v1.SeekRequest
+	(*TrackPrepare)(nil),      // 23: appljamkit.v1.TrackPrepare
+	(*PlaybackSchedule)(nil),  // 24: appljamkit.v1.PlaybackSchedule
+	(*ClockReply)(nil),        // 25: appljamkit.v1.ClockReply
+	(*DriftAssessment)(nil),   // 26: appljamkit.v1.DriftAssessment
 }
 var file_appljamkit_v1_events_proto_depIdxs = []int32{
-	10, // 0: appljamkit.v1.RoomState.queue:type_name -> appljamkit.v1.QueueState
-	11, // 1: appljamkit.v1.RoomState.playback:type_name -> appljamkit.v1.PlaybackState
+	14, // 0: appljamkit.v1.RoomState.queue:type_name -> appljamkit.v1.QueueState
+	15, // 1: appljamkit.v1.RoomState.playback:type_name -> appljamkit.v1.PlaybackState
 	0,  // 2: appljamkit.v1.ClientEvent.hello:type_name -> appljamkit.v1.ConnectHello
 	1,  // 3: appljamkit.v1.ClientEvent.leave:type_name -> appljamkit.v1.LeaveRoom
 	2,  // 4: appljamkit.v1.ClientEvent.heartbeat:type_name -> appljamkit.v1.Heartbeat
-	12, // 5: appljamkit.v1.ClientEvent.clock_probe:type_name -> appljamkit.v1.ClockProbe
-	13, // 6: appljamkit.v1.ClientEvent.play:type_name -> appljamkit.v1.PlayRequest
-	14, // 7: appljamkit.v1.ClientEvent.readiness:type_name -> appljamkit.v1.Readiness
-	15, // 8: appljamkit.v1.ClientEvent.drift:type_name -> appljamkit.v1.DriftReport
-	16, // 9: appljamkit.v1.ClientEvent.queue:type_name -> appljamkit.v1.QueueMutation
+	16, // 5: appljamkit.v1.ClientEvent.clock_probe:type_name -> appljamkit.v1.ClockProbe
+	17, // 6: appljamkit.v1.ClientEvent.play:type_name -> appljamkit.v1.PlayRequest
+	18, // 7: appljamkit.v1.ClientEvent.readiness:type_name -> appljamkit.v1.Readiness
+	19, // 8: appljamkit.v1.ClientEvent.drift:type_name -> appljamkit.v1.DriftReport
+	20, // 9: appljamkit.v1.ClientEvent.queue:type_name -> appljamkit.v1.QueueMutation
 	3,  // 10: appljamkit.v1.ClientEvent.host_transfer:type_name -> appljamkit.v1.HostTransfer
 	4,  // 11: appljamkit.v1.ClientEvent.permission_change:type_name -> appljamkit.v1.PermissionChange
-	7,  // 12: appljamkit.v1.ServerEvent.presence:type_name -> appljamkit.v1.Presence
-	17, // 13: appljamkit.v1.ServerEvent.prepare:type_name -> appljamkit.v1.TrackPrepare
-	18, // 14: appljamkit.v1.ServerEvent.schedule:type_name -> appljamkit.v1.PlaybackSchedule
-	10, // 15: appljamkit.v1.ServerEvent.queue:type_name -> appljamkit.v1.QueueState
-	19, // 16: appljamkit.v1.ServerEvent.clock_reply:type_name -> appljamkit.v1.ClockReply
-	8,  // 17: appljamkit.v1.ServerEvent.error:type_name -> appljamkit.v1.RoomError
-	2,  // 18: appljamkit.v1.ServerEvent.heartbeat:type_name -> appljamkit.v1.Heartbeat
-	3,  // 19: appljamkit.v1.ServerEvent.host_transfer:type_name -> appljamkit.v1.HostTransfer
-	5,  // 20: appljamkit.v1.ServerEvent.snapshot:type_name -> appljamkit.v1.RoomState
-	11, // 21: appljamkit.v1.ServerEvent.playback_state:type_name -> appljamkit.v1.PlaybackState
-	20, // 22: appljamkit.v1.ServerEvent.drift_assessment:type_name -> appljamkit.v1.DriftAssessment
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	21, // 12: appljamkit.v1.ClientEvent.pause:type_name -> appljamkit.v1.PauseRequest
+	22, // 13: appljamkit.v1.ClientEvent.seek:type_name -> appljamkit.v1.SeekRequest
+	5,  // 14: appljamkit.v1.ClientEvent.remove_participant:type_name -> appljamkit.v1.RemoveParticipant
+	6,  // 15: appljamkit.v1.ClientEvent.end_room:type_name -> appljamkit.v1.EndRoom
+	11, // 16: appljamkit.v1.ServerEvent.presence:type_name -> appljamkit.v1.Presence
+	23, // 17: appljamkit.v1.ServerEvent.prepare:type_name -> appljamkit.v1.TrackPrepare
+	24, // 18: appljamkit.v1.ServerEvent.schedule:type_name -> appljamkit.v1.PlaybackSchedule
+	14, // 19: appljamkit.v1.ServerEvent.queue:type_name -> appljamkit.v1.QueueState
+	25, // 20: appljamkit.v1.ServerEvent.clock_reply:type_name -> appljamkit.v1.ClockReply
+	12, // 21: appljamkit.v1.ServerEvent.error:type_name -> appljamkit.v1.RoomError
+	2,  // 22: appljamkit.v1.ServerEvent.heartbeat:type_name -> appljamkit.v1.Heartbeat
+	3,  // 23: appljamkit.v1.ServerEvent.host_transfer:type_name -> appljamkit.v1.HostTransfer
+	7,  // 24: appljamkit.v1.ServerEvent.snapshot:type_name -> appljamkit.v1.RoomState
+	15, // 25: appljamkit.v1.ServerEvent.playback_state:type_name -> appljamkit.v1.PlaybackState
+	26, // 26: appljamkit.v1.ServerEvent.drift_assessment:type_name -> appljamkit.v1.DriftAssessment
+	4,  // 27: appljamkit.v1.ServerEvent.permission_change:type_name -> appljamkit.v1.PermissionChange
+	6,  // 28: appljamkit.v1.ServerEvent.room_ended:type_name -> appljamkit.v1.EndRoom
+	8,  // 29: appljamkit.v1.ServerEvent.recovery_complete:type_name -> appljamkit.v1.RecoveryComplete
+	9,  // 30: appljamkit.v1.ServerEvent.command_accepted:type_name -> appljamkit.v1.CommandAccepted
+	31, // [31:31] is the sub-list for method output_type
+	31, // [31:31] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_appljamkit_v1_events_proto_init() }
@@ -1108,7 +1599,7 @@ func file_appljamkit_v1_events_proto_init() {
 	file_appljamkit_v1_clock_proto_init()
 	file_appljamkit_v1_playback_proto_init()
 	file_appljamkit_v1_queue_proto_init()
-	file_appljamkit_v1_events_proto_msgTypes[6].OneofWrappers = []any{
+	file_appljamkit_v1_events_proto_msgTypes[10].OneofWrappers = []any{
 		(*ClientEvent_Hello)(nil),
 		(*ClientEvent_Leave)(nil),
 		(*ClientEvent_Heartbeat)(nil),
@@ -1119,8 +1610,12 @@ func file_appljamkit_v1_events_proto_init() {
 		(*ClientEvent_Queue)(nil),
 		(*ClientEvent_HostTransfer)(nil),
 		(*ClientEvent_PermissionChange)(nil),
+		(*ClientEvent_Pause)(nil),
+		(*ClientEvent_Seek)(nil),
+		(*ClientEvent_RemoveParticipant)(nil),
+		(*ClientEvent_EndRoom)(nil),
 	}
-	file_appljamkit_v1_events_proto_msgTypes[9].OneofWrappers = []any{
+	file_appljamkit_v1_events_proto_msgTypes[13].OneofWrappers = []any{
 		(*ServerEvent_Presence)(nil),
 		(*ServerEvent_Prepare)(nil),
 		(*ServerEvent_Schedule)(nil),
@@ -1132,6 +1627,10 @@ func file_appljamkit_v1_events_proto_init() {
 		(*ServerEvent_Snapshot)(nil),
 		(*ServerEvent_PlaybackState)(nil),
 		(*ServerEvent_DriftAssessment)(nil),
+		(*ServerEvent_PermissionChange)(nil),
+		(*ServerEvent_RoomEnded)(nil),
+		(*ServerEvent_RecoveryComplete)(nil),
+		(*ServerEvent_CommandAccepted)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1139,7 +1638,7 @@ func file_appljamkit_v1_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_appljamkit_v1_events_proto_rawDesc), len(file_appljamkit_v1_events_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

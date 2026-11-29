@@ -1,0 +1,17 @@
+[
+  {
+    "path": ".tooling/jamkit-swift-fixture",
+    "bytes": 16843498,
+    "sha256": "124111ab0ea01229ba799f357805043c2c7d77d2d2d2a5e6176e0430ef3857fd"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitProtocol.swiftmodule",
+    "bytes": 1251220,
+    "sha256": "35ad5a4a50b6b6f3013f4a67062e21a013d9ee3bb669f81aba09295fe76a31ea"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitCore.swiftmodule",
+    "bytes": 39164,
+    "sha256": "7f6ffaf5991d782255b1612630ca6868e2009f683da866f3bf15d81ea9820c45"
+  }
+]

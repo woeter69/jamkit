@@ -1,0 +1,21 @@
+ok  	appljamkit/backend/cmd/devcredentials	1.024s
+ok  	appljamkit/backend/cmd/loadtest	9.886s
+?   	appljamkit/backend/cmd/migrate	[no test files]
+ok  	appljamkit/backend/cmd/participant	8.647s
+ok  	appljamkit/backend/cmd/server	1.132s
+?   	appljamkit/backend/cmd/simulator	[no test files]
+?   	appljamkit/backend/gen/appljamkit/v1	[no test files]
+ok  	appljamkit/backend/internal/auth	1.039s
+ok  	appljamkit/backend/internal/clientstate	1.037s
+ok  	appljamkit/backend/internal/clock	1.030s
+ok  	appljamkit/backend/internal/config	1.030s
+ok  	appljamkit/backend/internal/playback	1.025s
+ok  	appljamkit/backend/internal/queue	1.035s
+ok  	appljamkit/backend/internal/room	1.116s
+ok  	appljamkit/backend/internal/simulation	1.597s
+ok  	appljamkit/backend/internal/storage	1.343s
+?   	appljamkit/backend/internal/storage/db	[no test files]
+ok  	appljamkit/backend/internal/syncengine	1.018s
+?   	appljamkit/backend/internal/testdb	[no test files]
+ok  	appljamkit/backend/internal/transport	3.512s
+ok  	appljamkit/backend/migrations	1.180s

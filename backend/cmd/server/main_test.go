@@ -11,11 +11,15 @@ import (
 	"math/big"
 	"net"
 	"net/http"
+	"os"
 	"testing"
 	"time"
 
 	pb "appljamkit/backend/gen/appljamkit/v1"
 	"appljamkit/backend/internal/auth"
+	"appljamkit/backend/internal/storage"
+	"appljamkit/backend/migrations"
+	"github.com/jackc/pgx/v5"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials"
@@ -52,9 +56,29 @@ func TestTLSServerAuthenticationAndShutdown(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer healthListener.Close()
+	var database *storage.Store
+	if databaseURL := os.Getenv("JAMKIT_TEST_DATABASE_URL"); databaseURL != "" {
+		conn, err := pgx.Connect(ctx, databaseURL)
+		if err != nil {
+			t.Fatal(err)
+		}
+		err = migrations.Apply(ctx, conn)
+		_ = conn.Close(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		database, err = storage.Open(ctx, databaseURL)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer database.Close()
+		if err := database.CheckSchema(ctx); err != nil {
+			t.Fatal(err)
+		}
+	}
 	done := make(chan error, 1)
 	go func() {
-		done <- serve(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), grpcListener, healthListener, serverTLS, verifier)
+		done <- serve(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), grpcListener, healthListener, serverTLS, verifier, database)
 	}()
 	healthClient := &http.Client{Timeout: time.Second}
 	response, err := healthClient.Get("http://" + healthListener.Addr().String() + "/healthz")
@@ -65,6 +89,15 @@ func TestTLSServerAuthenticationAndShutdown(t *testing.T) {
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("health status %d", response.StatusCode)
 	}
+	ready, err := healthClient.Get("http://" + healthListener.Addr().String() + "/readyz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ready.Body.Close()
+	if ready.StatusCode != http.StatusOK {
+		t.Fatalf("readiness status %d", ready.StatusCode)
+	}
+
 	conn, err := grpc.NewClient("passthrough:///"+grpcListener.Addr().String(), grpc.WithTransportCredentials(credentials.NewTLS(clientTLS)))
 	if err != nil {
 		t.Fatal(err)
@@ -97,6 +130,31 @@ func TestTLSServerAuthenticationAndShutdown(t *testing.T) {
 	if first.GetSnapshot().GetHostId() != "verified-user" {
 		t.Fatalf("host: %+v", first.GetSnapshot())
 	}
+	library := pb.NewLibraryServiceClient(conn)
+	profile, profileErr := library.GetAccount(clientCtx, &pb.GetAccountRequest{})
+	if database != nil {
+		if profileErr != nil {
+			t.Fatal(profileErr)
+		}
+		if profile.GetAccount().GetParticipantId() != "verified-user" {
+			t.Fatal("durable identity trusted forged header")
+		}
+	} else if status.Code(profileErr) != codes.FailedPrecondition {
+		t.Fatalf("unconfigured durable API: %v", profileErr)
+	}
+	if database != nil {
+		database.Close()
+		unavailable, err := healthClient.Get("http://" + healthListener.Addr().String() + "/readyz")
+		if err != nil {
+			t.Fatal(err)
+		}
+		unavailable.Body.Close()
+		if unavailable.StatusCode != http.StatusServiceUnavailable {
+			t.Fatalf("closed database readiness: %d", unavailable.StatusCode)
+		}
+	}
+
+	healthClient.CloseIdleConnections()
 	clientCancel()
 	cancel()
 	select {

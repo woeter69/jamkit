@@ -1,0 +1,24 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.14s)
+[1/17] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[2/17] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[3/17] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[4/17] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[5/17] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[6/17] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[7/17] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[8/17] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[9/17] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[10/17] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[11/17] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[12/17] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[13/17] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[14/17] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[15/17] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[16/17] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[17/17] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

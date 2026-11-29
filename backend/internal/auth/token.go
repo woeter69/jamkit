@@ -15,8 +15,9 @@ const MaxAccessLifetime = 15 * time.Minute
 var ErrInvalidToken = errors.New("invalid access token")
 
 type Identity struct {
-	UserID  string
-	TokenID string
+	UserID    string
+	TokenID   string
+	ExpiresAt time.Time
 }
 
 type Issuer struct {
@@ -69,5 +70,5 @@ func (v *Verifier) Verify(raw string, now time.Time) (Identity, error) {
 	if claims.ExpiresAt.Time.Sub(claims.IssuedAt.Time) > MaxAccessLifetime || !claims.ExpiresAt.Time.After(claims.IssuedAt.Time) {
 		return Identity{}, ErrInvalidToken
 	}
-	return Identity{UserID: claims.Subject, TokenID: claims.ID}, nil
+	return Identity{UserID: claims.Subject, TokenID: claims.ID, ExpiresAt: claims.ExpiresAt.Time}, nil
 }

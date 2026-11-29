@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.ui.RoomUiHostTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:42:03.583Z" hostname="cachyos-x8664" time="1.513">
+  <properties/>
+  <testcase name="tokenIsMaskedAndClearedAfterConnect" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.338"/>
+  <testcase name="readyFormsSendActualNameAndInvite" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.257"/>
+  <testcase name="unavailableSignInExplainsLocalPlayerAndDevelopmentPath" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.064"/>
+  <testcase name="guestsCannotDrivePlaybackOrRemoveTheHostsTracks" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.163"/>
+  <testcase name="expandedShellUsesRailAndRendersRoomFromActualStateInput" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.163"/>
+  <testcase name="darkLargeTextRoomRemainsScrollableAndLeaveIsReachable" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.158"/>
+  <testcase name="hostQueueActionsAndRoomEndConfirmationWork" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.127"/>
+  <testcase name="recoveredUncertaintyBlocksQueueAndRequiresExplicitReview" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.075"/>
+  <testcase name="tokenIsNotSavedAcrossStateRestoration" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.167"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

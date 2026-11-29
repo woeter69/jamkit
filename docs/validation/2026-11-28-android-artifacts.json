@@ -1,0 +1,14 @@
+{
+  "android/app/build/outputs/apk/debug/app-debug.apk": {
+    "bytes": 20575500,
+    "sha256": "92e84e0f3636f581216d997c0be7ee43804fc7eab30b54c99d4dd5433baa65b3"
+  },
+  "android/app/build/outputs/apk/release/app-release-unsigned.apk": {
+    "bytes": 2076729,
+    "sha256": "027095a6e7ee13f861a47d9a83c49aa54d2ffeebbad238d30aff6bf0b10920e6"
+  },
+  "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": {
+    "bytes": 1072715,
+    "sha256": "f7a6b3dcefff60c7b8ac12a05e3a98b2cfce9dd5a0d0ec13b4059ea1887325ca"
+  }
+}

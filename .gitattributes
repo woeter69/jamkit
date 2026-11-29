@@ -1,0 +1,5 @@
+# Preserve the official Windows wrapper's CRLF line endings.
+android/gradlew.bat whitespace=cr-at-eol
+
+# Captured tool output is retained byte for byte, including terminal whitespace.
+docs/validation/*.txt -whitespace

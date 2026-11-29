@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.audio.RoomPlaybackControllerTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:30:26.392Z" hostname="cachyos-x8664" time="0.178">
+  <properties/>
+  <testcase name="newGenerationCancelsSlowPreparationAndNeverReadiesOrStartsOldTrack" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.093"/>
+  <testcase name="disconnectAndBackgroundCancelStartsAndForegroundNeedsFreshClock" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.008"/>
+  <testcase name="networkInvalidationDuringBackgroundCannotStartPlaybackUntilForegroundAndCalibration" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.008"/>
+  <testcase name="scheduledStartMapsServerTimeAndPlayingTransitionDoesNotReprepareOrRearm" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.005"/>
+  <testcase name="staleClockPausesAndFreshSamplesRearmCatchupWithoutPreparingAgain" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.009"/>
+  <testcase name="pauseCancelsAnArmedStartAndRestoresServerPosition" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.005"/>
+  <testcase name="driftUsesObservationTimestampAndRejectsOldProviderFrames" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.005"/>
+  <testcase name="overlappingTimingInvalidationsWaitForEveryClockReset" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.006"/>
+  <testcase name="endAndCloseReleasePendingStartsWithoutSendingPlayCommands" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.004"/>
+  <testcase name="uncertainClockAndSignalQueueFailureStopReadiness" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.003"/>
+  <testcase name="unsupportedProviderDurationCapabilitiesAndPreparationFailureCannotReady" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.007"/>
+  <testcase name="latePlayingSnapshotCatchesUpFromReferenceAndBasePosition" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.003"/>
+  <testcase name="correctionsRequireCurrentVersionFreshObservationAndCooldown" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.009"/>
+  <testcase name="networkChangeImmediatelyCancelsArmedStartWhileClockResetIsSuspended" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.006"/>
+  <testcase name="readinessWaitsForPreparationAndFiveFreshClockSamples" classname="dev.jamkit.android.audio.RoomPlaybackControllerTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

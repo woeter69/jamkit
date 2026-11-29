@@ -8,6 +8,7 @@ import (
 )
 
 type Server struct {
+	DatabaseURL      string
 	GRPCListen       string
 	HealthListen     string
 	TLSCertFile      string
@@ -20,6 +21,7 @@ type Server struct {
 
 func LoadServer() (Server, error) {
 	c := Server{
+		DatabaseURL:      os.Getenv("DATABASE_URL"),
 		GRPCListen:       getenv("JAMKIT_GRPC_LISTEN", "127.0.0.1:7443"),
 		HealthListen:     getenv("JAMKIT_HEALTH_LISTEN", "127.0.0.1:8081"),
 		TLSCertFile:      os.Getenv("JAMKIT_TLS_CERT_FILE"),

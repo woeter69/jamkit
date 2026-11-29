@@ -1,0 +1,51 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/home/hy/code/projects/jamkit/.tooling/android-user
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :protocol:protobufDummy UP-TO-DATE
+> Task :protocol:extractIncludeProto UP-TO-DATE
+> Task :protocol:extractProto UP-TO-DATE
+> Task :protocol:generateProto UP-TO-DATE
+> Task :protocol:compileKotlin UP-TO-DATE
+> Task :protocol:compileJava UP-TO-DATE
+> Task :network:compileKotlin UP-TO-DATE
+> Task :network:compileJava NO-SOURCE
+> Task :network:processResources NO-SOURCE
+> Task :network:classes UP-TO-DATE
+> Task :network:jar UP-TO-DATE
+> Task :network:processTestResources NO-SOURCE
+> Task :protocol:processProtoResources UP-TO-DATE
+> Task :protocol:processResources UP-TO-DATE
+> Task :protocol:classes UP-TO-DATE
+> Task :protocol:jar UP-TO-DATE
+
+> Task :network:compileTestKotlin
+w: file:///home/hy/code/projects/jamkit/android/network/src/test/kotlin/dev/jamkit/network/JamRpcClientTest.kt:9:8 'class SelfSignedCertificate : Any' is deprecated. Deprecated in Java.
+w: file:///home/hy/code/projects/jamkit/android/network/src/test/kotlin/dev/jamkit/network/JamRpcClientTest.kt:181:35 'constructor(p0: String!): SelfSignedCertificate' is deprecated. Deprecated in Java.
+
+> Task :network:compileTestJava NO-SOURCE
+> Task :network:testClasses UP-TO-DATE
+
+> Task :network:test FAILED
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/home/hy/code/projects/jamkit/.tooling/android-user
+
+RoomSessionTest > matchingConfirmationCannotRegressWhileWaitingForCatchup FAILED
+    java.lang.AssertionError at RoomSessionTest.kt:83
+
+RoomSessionTest > matchingRejectionCannotReplaceKnownAcceptanceDuringCatchup FAILED
+    java.lang.AssertionError at RoomSessionTest.kt:100
+
+2 tests completed, 2 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':network:test'.
+> There were failing tests. See the report at: file:///home/hy/code/projects/jamkit/android/network/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 17s
+12 actionable tasks: 2 executed, 10 up-to-date

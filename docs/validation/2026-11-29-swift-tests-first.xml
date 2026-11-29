@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="17" failures="0" time="0.8206058869999999">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGeneratedServiceDescriptorsMatchWireMethods" time="0.227252268">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoClientIdentityAndLibraryMessages" time="0.227250654">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testSwiftCommandsSurviveGoDecoding" time="0.122261011">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoSnapshotRecoveryAndUnsignedValues" time="0.122286869">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testInvalidSnapshotIsTransactional" time="0.012308225">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testDecoderBoundsAndMalformedWire" time="0.012313264">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testMalformedPlaybackDoesNotChangeReplica" time="0.00898519">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testOldGenerationCannotReplacePlayback" time="0.008981563">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPresenceQueueHostAndPermissions" time="0.008759212">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPreparationSchedulePlaybackAndEnd" time="0.00876874">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPrivateRepliesDoNotAdvanceSharedState" time="0.00884801">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsMismatchedSnapshotEnvelopes" time="0.00884773">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsSharedEventsAndConfirmationsBeforeRecovery" time="0.009196481">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRequiresSnapshotAndBoundaryBeforeCommands" time="0.009195819">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testScheduleGenerationMustMatchItsState" time="0.008564042">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testSharedSequenceAndVersionValidation" time="0.008564644">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testUnsignedCountersAndMaximumCursor" time="0.008222165">
+</testcase>
+</testsuite>
+</testsuites>

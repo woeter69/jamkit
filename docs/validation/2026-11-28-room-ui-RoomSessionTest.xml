@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.network.RoomSessionTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:10:58.301Z" hostname="cachyos-x8664" time="0.068">
+  <properties/>
+  <testcase name="recoverySilenceAndCommandDeadlinesAreBounded" classname="dev.jamkit.network.RoomSessionTest" time="0.011"/>
+  <testcase name="signalsAndMutationKindsCannotBypassTheSession" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="closeInterruptsBackoffAndSingleUseIsEnforced" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <testcase name="retryDelaysStayInsideCappedJitterWindows" classname="dev.jamkit.network.RoomSessionTest" time="0.002"/>
+  <testcase name="matchingRejectionClearsPendingButUnrelatedRepliesDoNot" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="receivedAcceptanceSurvivesDisconnectBeforeLocalCatchup" classname="dev.jamkit.network.RoomSessionTest" time="0.005"/>
+  <testcase name="recoveryCannotRegressWithinTheSameEpochOrPredateAnAcceptance" classname="dev.jamkit.network.RoomSessionTest" time="0.005"/>
+  <testcase name="aNewEpochRequiresFreshRecoveryButCanRestartItsCursor" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <testcase name="reconnectNeverReplaysPendingCommandsAndRequiresAnExplicitUncertaintyDecision" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <testcase name="handshakeFencesCommandsAndStampsCurrentState" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="outputQueueIsBoundedAndDoesNotClaimUnsentCommands" classname="dev.jamkit.network.RoomSessionTest" time="0.002"/>
+  <testcase name="cancellationAndRoomEndReleaseTheStreamWithoutReconnect" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <testcase name="sequenceGapForcesFreshRecoveryBeforeAnyMoreCommands" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="successWaitsForAcknowledgementAndSharedCatchupInEitherOrder" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <testcase name="authenticationFailureDoesNotRetry" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="flappingDoesNotResetTheRetryBudget" classname="dev.jamkit.network.RoomSessionTest" time="0.003"/>
+  <testcase name="staleCommandConfirmationCannotReportSuccess" classname="dev.jamkit.network.RoomSessionTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

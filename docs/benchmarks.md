@@ -17,9 +17,11 @@ Command, from `backend/`: `go test ./internal/room -run '^$' -bench '^BenchmarkR
 | Queue fan-out, 8 participants | 3,664–4,285 | 2,918–3,583 | 7,725–8,361 | 11,698–13,173 | 743 | 6 |
 | Queue fan-out, 32 participants | 6,671–6,944 | 5,888–6,037 | 10,225–10,839 | 13,518–16,532 | 1,126 | 6 |
 
-This is a baseline for later changes to the room actor. It cannot validate the p99 server target or a concurrent-connection target. CPU utilization, RSS, GC pauses, and network fan-out latency still need a controlled load run.
+This historical upstream baseline predates the current connection takeover and playback control changes; it has not been rerun for those changes. It cannot validate the p99 server target or a concurrent-connection target. CPU utilization, RSS, GC pauses, and network fan-out latency still need a controlled load run.
 
 These are targets, not measurements: server event processing p99 below 1 ms under a defined workload; 10,000 concurrent connections per instance as a scaling target; typical control payload below 256 bytes before transport overhead; favorable LAN clock error below 5 ms; controlled LAN test-audio alignment below 10 ms; controlled remote test-audio alignment below 50 ms.
+
+The load generator now defaults to a 50 ms pause between requests per stream to respect the development server event budget. Reports include `event_interval_millis`; aggregate operations/second includes pacing and is not maximum capacity. `-event-interval 0` deliberately tests overload and may receive `ResourceExhausted`. The service and load generator retain a global ceiling of 512 active streams; the standalone server now also caps concurrent RPC handlers at 64 per socket IP and eight per verified subject, and applies shared admission rates across methods/services. A single-source load check can reach those policy limits first. See [ADR 0025](adr/0025-shared-rpc-admission.md). 10,000 remains a future scaling target.
 
 ## Required measurements
 
@@ -30,3 +32,11 @@ Use Go benchmarks, `go test -race`, `go vet`, pprof, execution trace, Prometheus
 ## Correctness gates
 
 Deterministic fake-clock tests for offset and uncertainty, position prediction, scheduling, drift policy, queue order, permissions, duplicate/stale events, slow-client isolation, backpressure, reconnect, host migration, expiration, shutdown, and persistence. Integration tests run multiple simulator clients. Native tests use XCTest and JUnit. A race-detector pass is required for Go room and transport changes.
+
+Before native client work, demonstrate these clock and recovery cases in the simulator:
+
+- Wall-clock steps leave the monotonic playback timeline unchanged; a new clock ID or room session rejects old samples and schedules. Client sleep invalidates clock estimates and pending starts. Server suspend behavior is separately validated on the deployment OS.
+- Asymmetric delay, aged samples, send queue delay, and clock drift do not produce unjustified accuracy claims; negative-delay or mismatched probes are rejected.
+- Disconnect after prepare, schedule, pause, or seek; replay rebuilds state without executing historical provider actions. Live mutations arriving during recovery or clock sampling supersede older generations.
+- Private replies interleaved with room events create no sequence gaps. Missing/evicted history, an ahead-of-server cursor, or a full recovery queue causes snapshot recovery or an explicit disconnect.
+- Seek/pause cancels scheduled callbacks; queue edits preserve valid schedules. Zero ready participants pause with failure, partial readiness permits progress, and one participant buffering does not pause the room.

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.room.JamCoordinatorTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:41:33.287Z" hostname="cachyos-x8664" time="0.029">
+  <properties/>
+  <testcase name="enteringTakesPlayerBeforeTheRpcAndLeavingDrainsItBeforeLocalReuse" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.004"/>
+  <testcase name="uncertaintyRequiresExplicitReviewAndBackgroundRoutesToBinding" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <testcase name="completingOlderInvitationCannotDismissNewerArrivalOrReplaceActiveRoom" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <testcase name="verifiesIdentityBeforeRoomCreationAndDoesNotExposeTokenInState" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.005"/>
+  <testcase name="expiredAuthenticationDropsCredentialsOnLeave" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <testcase name="roomCreationWithLostResponseIsNeverAutomaticallyRetried" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="failedInvitationJoinPreservesInvitationForReviewAndRetry" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.003"/>
+  <testcase name="invitationNeverConnectsOrJoinsUntilExplicitMatchingAuthenticatedConfirmation" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="guestsCanQueueAndVoteButCannotControlHostPlaybackOrOtherItems" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <testcase name="canceledIdentityLookupClosesItsCandidateAndCannotPublishReady" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <testcase name="joinRequiresReturnedIdentityToMatchVerifiedIdentity" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="identityFailureAndOldServerAreActionableAndReleaseChannel" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="noRoomOperationsBeforeIdentityAndInvalidEndpointsNeverOpen" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="queueAndPlaybackActionsUseProtocolAndRespectPendingState" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

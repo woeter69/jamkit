@@ -77,14 +77,16 @@ func (QueueMutation_Action) EnumDescriptor() ([]byte, []int) {
 }
 
 type QueueItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
-	TrackId       string                 `protobuf:"bytes,3,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
-	AddedBy       string                 `protobuf:"bytes,4,opt,name=added_by,json=addedBy,proto3" json:"added_by,omitempty"`
-	Votes         int32                  `protobuf:"varint,5,opt,name=votes,proto3" json:"votes,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Id       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Provider string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	TrackId  string                 `protobuf:"bytes,3,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
+	AddedBy  string                 `protobuf:"bytes,4,opt,name=added_by,json=addedBy,proto3" json:"added_by,omitempty"`
+	Votes    int32                  `protobuf:"varint,5,opt,name=votes,proto3" json:"votes,omitempty"`
+	// Declared demo metadata only: zero is unknown, maximum 24 hours.
+	DurationMillis int64 `protobuf:"varint,6,opt,name=duration_millis,json=durationMillis,proto3" json:"duration_millis,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *QueueItem) Reset() {
@@ -148,6 +150,13 @@ func (x *QueueItem) GetAddedBy() string {
 func (x *QueueItem) GetVotes() int32 {
 	if x != nil {
 		return x.Votes
+	}
+	return 0
+}
+
+func (x *QueueItem) GetDurationMillis() int64 {
+	if x != nil {
+		return x.DurationMillis
 	}
 	return 0
 }
@@ -268,13 +277,14 @@ var File_appljamkit_v1_queue_proto protoreflect.FileDescriptor
 
 const file_appljamkit_v1_queue_proto_rawDesc = "" +
 	"\n" +
-	"\x19appljamkit/v1/queue.proto\x12\rappljamkit.v1\"\x83\x01\n" +
+	"\x19appljamkit/v1/queue.proto\x12\rappljamkit.v1\"\xac\x01\n" +
 	"\tQueueItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x19\n" +
 	"\btrack_id\x18\x03 \x01(\tR\atrackId\x12\x19\n" +
 	"\badded_by\x18\x04 \x01(\tR\aaddedBy\x12\x14\n" +
-	"\x05votes\x18\x05 \x01(\x05R\x05votes\"\x96\x02\n" +
+	"\x05votes\x18\x05 \x01(\x05R\x05votes\x12'\n" +
+	"\x0fduration_millis\x18\x06 \x01(\x03R\x0edurationMillis\"\x96\x02\n" +
 	"\rQueueMutation\x12;\n" +
 	"\x06action\x18\x01 \x01(\x0e2#.appljamkit.v1.QueueMutation.ActionR\x06action\x12,\n" +
 	"\x04item\x18\x02 \x01(\v2\x18.appljamkit.v1.QueueItemR\x04item\x12\x17\n" +

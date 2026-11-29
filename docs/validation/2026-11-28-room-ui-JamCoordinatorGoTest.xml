@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.room.JamCoordinatorGoTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:11:09.217Z" hostname="cachyos-x8664" time="0.891">
+  <properties/>
+  <testcase name="twoVerifiedParticipantsCreateJoinQueuePlayPauseTransferAndEnd" classname="dev.jamkit.android.room.JamCoordinatorGoTest" time="0.891"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

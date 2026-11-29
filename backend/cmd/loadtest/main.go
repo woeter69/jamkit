@@ -18,6 +18,7 @@ import (
 
 	pb "appljamkit/backend/gen/appljamkit/v1"
 	"appljamkit/backend/internal/auth"
+	"appljamkit/backend/internal/clientstate"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/metadata"
@@ -27,6 +28,7 @@ type options struct {
 	addr, cert, signingKey, issuer, audience string
 	rooms, participants, operations, probes  int
 	timeout                                  time.Duration
+	interval                                 time.Duration
 }
 
 type report struct {
@@ -41,6 +43,7 @@ type report struct {
 	FanoutP95Micros     int64   `json:"fanout_p95_micros"`
 	FanoutP99Micros     int64   `json:"fanout_p99_micros"`
 	ClockProbes         int     `json:"clock_probes"`
+	EventIntervalMillis int64   `json:"event_interval_millis"`
 	ClockRTTP50Micros   int64   `json:"clock_rtt_p50_micros"`
 	ClockRTTP95Micros   int64   `json:"clock_rtt_p95_micros"`
 	ClockRTTP99Micros   int64   `json:"clock_rtt_p99_micros"`
@@ -58,6 +61,7 @@ func main() {
 	flag.IntVar(&o.operations, "operations", 100, "sequential queue moves per room")
 	flag.IntVar(&o.probes, "probes", 10, "clock probes per connection before queue workload")
 	flag.DurationVar(&o.timeout, "timeout", 2*time.Minute, "overall timeout; maximum four minutes")
+	flag.DurationVar(&o.interval, "event-interval", 50*time.Millisecond, "pause between requests per stream; zero deliberately tests overload")
 	flag.Parse()
 	if err := validate(o); err != nil {
 		log.Fatal(err)
@@ -74,8 +78,8 @@ func main() {
 }
 
 func validate(o options) error {
-	if o.addr == "" || o.cert == "" || o.signingKey == "" || o.issuer == "" || o.audience == "" || o.rooms < 1 || o.rooms > 128 || o.participants < 1 || o.participants > 32 || o.operations < 1 || o.operations > 10000 || o.probes < 0 || o.probes > 1000 || o.timeout <= 0 || o.timeout > 4*time.Minute {
-		return errors.New("require -ca and -signing-key; rooms 1-128, participants 1-32, operations 1-10000, probes 0-1000, timeout at most four minutes")
+	if o.addr == "" || o.cert == "" || o.signingKey == "" || o.issuer == "" || o.audience == "" || o.rooms < 1 || o.rooms > 128 || o.participants < 1 || o.participants > 32 || o.operations < 1 || o.operations > 10000 || o.probes < 0 || o.probes > 1000 || o.timeout <= 0 || o.timeout > 4*time.Minute || o.interval < 0 || o.rooms*o.participants > 512 {
+		return errors.New("require -ca and -signing-key; rooms 1-128, participants 1-32, operations 1-10000, probes 0-1000, timeout at most four minutes, nonnegative event interval, at most 512 streams")
 	}
 	return nil
 }
@@ -89,14 +93,16 @@ type clockReply struct {
 	at   time.Time
 }
 type peer struct {
-	id     string
-	conn   *grpc.ClientConn
-	client pb.JamServiceClient
-	ctx    context.Context
-	stream grpc.BidiStreamingClient[pb.ClientEvent, pb.ServerEvent]
-	queue  chan queueDelivery
-	clock  chan clockReply
-	errors chan error
+	binding clientstate.Binding
+	origin  time.Time
+	id      string
+	conn    *grpc.ClientConn
+	client  pb.JamServiceClient
+	ctx     context.Context
+	stream  grpc.BidiStreamingClient[pb.ClientEvent, pb.ServerEvent]
+	queue   chan queueDelivery
+	clock   chan clockReply
+	errors  chan error
 }
 type testRoom struct {
 	id      string
@@ -142,7 +148,7 @@ func run(parent context.Context, o options) (report, error) {
 		if err != nil {
 			return nil, err
 		}
-		p := &peer{id: id, conn: conn, client: pb.NewJamServiceClient(conn), ctx: metadata.AppendToOutgoingContext(ctx, "authorization", "Bearer "+token), queue: make(chan queueDelivery, 1), clock: make(chan clockReply, 1), errors: make(chan error, 1)}
+		p := &peer{origin: time.Now(), id: id, conn: conn, client: pb.NewJamServiceClient(conn), ctx: metadata.AppendToOutgoingContext(ctx, "authorization", "Bearer "+token), queue: make(chan queueDelivery, 1), clock: make(chan clockReply, 1), errors: make(chan error, 1)}
 		all = append(all, p)
 		return p, nil
 	}
@@ -183,14 +189,14 @@ func run(parent context.Context, o options) (report, error) {
 		r.version = state.GetStateVersion()
 		rooms = append(rooms, r)
 	}
-	probeValues, err := runProbes(ctx, cancel, all, o.probes)
+	probeValues, err := runProbes(ctx, cancel, all, o.probes, o.interval)
 	if err != nil {
 		return report{}, err
 	}
 	// Seed a one-item queue and consume every delivery before timing begins.
 	for i := range rooms {
 		r := &rooms[i]
-		if err := r.peers[0].stream.Send(&pb.ClientEvent{RequestId: "seed", ExpectedStateVersion: r.version, Payload: &pb.ClientEvent_Queue{Queue: &pb.QueueMutation{Action: pb.QueueMutation_ACTION_ADD, Item: &pb.QueueItem{Id: "item", Provider: "demo", TrackId: "tone"}}}}); err != nil {
+		if err := r.peers[0].send(&pb.ClientEvent{RequestId: "seed", ExpectedStateVersion: r.version, Payload: &pb.ClientEvent_Queue{Queue: &pb.QueueMutation{Action: pb.QueueMutation_ACTION_ADD, Item: &pb.QueueItem{Id: "item", Provider: "demo", TrackId: "tone"}}}}); err != nil {
 			return report{}, err
 		}
 		for _, p := range r.peers {
@@ -209,7 +215,7 @@ func run(parent context.Context, o options) (report, error) {
 		wg.Add(1)
 		go func(r *testRoom) {
 			defer wg.Done()
-			values, err := exerciseRoom(ctx, r, o.operations)
+			values, err := exerciseRoom(ctx, r, o.operations, o.interval)
 			if err != nil {
 				errCh <- err
 				cancel()
@@ -233,7 +239,7 @@ func run(parent context.Context, o options) (report, error) {
 		return report{}, errors.New("incomplete load samples")
 	}
 	sort.Slice(values, func(i, j int) bool { return values[i] < values[j] })
-	result := report{Rooms: o.rooms, ParticipantsPerRoom: o.participants, Connections: len(all), QueueOperations: len(values), Deliveries: len(values) * o.participants, DurationMillis: elapsed.Milliseconds(), OperationsPerSecond: float64(len(values)) / elapsed.Seconds(), FanoutP50Micros: percentile(values, 50), FanoutP95Micros: percentile(values, 95), FanoutP99Micros: percentile(values, 99), ClockProbes: len(probeValues)}
+	result := report{Rooms: o.rooms, ParticipantsPerRoom: o.participants, Connections: len(all), QueueOperations: len(values), Deliveries: len(values) * o.participants, DurationMillis: elapsed.Milliseconds(), OperationsPerSecond: float64(len(values)) / elapsed.Seconds(), FanoutP50Micros: percentile(values, 50), FanoutP95Micros: percentile(values, 95), FanoutP99Micros: percentile(values, 99), ClockProbes: len(probeValues), EventIntervalMillis: o.interval.Milliseconds()}
 	if len(probeValues) > 0 {
 		result.ClockRTTP50Micros, result.ClockRTTP95Micros, result.ClockRTTP99Micros = percentile(probeValues, 50), percentile(probeValues, 95), percentile(probeValues, 99)
 	}
@@ -244,7 +250,7 @@ func percentile(sorted []time.Duration, p int) int64 {
 	return sorted[(len(sorted)*p+99)/100-1].Microseconds()
 }
 
-func runProbes(ctx context.Context, cancel context.CancelFunc, peers []*peer, count int) ([]time.Duration, error) {
+func runProbes(ctx context.Context, cancel context.CancelFunc, peers []*peer, count int, interval time.Duration) ([]time.Duration, error) {
 	if count == 0 {
 		return nil, nil
 	}
@@ -257,15 +263,23 @@ func runProbes(ctx context.Context, cancel context.CancelFunc, peers []*peer, co
 			defer wg.Done()
 			values := make([]time.Duration, 0, count)
 			for i := 0; i < count; i++ {
+				if i > 0 {
+					if err := waitInterval(ctx, interval); err != nil {
+						errs <- err
+						cancel()
+						return
+					}
+				}
 				start := time.Now()
-				if err := p.stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_ClockProbe{ClockProbe: &pb.ClockProbe{ClientSendUnixNanos: start.UnixNano()}}}); err != nil {
+				sent := int64(time.Since(p.origin))
+				if err := p.send(&pb.ClientEvent{Payload: &pb.ClientEvent_ClockProbe{ClockProbe: &pb.ClockProbe{ClientSendElapsedNanos: sent, ProbeId: uint64(i + 1)}}}); err != nil {
 					errs <- err
 					cancel()
 					return
 				}
 				select {
 				case reply := <-p.clock:
-					if reply.sent != start.UnixNano() {
+					if reply.sent != sent {
 						errs <- errors.New("unexpected clock reply")
 						cancel()
 						return
@@ -306,15 +320,28 @@ func (p *peer) connect(roomID string) error {
 		return err
 	}
 	p.stream = stream
-	if err := stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: roomID, ParticipantId: p.id}}}); err != nil {
+	if err := stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: roomID, ParticipantId: p.id, UseElapsedTime: true}}}); err != nil {
 		return err
 	}
 	first, err := stream.Recv()
 	if err != nil {
 		return err
 	}
+	if _, err := p.binding.Apply(first); err != nil {
+		return err
+	}
 	if first.GetSnapshot() == nil {
 		return errors.New("first stream event was not a snapshot")
+	}
+	complete, err := stream.Recv()
+	if err != nil {
+		return err
+	}
+	if _, err := p.binding.Apply(complete); err != nil {
+		return err
+	}
+	if p.binding.Recovering {
+		return clientstate.ErrRecovery
 	}
 	go p.read()
 	return nil
@@ -329,6 +356,17 @@ func (p *peer) read() {
 			default:
 			}
 			return
+		}
+		applied, err := p.binding.Apply(e)
+		if err != nil {
+			select {
+			case p.errors <- err:
+			default:
+			}
+			return
+		}
+		if !applied {
+			continue
 		}
 		if e.GetError() != nil {
 			select {
@@ -346,7 +384,7 @@ func (p *peer) read() {
 		}
 		if e.GetClockReply() != nil {
 			select {
-			case p.clock <- clockReply{sent: e.GetClockReply().GetClientSendUnixNanos(), at: time.Now()}:
+			case p.clock <- clockReply{sent: e.GetClockReply().GetClientSendElapsedNanos(), at: time.Now()}:
 			case <-p.ctx.Done():
 				return
 			}
@@ -365,12 +403,17 @@ func (p *peer) awaitQueue(ctx context.Context) (queueDelivery, error) {
 	}
 }
 
-func exerciseRoom(ctx context.Context, r *testRoom, operations int) ([]time.Duration, error) {
+func exerciseRoom(ctx context.Context, r *testRoom, operations int, interval time.Duration) ([]time.Duration, error) {
 	values := make([]time.Duration, 0, operations)
 	for i := 0; i < operations; i++ {
+		if i > 0 {
+			if err := waitInterval(ctx, interval); err != nil {
+				return nil, err
+			}
+		}
 		start := time.Now()
 		request := &pb.ClientEvent{RequestId: fmt.Sprintf("move-%d", i), ExpectedStateVersion: r.version, Payload: &pb.ClientEvent_Queue{Queue: &pb.QueueMutation{Action: pb.QueueMutation_ACTION_MOVE, ItemId: "item", Position: 0}}}
-		if err := r.peers[0].stream.Send(request); err != nil {
+		if err := r.peers[0].send(request); err != nil {
 			return nil, err
 		}
 		var latest time.Time
@@ -392,4 +435,25 @@ func exerciseRoom(ctx context.Context, r *testRoom, operations int) ([]time.Dura
 		values = append(values, latest.Sub(start))
 	}
 	return values, nil
+}
+
+func waitInterval(ctx context.Context, interval time.Duration) error {
+	if interval <= 0 {
+		return nil
+	}
+	timer := time.NewTimer(interval)
+	defer timer.Stop()
+	select {
+	case <-timer.C:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+func (p *peer) send(event *pb.ClientEvent) error {
+	if err := p.binding.Stamp(event); err != nil {
+		return err
+	}
+	return p.stream.Send(event)
 }

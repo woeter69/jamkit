@@ -1,0 +1,207 @@
+[
+  {
+    "path": "apple/Package.swift",
+    "bytes": 2602,
+    "sha256": "3ec857fdaf825a1815c8a7e78b5077681aa7165268dcbde5efce3bc627ead3c9"
+  },
+  {
+    "path": "apple/Package.resolved",
+    "bytes": 6249,
+    "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/.swift-format",
+    "bytes": 58,
+    "sha256": "fa19632770b81d44d3a2dbccd7a2beed6c4e86b5c6a7439b5400bbc7f794ed8b"
+  },
+  {
+    "path": "scripts/test-swift.sh",
+    "bytes": 1732,
+    "sha256": "12448a4d3ada3af887398a502a63b0527a172d17b089f02fdfa53f49159c6563"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/ClockWindow.swift",
+    "bytes": 7611,
+    "sha256": "47d6a82212905c4d21b20390f9e81b96f62bdd411852810921bbe6520dfe687a"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/RoomEventDecoder.swift",
+    "bytes": 435,
+    "sha256": "47e0deedf59ac860e8cf7c44829c4328e7911a708ad9427da5487f386fff22cf"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/RoomReplica.swift",
+    "bytes": 7757,
+    "sha256": "5df933bf2c47615e55de825c7fb1ec0984a4fe3fcb4093fa9feffd161e932d82"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/AccessTokens.swift",
+    "bytes": 1145,
+    "sha256": "d91c060549e5893a87d32cf7b447dfb06124c1fe545416847c42af9fbb41ba3f"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/BoundedProtobuf.swift",
+    "bytes": 959,
+    "sha256": "4ad68f10743a8c68e61495b072635b3c831ec1165aafc0f861b64bc9ea22f980"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/JamRPCClient.swift",
+    "bytes": 8869,
+    "sha256": "ed56a981fb9f0c602a8f93160946e1fc3fc43a63e13c643c616e6a210e0a8ed5"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/RoomSession.swift",
+    "bytes": 26115,
+    "sha256": "c3094e795f19ac81ba47ac7c4d84ca6e49c2425646c57c6f636cb28e06dbc5f2"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/ServerEndpoint.swift",
+    "bytes": 1755,
+    "sha256": "c7abd2ff38e107fd594df8e13eada22777dbe9058e281f5243c4045c402a3fe0"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/WireLimits.swift",
+    "bytes": 235,
+    "sha256": "881438f40cbe0fbd4ef7453cad3982579c80ee526e6f43b8c60e7aabd1b52477"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.grpc.swift",
+    "bytes": 351,
+    "sha256": "1117c70a05bf629002d05bfc91ad959ed9220ce026bb8e69a48819539c785359"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.pb.swift",
+    "bytes": 10607,
+    "sha256": "d26a2e5a72a78b6cb1b886541ffa219dd5e1aee3662bb29b56c3c5990b6d84a5"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.grpc.swift",
+    "bytes": 352,
+    "sha256": "4addf68e8bfb3ec7b65a712199e08ed63ec6803ad17d32ba9760c5ddc9ec5038"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.pb.swift",
+    "bytes": 69124,
+    "sha256": "56f4a8424e93c40d7f0ec531f143c08c016391e6e14643b8441ef2cda61c6665"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.grpc.swift",
+    "bytes": 46511,
+    "sha256": "eb04e1178611becee9c3e091f6e8cc4f79f0aaa4b84a0285917246e90b6c3aa2"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.pb.swift",
+    "bytes": 39730,
+    "sha256": "afa9c44977834ec8b440aa6fa73036d180138f4d256f9ecb0c9e1f7b8bf63df2"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.grpc.swift",
+    "bytes": 354,
+    "sha256": "0977d8f7d5b577e09fa11c9d0bc3616095662fa7b8d3fbcccc582b99aabc45b9"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.pb.swift",
+    "bytes": 38562,
+    "sha256": "d61c984c8a273e40152193b30c0eec30ff69e2e3d85edbd083fe141b87264d45"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.grpc.swift",
+    "bytes": 351,
+    "sha256": "eec20df3102a29b9574b12218fdfda778d4dde8fbc19bb2dce7cb4b6febd2462"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.pb.swift",
+    "bytes": 10654,
+    "sha256": "450b3a6cd496f59b3bcd093411973a5de58ce557e40301011f15ca0a9eafd0e6"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.grpc.swift",
+    "bytes": 33010,
+    "sha256": "f98f5d46e6f5097af4ff19ec30d11d5ab70a03f8e2d8456881f28a2ea21f25cb"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.pb.swift",
+    "bytes": 14690,
+    "sha256": "8bcee77f41c5df5e91a2ae6fcd06ebee397b9017debab6c95264332702394f16"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/ClockWindowTests.swift",
+    "bytes": 8840,
+    "sha256": "4b9f7f2fdda34b53bb0e03572a0337a9a8f4e3ab99403accfb0bebcd56d1c9e7"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/ProtocolInteropTests.swift",
+    "bytes": 5721,
+    "sha256": "cadd7883fd95a308d7ccaf32830312325ee3357429a44fa6a2d4fd1aaa9536f4"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/RoomReplicaTests.swift",
+    "bytes": 11746,
+    "sha256": "957c254edd96a8e506fb345b9c3bec3f39107edc336a15551584553bfd4ff6cd"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/AccessTokensTests.swift",
+    "bytes": 561,
+    "sha256": "926073c14eba0a32427232ed5ed4153003e0dc9ac14a1873bcf8e8415b74a4e6"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/ConfigurationTests.swift",
+    "bytes": 3380,
+    "sha256": "1a6d0d6a2fbe77e917d8a4d9bb351280a54939d55ccc82b90c0520cbdaecae64"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/NetworkInteropTests.swift",
+    "bytes": 14536,
+    "sha256": "c8cdbca9565f6622b7d390411cd27245ed1c71562e18c66d5d9b87b7be1d4630"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/RoomSessionClockTests.swift",
+    "bytes": 11220,
+    "sha256": "01e3645a6215b6ee84ff4e7a4088ed85d84b182dd268cd4a968ec9bb9b483f6c"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/RoomSessionGoTests.swift",
+    "bytes": 9919,
+    "sha256": "787713050441e5e58b892a44c8f06554751ba1037d137d47a536c069c6b06b0b"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/RoomSessionTests.swift",
+    "bytes": 24289,
+    "sha256": "5621e6150830e8d2c5367ca76245a305a9c529f2ecb107ddbdf3dd026c4d45d9"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/StandaloneServerTests.swift",
+    "bytes": 5672,
+    "sha256": "b1c0a75e60dc3f1a2385bb88eb76b8784c747934e0c4d01e4746baca789284c5"
+  },
+  {
+    "path": "protocol/appljamkit/v1/clock.proto",
+    "bytes": 738,
+    "sha256": "ec44e2cfcab80ae5105c969ac8fffe1d35eba6dc09e8b7a3c6618a5b975bb76f"
+  },
+  {
+    "path": "protocol/appljamkit/v1/events.proto",
+    "bytes": 2979,
+    "sha256": "93f9d1000ce61bebaf879f3feb67e8ecf13733788bf0ca0a1b69c21921cb887e"
+  },
+  {
+    "path": "protocol/appljamkit/v1/library.proto",
+    "bytes": 2253,
+    "sha256": "4fe1ad795008bc659bb7f22213fb5476bdc826ce39a27809f248c7b613a51bf4"
+  },
+  {
+    "path": "protocol/appljamkit/v1/playback.proto",
+    "bytes": 2338,
+    "sha256": "14daef495150f8be8bbf1e2d9eec59a895190f9cb9a315d8bdeb3c0f004899f7"
+  },
+  {
+    "path": "protocol/appljamkit/v1/queue.proto",
+    "bytes": 618,
+    "sha256": "b2a4cb2733d101f41a37232e8b8dde1990f5cc09df8ab34f15d5eef160c23a98"
+  },
+  {
+    "path": "protocol/appljamkit/v1/room.proto",
+    "bytes": 1096,
+    "sha256": "75a711d4e255da2c97db30f496542ce3b09ba9c3db74052feb645abe9f8f5a50"
+  }
+]

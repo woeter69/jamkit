@@ -1,0 +1,44 @@
+{
+  "first": {
+    "tests": 98,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": {
+      "JamkitCoreTests.ClockWindowTests": 11,
+      "JamkitCoreTests.PlaybackTimelineTests": 4,
+      "JamkitCoreTests.ProtocolInteropTests": 4,
+      "JamkitCoreTests.RoomReplicaTests": 13,
+      "JamkitNetworkTests.ConfigurationTests": 5,
+      "JamkitNetworkTests.AccessTokensTests": 1,
+      "JamkitNetworkTests.NetworkInteropTests": 9,
+      "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+      "JamkitNetworkTests.RoomSessionClockTests": 10,
+      "JamkitNetworkTests.RoomSessionGoTests": 2,
+      "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+      "JamkitNetworkTests.RoomSessionTests": 16,
+      "JamkitNetworkTests.StandaloneServerTests": 1
+    }
+  },
+  "repeat": {
+    "tests": 98,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": {
+      "JamkitCoreTests.ClockWindowTests": 11,
+      "JamkitCoreTests.PlaybackTimelineTests": 4,
+      "JamkitCoreTests.ProtocolInteropTests": 4,
+      "JamkitCoreTests.RoomReplicaTests": 13,
+      "JamkitNetworkTests.AccessTokensTests": 1,
+      "JamkitNetworkTests.ConfigurationTests": 5,
+      "JamkitNetworkTests.NetworkInteropTests": 9,
+      "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+      "JamkitNetworkTests.RoomSessionClockTests": 10,
+      "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+      "JamkitNetworkTests.RoomSessionGoTests": 2,
+      "JamkitNetworkTests.RoomSessionTests": 16,
+      "JamkitNetworkTests.StandaloneServerTests": 1
+    }
+  }
+}

@@ -1,0 +1,2 @@
+ok  	appljamkit/backend/internal/transport/testdata/androidfixture	1.012s
+ok  	appljamkit/backend/internal/transport/testdata/swiftfixture	1.025s

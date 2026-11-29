@@ -1,0 +1,17 @@
+[
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitCore.swiftmodule",
+    "bytes": 94356,
+    "sha256": "7c07ce70babcb675278a5e270b8ad718c675c0d562cc41adfb8c5116725b3c5f"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitNetwork.swiftmodule",
+    "bytes": 196028,
+    "sha256": "6a12270e830353853b88afffa2f6e83478957f2833e6592813ff0f7aa300e63d"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitProtocol.swiftmodule",
+    "bytes": 1251220,
+    "sha256": "35ad5a4a50b6b6f3013f4a67062e21a013d9ee3bb669f81aba09295fe76a31ea"
+  }
+]

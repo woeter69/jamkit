@@ -1,0 +1,65 @@
+{
+  "matched": true,
+  "files": [
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.grpc.swift",
+      "before_sha256": "0977d8f7d5b577e09fa11c9d0bc3616095662fa7b8d3fbcccc582b99aabc45b9",
+      "after_sha256": "0977d8f7d5b577e09fa11c9d0bc3616095662fa7b8d3fbcccc582b99aabc45b9"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.grpc.swift",
+      "before_sha256": "4addf68e8bfb3ec7b65a712199e08ed63ec6803ad17d32ba9760c5ddc9ec5038",
+      "after_sha256": "4addf68e8bfb3ec7b65a712199e08ed63ec6803ad17d32ba9760c5ddc9ec5038"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.pb.swift",
+      "before_sha256": "450b3a6cd496f59b3bcd093411973a5de58ce557e40301011f15ca0a9eafd0e6",
+      "after_sha256": "450b3a6cd496f59b3bcd093411973a5de58ce557e40301011f15ca0a9eafd0e6"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.grpc.swift",
+      "before_sha256": "f98f5d46e6f5097af4ff19ec30d11d5ab70a03f8e2d8456881f28a2ea21f25cb",
+      "after_sha256": "f98f5d46e6f5097af4ff19ec30d11d5ab70a03f8e2d8456881f28a2ea21f25cb"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.grpc.swift",
+      "before_sha256": "eec20df3102a29b9574b12218fdfda778d4dde8fbc19bb2dce7cb4b6febd2462",
+      "after_sha256": "eec20df3102a29b9574b12218fdfda778d4dde8fbc19bb2dce7cb4b6febd2462"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.pb.swift",
+      "before_sha256": "afa9c44977834ec8b440aa6fa73036d180138f4d256f9ecb0c9e1f7b8bf63df2",
+      "after_sha256": "afa9c44977834ec8b440aa6fa73036d180138f4d256f9ecb0c9e1f7b8bf63df2"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.grpc.swift",
+      "before_sha256": "1117c70a05bf629002d05bfc91ad959ed9220ce026bb8e69a48819539c785359",
+      "after_sha256": "1117c70a05bf629002d05bfc91ad959ed9220ce026bb8e69a48819539c785359"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.grpc.swift",
+      "before_sha256": "eb04e1178611becee9c3e091f6e8cc4f79f0aaa4b84a0285917246e90b6c3aa2",
+      "after_sha256": "eb04e1178611becee9c3e091f6e8cc4f79f0aaa4b84a0285917246e90b6c3aa2"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.pb.swift",
+      "before_sha256": "8bcee77f41c5df5e91a2ae6fcd06ebee397b9017debab6c95264332702394f16",
+      "after_sha256": "8bcee77f41c5df5e91a2ae6fcd06ebee397b9017debab6c95264332702394f16"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.pb.swift",
+      "before_sha256": "d61c984c8a273e40152193b30c0eec30ff69e2e3d85edbd083fe141b87264d45",
+      "after_sha256": "d61c984c8a273e40152193b30c0eec30ff69e2e3d85edbd083fe141b87264d45"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.pb.swift",
+      "before_sha256": "d26a2e5a72a78b6cb1b886541ffa219dd5e1aee3662bb29b56c3c5990b6d84a5",
+      "after_sha256": "d26a2e5a72a78b6cb1b886541ffa219dd5e1aee3662bb29b56c3c5990b6d84a5"
+    },
+    {
+      "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.pb.swift",
+      "before_sha256": "56f4a8424e93c40d7f0ec531f143c08c016391e6e14643b8441ef2cda61c6665",
+      "after_sha256": "56f4a8424e93c40d7f0ec531f143c08c016391e6e14643b8441ef2cda61c6665"
+    }
+  ]
+}

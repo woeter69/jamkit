@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="33" failures="0" time="1.908529753">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoClientIdentityAndLibraryMessages" time="0.230426047">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGeneratedServiceDescriptorsMatchWireMethods" time="0.230429384">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoSnapshotRecoveryAndUnsignedValues" time="0.123903766">
+</testcase>
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testSwiftCommandsSurviveGoDecoding" time="0.123911681">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testInvalidSnapshotIsTransactional" time="0.013694446">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testDecoderBoundsAndMalformedWire" time="0.013700978">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testOldGenerationCannotReplacePlayback" time="0.009915442">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testMalformedPlaybackDoesNotChangeReplica" time="0.009916053">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPresenceQueueHostAndPermissions" time="0.010082219">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPreparationSchedulePlaybackAndEnd" time="0.010089763">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPrivateRepliesDoNotAdvanceSharedState" time="0.00967697">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsMismatchedSnapshotEnvelopes" time="0.009672391">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsSharedEventsAndConfirmationsBeforeRecovery" time="0.009710243">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRequiresSnapshotAndBoundaryBeforeCommands" time="0.009697719">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testSharedSequenceAndVersionValidation" time="0.009941442">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testScheduleGenerationMustMatchItsState" time="0.00994539">
+</testcase>
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testUnsignedCountersAndMaximumCursor" time="0.111762939">
+</testcase>
+<testcase classname="JamkitNetworkTests.AccessTokensTests" name="testTokenFormatAndRedaction" time="0.111770333">
+</testcase>
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testCodecsRejectOversizedMessages" time="0.015005685">
+</testcase>
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testEndpointValidation" time="0.01500796">
+</testcase>
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testMemoryTokenReplacementAndClearing" time="0.010221965">
+</testcase>
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTLSVersionVerificationAndCertificateValidation" time="0.010221463">
+</testcase>
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTimeoutConfigurationRejectsUnboundedValues" time="0.046964763">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testCallerCancellationStopsLiveStream" time="0.046965995">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testDNSHostnameWorksWithSelectedCA" time="0.059184059">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testGoIdentityRoomStreamConfirmationAndCredentialRotation" time="0.059183348">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSelectedCertificateStillChecksPeerHostname" time="0.04977117">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testScopeExitStopsRetainedClientAndRejectsCertificateBundles" time="0.049773786">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTLS12IsRejected" time="0.054493154">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSystemRootsRejectSelfSignedFixture" time="0.054502612">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTokenSourceFailureIsRedacted" time="0.16640738">
+</testcase>
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testUnaryDeadlineAndMessageBounds" time="0.166408722">
+</testcase>
+<testcase classname="JamkitNetworkTests.StandaloneServerTests" name="testRealServerWithGeneratedDevelopmentCA" time="0.046170485">
+</testcase>
+</testsuite>
+</testsuites>

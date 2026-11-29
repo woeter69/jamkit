@@ -8,7 +8,7 @@ Demo providers use original synthesized or properly licensed local audio. Apple 
 
 ## Apple app
 
-Swift, SwiftUI, Swift Concurrency and actors, gRPC Swift, SwiftProtobuf, MusicKit, Keychain, and XCTest. iOS navigation: Home, Browse, Search, Library, Jam; persistent mini-player opens full-screen Now Playing. macOS: sidebar, browsing area, persistent controls, collapsible queue/Jam pane. Native audio and synchronization run outside view state. SwiftUI is compiled and tested only on macOS with Xcode.
+Swift, SwiftUI, Swift Concurrency and actors, gRPC Swift, SwiftProtobuf, MusicKit, Keychain, and XCTest. iOS navigation: Home, Browse, Search, Library, Jam; persistent mini-player opens full-screen Now Playing. macOS: sidebar, browsing area, persistent controls, collapsible queue/Jam pane. Native audio and synchronization run outside view state. SwiftUI must be compiled and tested on macOS with Xcode. The current [Swift foundation package](../apple/README.md) supplies generated contracts and portable recovery validation, declaring iOS 18/macOS 15 minimums for gRPC Swift 2. Linux checks do not validate those deployment targets or Apple framework behavior. The package now also has a scoped TLS 1.3 POSIX transport with Linux/Go interoperability checks. An actor-owned Swift room session now manages bounded control recovery, command outcomes and matched elapsed-clock sampling. A main-actor demo playback controller now binds preparation, clock quality, readiness, best-effort deadlines and drift advice to an injected provider. SwiftUI, a native audio provider, Apple networking and secure credential adapters remain to be implemented.
 
 ## Android app
 

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.ui.InvitationUiHostTest" tests="10" skipped="0" failures="1" errors="0" timestamp="2026-11-28T17:30:07.344Z" hostname="cachyos-x8664" time="13.591">
+  <properties/>
+  <testcase name="matchingReadyConnectionRequiresExplicitConfirmation" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="2.491"/>
+  <testcase name="shareUsesNativeChooserWithExactLinkCodeAndServer" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.175"/>
+  <testcase name="endedRoomExplainsRevocationInsteadOfPromisingReconnection" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.089"/>
+  <testcase name="reconnectingRoomDoesNotSharePotentiallyStaleInvite" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.091"/>
+  <testcase name="renderedQrDecodesToExactLinkAndDisappearsAfterExpiryOrConnectionLoss" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="10.227">
+    <failure message="java.lang.AssertionError: QR not ready; now=1795887020389, expires=1795890610220&#10;Printing with useUnmergedTree = 'false'&#10;1) Node #207 at (l=0.0, t=0.0, r=360.0, b=800.0)px&#10; |-Node #208 at (l=0.0, t=0.0, r=360.0, b=800.0)px&#10;   IsContainer = 'true'&#10;    |-Node #209 at (l=0.0, t=0.0, r=360.0, b=800.0)px&#10;      CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@1687ea2b'&#10;      IsTraversalGroup = 'true'&#10;      VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'&#10;      Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]&#10;       |-Node #211 at (l=24.0, t=24.0, r=201.0, b=62.0)px&#10;       | Text = '[Evening demo]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #213 at (l=24.0, t=78.0, r=184.0, b=109.0)px&#10;       | LiveRegion = 'Polite'&#10;       | Text = '[Room connected]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #214 at (l=24.0, t=112.0, r=139.0, b=155.0)px&#10;       | Focused = 'false'&#10;       | Role = 'Button'&#10;       | Text = '[Leave Jam]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;       | MergeDescendants = 'true'&#10;       |-Node #219 at (l=24.0, t=173.0, r=115.0, b=200.0)px&#10;       | Text = '[Invite code]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #220 at (l=24.0, t=208.0, r=329.0, b=229.0)px&#10;       | Focused = 'false'&#10;       | Actions = [RequestFocus]&#10;       |  |-Node #222 at (l=24.0, t=208.0, r=329.0, b=229.0)px&#10;       |    Text = '[0123456789abcdef0123456789abcdef]'&#10;       |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #223 at (l=24.0, t=237.0, r=185.0, b=258.0)px&#10;       | Text = '[Server: localhost:7443]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #224 at (l=24.0, t=266.0, r=221.0, b=287.0)px&#10;       | Text = '[Expires 11/29/26, 12:00 AM]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #226 at (l=24.0, t=298.0, r=179.0, b=341.0)px&#10;       | Focused = 'false'&#10;       | Role = 'Button'&#10;       | Text = '[Share invite]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;       | MergeDescendants = 'true'&#10;       |-Node #231 at (l=187.0, t=298.0, r=328.0, b=341.0)px&#10;       | Focused = 'false'&#10;       | Role = 'Button'&#10;       | Text = '[Show QR code]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;       | MergeDescendants = 'true'&#10;       |-Node #235 at (l=24.0, t=359.0, r=240.0, b=390.0)px&#10;       | Text = '[Playback on this device]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #236 at (l=24.0, t=394.0, r=331.0, b=425.0)px&#10;       | LiveRegion = 'Polite'&#10;       | Text = '[Waiting for the room connection]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #240 at (l=24.0, t=470.0, r=225.0, b=502.0)px&#10;       | Text = '[Shared queue]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #241 at (l=225.0, t=465.0, r=336.0, b=508.0)px&#10;       | Focused = 'false'&#10;       | Role = 'Button'&#10;       | Text = '[Add tracks]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;       | MergeDescendants = 'true'&#10;       |-Node #245 at (l=24.0, t=526.0, r=191.0, b=557.0)px&#10;       | Text = '[No tracks queued]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #246 at (l=24.0, t=557.0, r=336.0, b=619.0)px&#10;       | Text = '[Add a demo track from Library to build the shared queue.]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #249 at (l=24.0, t=660.0, r=229.0, b=692.0)px&#10;       | Text = '[People in this Jam]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #253 at (l=24.0, t=714.0, r=120.0, b=745.0)px&#10;       | Text = '[host (you)]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #254 at (l=24.0, t=745.0, r=60.0, b=766.0)px&#10;       | Text = '[Host]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #257 at (l=24.0, t=821.0, r=172.0, b=853.0)px&#10;       | Text = '[Host settings]'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;       |-Node #258 at (l=24.0, t=853.0, r=336.0, b=915.0)px&#10;       | Focused = 'false'&#10;       | Role = 'Switch'&#10;       | Text = '[Guests can control playback]'&#10;       | ToggleableState = 'Off'&#10;       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;       | MergeDescendants = 'true'&#10;       |-Node #262 at (l=24.0, t=918.0, r=144.0, b=961.0)px&#10;         Focused = 'false'&#10;         Role = 'Button'&#10;         Text = '[End Jam]'&#10;         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;         MergeDescendants = 'true'&#10;2) Node #265 at (l=0.0, t=0.0, r=360.0, b=371.0)px&#10; |-Node #266 at (l=0.0, t=0.0, r=360.0, b=371.0)px&#10;   [IsDialog]&#10;    |-Node #267 at (l=0.0, t=0.0, r=360.0, b=371.0)px&#10;      PaneTitle = 'Dialog'&#10;       |-Node #268 at (l=0.0, t=0.0, r=360.0, b=371.0)px&#10;         IsContainer = 'true'&#10;          |-Node #271 at (l=24.0, t=24.0, r=246.0, b=60.0)px&#10;          | Text = '[Invite with QR code]'&#10;          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;          |-Node #273 at (l=24.0, t=76.0, r=336.0, b=275.0)px&#10;          | IsTraversalGroup = 'true'&#10;          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'&#10;          | Actions = [ScrollBy, ScrollByOffset]&#10;          |  |-Node #274 at (l=24.0, t=76.0, r=336.0, b=157.0)px&#10;          |  | Text = '[Scan with a QR reader that opens Jamkit links. Connect to the same server, then confirm joining in Jamkit.]'&#10;          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;          |  |-Node #275 at (l=24.0, t=169.0, r=64.0, b=209.0)px&#10;          |  | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..0.0, steps=0)'&#10;          |  | MergeDescendants = 'true'&#10;          |  |-Node #276 at (l=24.0, t=221.0, r=185.0, b=242.0)px&#10;          |  | Text = '[Server: localhost:7443]'&#10;          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;          |  |-Node #277 at (l=24.0, t=254.0, r=329.0, b=275.0)px&#10;          |    Focused = 'false'&#10;          |    Actions = [RequestFocus]&#10;          |     |-Node #279 at (l=24.0, t=254.0, r=329.0, b=275.0)px&#10;          |       Text = '[0123456789abcdef0123456789abcdef]'&#10;          |       Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]&#10;          |-Node #282 at (l=264.0, t=302.0, r=336.0, b=345.0)px&#10;            Focused = 'false'&#10;            Role = 'Button'&#10;            Text = '[Close]'&#10;            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]&#10;            MergeDescendants = 'true'&#10;DefaultDispatcher-worker-7: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-2: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-8: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-1: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-2: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-4: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-1: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-6: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-5: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)&#10;DefaultDispatcher-worker-3: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)&#10;java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)&#10;app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)" type="java.lang.AssertionError">java.lang.AssertionError: QR not ready; now=1795887020389, expires=1795890610220
+Printing with useUnmergedTree = 'false'
+1) Node #207 at (l=0.0, t=0.0, r=360.0, b=800.0)px
+ |-Node #208 at (l=0.0, t=0.0, r=360.0, b=800.0)px
+   IsContainer = 'true'
+    |-Node #209 at (l=0.0, t=0.0, r=360.0, b=800.0)px
+      CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@1687ea2b'
+      IsTraversalGroup = 'true'
+      VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+      Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+       |-Node #211 at (l=24.0, t=24.0, r=201.0, b=62.0)px
+       | Text = '[Evening demo]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #213 at (l=24.0, t=78.0, r=184.0, b=109.0)px
+       | LiveRegion = 'Polite'
+       | Text = '[Room connected]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #214 at (l=24.0, t=112.0, r=139.0, b=155.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[Leave Jam]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #219 at (l=24.0, t=173.0, r=115.0, b=200.0)px
+       | Text = '[Invite code]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #220 at (l=24.0, t=208.0, r=329.0, b=229.0)px
+       | Focused = 'false'
+       | Actions = [RequestFocus]
+       |  |-Node #222 at (l=24.0, t=208.0, r=329.0, b=229.0)px
+       |    Text = '[0123456789abcdef0123456789abcdef]'
+       |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #223 at (l=24.0, t=237.0, r=185.0, b=258.0)px
+       | Text = '[Server: localhost:7443]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #224 at (l=24.0, t=266.0, r=221.0, b=287.0)px
+       | Text = '[Expires 11/29/26, 12:00 AM]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #226 at (l=24.0, t=298.0, r=179.0, b=341.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[Share invite]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #231 at (l=187.0, t=298.0, r=328.0, b=341.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[Show QR code]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #235 at (l=24.0, t=359.0, r=240.0, b=390.0)px
+       | Text = '[Playback on this device]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #236 at (l=24.0, t=394.0, r=331.0, b=425.0)px
+       | LiveRegion = 'Polite'
+       | Text = '[Waiting for the room connection]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #240 at (l=24.0, t=470.0, r=225.0, b=502.0)px
+       | Text = '[Shared queue]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #241 at (l=225.0, t=465.0, r=336.0, b=508.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[Add tracks]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #245 at (l=24.0, t=526.0, r=191.0, b=557.0)px
+       | Text = '[No tracks queued]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #246 at (l=24.0, t=557.0, r=336.0, b=619.0)px
+       | Text = '[Add a demo track from Library to build the shared queue.]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #249 at (l=24.0, t=660.0, r=229.0, b=692.0)px
+       | Text = '[People in this Jam]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #253 at (l=24.0, t=714.0, r=120.0, b=745.0)px
+       | Text = '[host (you)]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #254 at (l=24.0, t=745.0, r=60.0, b=766.0)px
+       | Text = '[Host]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #257 at (l=24.0, t=821.0, r=172.0, b=853.0)px
+       | Text = '[Host settings]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+       |-Node #258 at (l=24.0, t=853.0, r=336.0, b=915.0)px
+       | Focused = 'false'
+       | Role = 'Switch'
+       | Text = '[Guests can control playback]'
+       | ToggleableState = 'Off'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #262 at (l=24.0, t=918.0, r=144.0, b=961.0)px
+         Focused = 'false'
+         Role = 'Button'
+         Text = '[End Jam]'
+         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+         MergeDescendants = 'true'
+2) Node #265 at (l=0.0, t=0.0, r=360.0, b=371.0)px
+ |-Node #266 at (l=0.0, t=0.0, r=360.0, b=371.0)px
+   [IsDialog]
+    |-Node #267 at (l=0.0, t=0.0, r=360.0, b=371.0)px
+      PaneTitle = 'Dialog'
+       |-Node #268 at (l=0.0, t=0.0, r=360.0, b=371.0)px
+         IsContainer = 'true'
+          |-Node #271 at (l=24.0, t=24.0, r=246.0, b=60.0)px
+          | Text = '[Invite with QR code]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #273 at (l=24.0, t=76.0, r=336.0, b=275.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #274 at (l=24.0, t=76.0, r=336.0, b=157.0)px
+          |  | Text = '[Scan with a QR reader that opens Jamkit links. Connect to the same server, then confirm joining in Jamkit.]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #275 at (l=24.0, t=169.0, r=64.0, b=209.0)px
+          |  | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..0.0, steps=0)'
+          |  | MergeDescendants = 'true'
+          |  |-Node #276 at (l=24.0, t=221.0, r=185.0, b=242.0)px
+          |  | Text = '[Server: localhost:7443]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #277 at (l=24.0, t=254.0, r=329.0, b=275.0)px
+          |    Focused = 'false'
+          |    Actions = [RequestFocus]
+          |     |-Node #279 at (l=24.0, t=254.0, r=329.0, b=275.0)px
+          |       Text = '[0123456789abcdef0123456789abcdef]'
+          |       Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #282 at (l=264.0, t=302.0, r=336.0, b=345.0)px
+            Focused = 'false'
+            Role = 'Button'
+            Text = '[Close]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+DefaultDispatcher-worker-7: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-2: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-8: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-1: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-2: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-4: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-1: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-6: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-5: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+DefaultDispatcher-worker-3: java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+app//kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+	at dev.jamkit.android.ui.InvitationUiHostTest.renderedQrDecodesToExactLinkAndDisappearsAfterExpiryOrConnectionLoss(InvitationUiHostTest.kt:125)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:306)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:318)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:569)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:566)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:99)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:94)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:70)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:549)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:318)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:547)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:427)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:453)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:418)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:403)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:292)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:259)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:278)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:110)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at dev.jamkit.android.ui.InvitationUiHostTest.renderedQrDecodesToExactLinkAndDisappearsAfterExpiryOrConnectionLoss(InvitationUiHostTest.kt:120)
+	... 58 more
+</failure>
+  </testcase>
+  <testcase name="differentServerCannotJoinOrSilentlyChangeConnection" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.072"/>
+  <testcase name="expiredInviteDisablesShareAndQr" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.07"/>
+  <testcase name="activeRoomRequiresLeavingBeforeInvitationJoin" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.071"/>
+  <testcase name="launcherStaysOnListenAndNewInvitationNavigatesOnceWithoutTakingOverLaterTabChoice" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.245"/>
+  <testcase name="invalidInputHasDismissWithoutDisplayingRawUntrustedUri" classname="dev.jamkit.android.ui.InvitationUiHostTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

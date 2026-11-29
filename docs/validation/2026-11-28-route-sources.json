@@ -1,0 +1,262 @@
+{
+  ".github/workflows/android.yml": {
+    "bytes": 1748,
+    "sha256": "6591d63a5ed1e33978b06158998416858a93dba4578c979ede64671fe43a8187"
+  },
+  "android/app/build.gradle.kts": {
+    "bytes": 3222,
+    "sha256": "f23c51e5f3c86bce1f44c2007dfe671c3746b1bf255e3b860e3854597c3ee90f"
+  },
+  "android/app/src/androidTest/java/dev/jamkit/android/PlayerScreenTest.kt": {
+    "bytes": 1195,
+    "sha256": "ede51454f91a77107514eedd3abc58e1522a8f74801d195b549bc8f7af12a332"
+  },
+  "android/app/src/main/AndroidManifest.xml": {
+    "bytes": 1136,
+    "sha256": "31e0b44f7822e6dd7ac97203190bd96641b38d187afd707a9079ab493d0120b7"
+  },
+  "android/app/src/main/java/dev/jamkit/android/MainActivity.kt": {
+    "bytes": 2333,
+    "sha256": "02336d3e57f6f76ea6efddf10ec321eeb930a2ed0f1205f5890375ae73b4c379"
+  },
+  "android/app/src/main/java/dev/jamkit/android/PlayerViewModel.kt": {
+    "bytes": 2297,
+    "sha256": "d775797da2c62faf2fcf546412823fb5ac94570be17ca44adfec4ca5140d08f4"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/AndroidJamPlayback.kt": {
+    "bytes": 2419,
+    "sha256": "bd5bdc0498034dfe7b058c75a4a6fbfa5eebcb084474a94693fa2eeda1bf67ff"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/AudioProvider.kt": {
+    "bytes": 987,
+    "sha256": "a787f80a4dce9aefdb7d7e5bf7c9e94e95f1c0123432da62a6408f103eca1e70"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/DemoCatalog.kt": {
+    "bytes": 1057,
+    "sha256": "1856ac4e59541cda2eb9d2513dc857766e9bdf1de72eceec32cd738bcccd7baa"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/Media3DemoProvider.kt": {
+    "bytes": 7650,
+    "sha256": "120ee17baefb2f9c8565bdea7b05eee7fc27cd8c8518f3d7c1dc2afbac3829b7"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/RoomPlaybackController.kt": {
+    "bytes": 15797,
+    "sha256": "a19a0deb1cf454c9893c47f961b9ec424767970347f1d714cf4c20a0ad5ce950"
+  },
+  "android/app/src/main/java/dev/jamkit/android/audio/WaveAudio.kt": {
+    "bytes": 1905,
+    "sha256": "a7ab09f0cb7573955a29bbce3580f88dd19cd4819cc102bae21c25408dd8e969"
+  },
+  "android/app/src/main/java/dev/jamkit/android/invite/InvitationInbox.kt": {
+    "bytes": 706,
+    "sha256": "a02c50bdbd2b5948078ba35ef300b43259ab74cfea70809e532040f1acce2414"
+  },
+  "android/app/src/main/java/dev/jamkit/android/invite/InviteQr.kt": {
+    "bytes": 926,
+    "sha256": "50a5429f7f26ff5476c182c3ff431503d8513f179383a4ace8240b551aacb9dd"
+  },
+  "android/app/src/main/java/dev/jamkit/android/room/DefaultRouteMonitor.kt": {
+    "bytes": 2335,
+    "sha256": "6c9286f986fd01cce616366aee93753d81dd5cae43a08a090e434b5ec84b1759"
+  },
+  "android/app/src/main/java/dev/jamkit/android/room/JamConnection.kt": {
+    "bytes": 3874,
+    "sha256": "6451622f57b1a1d0cdab4c0afcdbc05cfaf84056e718f89d610aeaaa83fdc264"
+  },
+  "android/app/src/main/java/dev/jamkit/android/room/JamCoordinator.kt": {
+    "bytes": 16346,
+    "sha256": "f75b74143fe3a3dcee6ecb686e44492c66a29e869ea0803ee8ffe5235a288714"
+  },
+  "android/app/src/main/java/dev/jamkit/android/room/PlatformTls.kt": {
+    "bytes": 1156,
+    "sha256": "720c39ce8f1a069d148c9e8f0fdeb96a3b36c5c1f56eda0b23fac5bc8df3bd8b"
+  },
+  "android/app/src/main/java/dev/jamkit/android/ui/InvitationComponents.kt": {
+    "bytes": 7612,
+    "sha256": "eca95a30b257f6285acc977caf7438863d04292156468df85670559ebe5c5e15"
+  },
+  "android/app/src/main/java/dev/jamkit/android/ui/JamRoomScreen.kt": {
+    "bytes": 22131,
+    "sha256": "4bf272075f99a3e3bec350f97e559d84fab65abab89086c79a0c9c4e4ceaf36b"
+  },
+  "android/app/src/main/java/dev/jamkit/android/ui/JamkitApp.kt": {
+    "bytes": 15548,
+    "sha256": "8c7cdc0cfe85d351123dab0501d539e1574c06f1c5a19dcff64cd8764df2ccf0"
+  },
+  "android/app/src/main/java/dev/jamkit/android/ui/Theme.kt": {
+    "bytes": 1506,
+    "sha256": "d19e034767f50329cfd284291de824d9bba77af60f9082a09a21fafc7661755f"
+  },
+  "android/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+    "bytes": 804,
+    "sha256": "bb68c38c11e5df38e5049bb55ac684fd667dd4dae4703db4a29b7e94af008d10"
+  },
+  "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+    "bytes": 295,
+    "sha256": "5dda3c98a845545fc3dbb0d76bdc0aafbe741c92177879b9d27d26c5581a152e"
+  },
+  "android/app/src/main/res/values/colors.xml": {
+    "bytes": 69,
+    "sha256": "60c284606c78a98b0b188e1b00f8878a37596de34b6c966fd20d04f7fa9735cd"
+  },
+  "android/app/src/main/res/values/strings.xml": {
+    "bytes": 12905,
+    "sha256": "b5da792bac238a1aa8411c65c411a90f2100d757dbeee5f48a17a0610563f488"
+  },
+  "android/app/src/main/res/values/themes.xml": {
+    "bytes": 305,
+    "sha256": "f34807517aced9f3e8886b3ac6d94c3aebe26cb5cffed3bf715b64e5941d3996"
+  },
+  "android/app/src/test/java/dev/jamkit/android/InvitationActivityHostTest.kt": {
+    "bytes": 2831,
+    "sha256": "4715849be1c12287856f718c55d55c7617a7c2f5a645aa62465a8d3f808ef0df"
+  },
+  "android/app/src/test/java/dev/jamkit/android/audio/AndroidJamPlaybackHostTest.kt": {
+    "bytes": 4854,
+    "sha256": "e7ef99c18455b96ae3e4ea17b6e637ae9f66b07d78983b828f1af6333a3bc887"
+  },
+  "android/app/src/test/java/dev/jamkit/android/audio/RoomPlaybackControllerTest.kt": {
+    "bytes": 18708,
+    "sha256": "a9c8c22077e063ffead0206bfb619ab4691b0e650646adae481d08f280e7b5f0"
+  },
+  "android/app/src/test/java/dev/jamkit/android/audio/WaveAudioTest.kt": {
+    "bytes": 3277,
+    "sha256": "08aeaba168c309450074f6a50d8e8939f0e913f5dd1b90a6ed3a6fdc8b2e1ad0"
+  },
+  "android/app/src/test/java/dev/jamkit/android/invite/InvitationTest.kt": {
+    "bytes": 2236,
+    "sha256": "a821f4450f36ca3ef2a20a8903c4e1065ca9f4f74e41a5858bcdec9f4335a527"
+  },
+  "android/app/src/test/java/dev/jamkit/android/room/DefaultRouteMonitorTest.kt": {
+    "bytes": 4339,
+    "sha256": "cebd3df851d6b23e1af438bc851f74ee3c48597b7fa5a0a6abeadad58d0734b2"
+  },
+  "android/app/src/test/java/dev/jamkit/android/room/JamCoordinatorGoTest.kt": {
+    "bytes": 11275,
+    "sha256": "18197a3aad8174a7c27fd5d347be92117fb43c79f00c141c9a8affe60d023675"
+  },
+  "android/app/src/test/java/dev/jamkit/android/room/JamCoordinatorTest.kt": {
+    "bytes": 14988,
+    "sha256": "bfe7572a3516fa11c15e35d3a75e4b24ae11ad48fc8246f06ad0cf72dc50f6b1"
+  },
+  "android/app/src/test/java/dev/jamkit/android/ui/InvitationQrHostTest.kt": {
+    "bytes": 4542,
+    "sha256": "753051022f26a21f1aab9da741d4538e616d399d8fc91366d7b98ea8678c9221"
+  },
+  "android/app/src/test/java/dev/jamkit/android/ui/InvitationUiHostTest.kt": {
+    "bytes": 6384,
+    "sha256": "7a79fac6cad963744ad5ec803c5398412a49528291f8fd22cacfb5f90284641c"
+  },
+  "android/app/src/test/java/dev/jamkit/android/ui/RoomUiHostTest.kt": {
+    "bytes": 10305,
+    "sha256": "dcd208800c97d245e685f08592297199594a505b48ee27c23bdb33ef8902861b"
+  },
+  "android/build.gradle.kts": {
+    "bytes": 341,
+    "sha256": "8e582eb66c2adbefd9cb53eee396ab1a407894bf0d2a71fa99224585bdd5cf28"
+  },
+  "android/gradle.properties": {
+    "bytes": 171,
+    "sha256": "72bd163216d05828e30ff163bd19977bae8adc8a23e720ff04fec6d184915b7f"
+  },
+  "android/network/build.gradle.kts": {
+    "bytes": 943,
+    "sha256": "c2d5e08cbb4e93ef0be08f82cfa92ed85318d2e44897c94bfdd0637a33965867"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/AccessTokens.kt": {
+    "bytes": 1902,
+    "sha256": "35c6faef1e1a2f691351a637c54452ffdfd971067c7d5a0029fc27e03c9d0bdf"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/ClockWindow.kt": {
+    "bytes": 5262,
+    "sha256": "9de5b91905c56629c2cb0a9931c647863624c3338c57632f83d590a1bcaaaca4"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/InviteLink.kt": {
+    "bytes": 2522,
+    "sha256": "8884a69dc0f330633d36ea8a09cb99ac1205d70f62d889ae69946561497c321d"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/JamRpcClient.kt": {
+    "bytes": 4724,
+    "sha256": "c7d215271bf71a00c6d3f6504aea8cc8ac7caf7a7b7f1bf057ad04202a411c85"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/RoomReplica.kt": {
+    "bytes": 7400,
+    "sha256": "8c873e9e21ebb9b8cce814ce51ad334ff034b00a64d6b1e7238172095a5106c4"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/RoomSession.kt": {
+    "bytes": 18506,
+    "sha256": "47618e92811738ded606f4e2bdb0478e1ebcdbb5a27fca1f2dada67f24dc378a"
+  },
+  "android/network/src/main/kotlin/dev/jamkit/network/TrustedCertificate.kt": {
+    "bytes": 1831,
+    "sha256": "036dc883108b12955ca808a3f7061ceda80a03767a29d6815d3afc93b851f6bd"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/AccessTokensTest.kt": {
+    "bytes": 2955,
+    "sha256": "be78a435922579be53cf337d9ab4e72ffbf2f0cb4c32433323173ccf5a91e12b"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/ClockWindowTest.kt": {
+    "bytes": 5262,
+    "sha256": "5324c24e2159fc37ca3772ebd904a49b1251730b856b14faedfef78e8b3cac1a"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/GoInteropTest.kt": {
+    "bytes": 8617,
+    "sha256": "9e0900e4fc8d8961977a4993361adeac728d1833302299960cd717090858f087"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/InviteLinkTest.kt": {
+    "bytes": 3017,
+    "sha256": "7f4918cf557c1ff07a9f6633da8ad4e5b37e9f2ce77b6a48c4053a8bb09fbbd1"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/JamRpcClientTest.kt": {
+    "bytes": 11595,
+    "sha256": "67ad112c4775c8cb63598783f5b1a0bc05488783e802dda438b906b940a08099"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/RoomReplicaTest.kt": {
+    "bytes": 7111,
+    "sha256": "7bc6cdf4a4caabdea5dc446adab81d7df893d50f7eee05c3695cb2bdc739ac15"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/RoomSessionClockTest.kt": {
+    "bytes": 3777,
+    "sha256": "b201ea4bef800446bb40929c8af31b9f521be7a39a0eb33bb5ec0575f1658caa"
+  },
+  "android/network/src/test/kotlin/dev/jamkit/network/RoomSessionTest.kt": {
+    "bytes": 15184,
+    "sha256": "d16501deb9ff8a03157f25a1a499117bfb9b5b5d44d95ab28e837e433f541605"
+  },
+  "android/protocol/build.gradle.kts": {
+    "bytes": 1375,
+    "sha256": "950e14d9e9a4de4a5e418f1cf2f0317d08b344f45b64658b12c1880d4e781621"
+  },
+  "android/settings.gradle.kts": {
+    "bytes": 293,
+    "sha256": "fcc39ae3af7904666160647d5353c956d87a84a149870c8e0405d7560f32e89c"
+  },
+  "backend/internal/transport/testdata/androidfixture/main.go": {
+    "bytes": 3493,
+    "sha256": "849f363250194ee5d343a5a4c4d97c755283dfaa51414fb7306a1343f7d08250"
+  },
+  "protocol/appljamkit/v1/clock.proto": {
+    "bytes": 738,
+    "sha256": "ec44e2cfcab80ae5105c969ac8fffe1d35eba6dc09e8b7a3c6618a5b975bb76f"
+  },
+  "protocol/appljamkit/v1/events.proto": {
+    "bytes": 2979,
+    "sha256": "93f9d1000ce61bebaf879f3feb67e8ecf13733788bf0ca0a1b69c21921cb887e"
+  },
+  "protocol/appljamkit/v1/library.proto": {
+    "bytes": 2253,
+    "sha256": "4fe1ad795008bc659bb7f22213fb5476bdc826ce39a27809f248c7b613a51bf4"
+  },
+  "protocol/appljamkit/v1/playback.proto": {
+    "bytes": 2338,
+    "sha256": "14daef495150f8be8bbf1e2d9eec59a895190f9cb9a315d8bdeb3c0f004899f7"
+  },
+  "protocol/appljamkit/v1/queue.proto": {
+    "bytes": 618,
+    "sha256": "b2a4cb2733d101f41a37232e8b8dde1990f5cc09df8ab34f15d5eef160c23a98"
+  },
+  "protocol/appljamkit/v1/room.proto": {
+    "bytes": 1096,
+    "sha256": "75a711d4e255da2c97db30f496542ce3b09ba9c3db74052feb645abe9f8f5a50"
+  }
+}

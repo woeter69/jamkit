@@ -1,0 +1,192 @@
+[
+  {
+    "path": "apple/Package.swift",
+    "bytes": 2588,
+    "sha256": "0ec80640d71f64f94a772e28703e5bb08a9c487e333f317a8276a71a53fdd26d"
+  },
+  {
+    "path": "apple/Package.resolved",
+    "bytes": 6249,
+    "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/.swift-format",
+    "bytes": 58,
+    "sha256": "fa19632770b81d44d3a2dbccd7a2beed6c4e86b5c6a7439b5400bbc7f794ed8b"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/RoomEventDecoder.swift",
+    "bytes": 435,
+    "sha256": "47e0deedf59ac860e8cf7c44829c4328e7911a708ad9427da5487f386fff22cf"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/RoomReplica.swift",
+    "bytes": 7757,
+    "sha256": "5df933bf2c47615e55de825c7fb1ec0984a4fe3fcb4093fa9feffd161e932d82"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/AccessTokens.swift",
+    "bytes": 1145,
+    "sha256": "d91c060549e5893a87d32cf7b447dfb06124c1fe545416847c42af9fbb41ba3f"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/BoundedProtobuf.swift",
+    "bytes": 959,
+    "sha256": "4ad68f10743a8c68e61495b072635b3c831ec1165aafc0f861b64bc9ea22f980"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/JamRPCClient.swift",
+    "bytes": 8869,
+    "sha256": "ed56a981fb9f0c602a8f93160946e1fc3fc43a63e13c643c616e6a210e0a8ed5"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/ServerEndpoint.swift",
+    "bytes": 1755,
+    "sha256": "c7abd2ff38e107fd594df8e13eada22777dbe9058e281f5243c4045c402a3fe0"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/WireLimits.swift",
+    "bytes": 235,
+    "sha256": "881438f40cbe0fbd4ef7453cad3982579c80ee526e6f43b8c60e7aabd1b52477"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.grpc.swift",
+    "bytes": 351,
+    "sha256": "1117c70a05bf629002d05bfc91ad959ed9220ce026bb8e69a48819539c785359"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/clock.pb.swift",
+    "bytes": 10607,
+    "sha256": "d26a2e5a72a78b6cb1b886541ffa219dd5e1aee3662bb29b56c3c5990b6d84a5"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.grpc.swift",
+    "bytes": 352,
+    "sha256": "4addf68e8bfb3ec7b65a712199e08ed63ec6803ad17d32ba9760c5ddc9ec5038"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/events.pb.swift",
+    "bytes": 69124,
+    "sha256": "56f4a8424e93c40d7f0ec531f143c08c016391e6e14643b8441ef2cda61c6665"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.grpc.swift",
+    "bytes": 46511,
+    "sha256": "eb04e1178611becee9c3e091f6e8cc4f79f0aaa4b84a0285917246e90b6c3aa2"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/library.pb.swift",
+    "bytes": 39730,
+    "sha256": "afa9c44977834ec8b440aa6fa73036d180138f4d256f9ecb0c9e1f7b8bf63df2"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.grpc.swift",
+    "bytes": 354,
+    "sha256": "0977d8f7d5b577e09fa11c9d0bc3616095662fa7b8d3fbcccc582b99aabc45b9"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/playback.pb.swift",
+    "bytes": 38562,
+    "sha256": "d61c984c8a273e40152193b30c0eec30ff69e2e3d85edbd083fe141b87264d45"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.grpc.swift",
+    "bytes": 351,
+    "sha256": "eec20df3102a29b9574b12218fdfda778d4dde8fbc19bb2dce7cb4b6febd2462"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/queue.pb.swift",
+    "bytes": 10654,
+    "sha256": "450b3a6cd496f59b3bcd093411973a5de58ce557e40301011f15ca0a9eafd0e6"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.grpc.swift",
+    "bytes": 33010,
+    "sha256": "f98f5d46e6f5097af4ff19ec30d11d5ab70a03f8e2d8456881f28a2ea21f25cb"
+  },
+  {
+    "path": "apple/Sources/JamkitProtocol/appljamkit/v1/room.pb.swift",
+    "bytes": 14690,
+    "sha256": "8bcee77f41c5df5e91a2ae6fcd06ebee397b9017debab6c95264332702394f16"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/ProtocolInteropTests.swift",
+    "bytes": 5721,
+    "sha256": "cadd7883fd95a308d7ccaf32830312325ee3357429a44fa6a2d4fd1aaa9536f4"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/RoomReplicaTests.swift",
+    "bytes": 11746,
+    "sha256": "957c254edd96a8e506fb345b9c3bec3f39107edc336a15551584553bfd4ff6cd"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/AccessTokensTests.swift",
+    "bytes": 561,
+    "sha256": "926073c14eba0a32427232ed5ed4153003e0dc9ac14a1873bcf8e8415b74a4e6"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/ConfigurationTests.swift",
+    "bytes": 3380,
+    "sha256": "1a6d0d6a2fbe77e917d8a4d9bb351280a54939d55ccc82b90c0520cbdaecae64"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/NetworkInteropTests.swift",
+    "bytes": 14544,
+    "sha256": "ef097e7b9bff17545aebb83d2d648dfa2ba958c6f663ae2efc206e26ee4b7ac1"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/StandaloneServerTests.swift",
+    "bytes": 5672,
+    "sha256": "b1c0a75e60dc3f1a2385bb88eb76b8784c747934e0c4d01e4746baca789284c5"
+  },
+  {
+    "path": "scripts/generate-swift-proto.sh",
+    "bytes": 1248,
+    "sha256": "4816efa1e2416ce37f0dff37b2e96891393b16115df43c7d08a69ac7f8784bb6"
+  },
+  {
+    "path": "scripts/test-swift.sh",
+    "bytes": 1732,
+    "sha256": "12448a4d3ada3af887398a502a63b0527a172d17b089f02fdfa53f49159c6563"
+  },
+  {
+    "path": ".github/workflows/swift.yml",
+    "bytes": 1975,
+    "sha256": "40614abfba9875e521dedb17261efcfb9a9fc7ae9623d19eb7f9e3cd802354b0"
+  },
+  {
+    "path": "buf.gen.swift.yaml",
+    "bytes": 303,
+    "sha256": "eba198b58ca161fad837bbe073fdd478643b473898cdfbd4e5b63f86a83cf068"
+  },
+  {
+    "path": "backend/cmd/devcredentials/main.go",
+    "bytes": 5842,
+    "sha256": "19a98ced75004dfa38e7bce5ec891ddbde50742968b001b7302d023aabde5a5f"
+  },
+  {
+    "path": "backend/cmd/devcredentials/main_test.go",
+    "bytes": 3119,
+    "sha256": "b02c412be12cc9f0673fe5d975d5eea90fbf682825e1cb339edd7771efd4d7f3"
+  },
+  {
+    "path": "backend/cmd/loadtest/main_test.go",
+    "bytes": 6054,
+    "sha256": "86d616d7720631c09f211591eb337dab7074f3ec1526a7afae28ccdbf15a604e"
+  },
+  {
+    "path": "backend/cmd/participant/main_test.go",
+    "bytes": 5636,
+    "sha256": "a3950cdcda1206b3216321aa923304bf5127e591a4f79b2568c3d9f090b84712"
+  },
+  {
+    "path": "backend/internal/transport/testdata/androidfixture/main.go",
+    "bytes": 6028,
+    "sha256": "e868a70d296d40e535f2250b42bb871f1bac0754725c2fe5683c1d788cdb3df2"
+  },
+  {
+    "path": "backend/internal/transport/testdata/androidfixture/main_test.go",
+    "bytes": 691,
+    "sha256": "7a892402c60bee9f8f65d97dc87114f990177dbe7ea95eb9a6edc309e1462318"
+  }
+]

@@ -7,7 +7,13 @@
 build/
 .gradle/
 .swiftpm/
+.build/
 DerivedData/
 
 .git-data/
 .tooling/
+
+# Local Android SDK paths and emulator captures
+local.properties
+.cxx/
+.kotlin/

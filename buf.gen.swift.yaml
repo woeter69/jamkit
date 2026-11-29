@@ -1,0 +1,14 @@
+version: v2
+inputs:
+  - directory: protocol
+plugins:
+  - local: protoc-gen-swift
+    out: apple/Sources/JamkitProtocol
+    opt:
+      - Visibility=Public
+  - local: protoc-gen-grpc-swift-2
+    out: apple/Sources/JamkitProtocol
+    opt:
+      - Visibility=Public
+      - Client=true
+      - Server=false

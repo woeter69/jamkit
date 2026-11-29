@@ -1,0 +1,392 @@
+{
+  "first": {
+    "network": [
+      {
+        "class": "dev.jamkit.network.AccessTokensTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:22.467Z",
+        "file": "2026-11-28-invitations-first-AccessTokensTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.ClockWindowTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:22.502Z",
+        "file": "2026-11-28-invitations-first-ClockWindowTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.GoInteropTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:22.528Z",
+        "file": "2026-11-28-invitations-first-GoInteropTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.InviteLinkTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:23.601Z",
+        "file": "2026-11-28-invitations-first-InviteLinkTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.JamRpcClientTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:23.640Z",
+        "file": "2026-11-28-invitations-first-JamRpcClientTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomReplicaTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:25.821Z",
+        "file": "2026-11-28-invitations-first-RoomReplicaTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomSessionClockTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:25.828Z",
+        "file": "2026-11-28-invitations-first-RoomSessionClockTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomSessionTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:25.879Z",
+        "file": "2026-11-28-invitations-first-RoomSessionTest.xml"
+      }
+    ],
+    "app": [
+      {
+        "class": "dev.jamkit.android.InvitationActivityHostTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:28.095Z",
+        "file": "2026-11-28-invitations-first-InvitationActivityHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.audio.RoomPlaybackControllerTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:32.208Z",
+        "file": "2026-11-28-invitations-first-RoomPlaybackControllerTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.audio.WaveAudioTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:32.350Z",
+        "file": "2026-11-28-invitations-first-WaveAudioTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.invite.InvitationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:32.360Z",
+        "file": "2026-11-28-invitations-first-InvitationTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.room.JamCoordinatorGoTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:32.471Z",
+        "file": "2026-11-28-invitations-first-JamCoordinatorGoTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.room.JamCoordinatorTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:33.287Z",
+        "file": "2026-11-28-invitations-first-JamCoordinatorTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.InvitationQrHostTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:33.364Z",
+        "file": "2026-11-28-invitations-first-InvitationQrHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.InvitationUiHostTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:36.215Z",
+        "file": "2026-11-28-invitations-first-InvitationUiHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.RoomUiHostTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:37.038Z",
+        "file": "2026-11-28-invitations-first-RoomUiHostTest.xml"
+      }
+    ]
+  },
+  "repeat": {
+    "network": [
+      {
+        "class": "dev.jamkit.network.AccessTokensTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:49.018Z",
+        "file": "2026-11-28-invitations-repeat-AccessTokensTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.ClockWindowTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:49.058Z",
+        "file": "2026-11-28-invitations-repeat-ClockWindowTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.GoInteropTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:49.091Z",
+        "file": "2026-11-28-invitations-repeat-GoInteropTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.InviteLinkTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:50.201Z",
+        "file": "2026-11-28-invitations-repeat-InviteLinkTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.JamRpcClientTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:50.241Z",
+        "file": "2026-11-28-invitations-repeat-JamRpcClientTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomReplicaTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:52.326Z",
+        "file": "2026-11-28-invitations-repeat-RoomReplicaTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomSessionClockTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:52.336Z",
+        "file": "2026-11-28-invitations-repeat-RoomSessionClockTest.xml"
+      },
+      {
+        "class": "dev.jamkit.network.RoomSessionTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:52.388Z",
+        "file": "2026-11-28-invitations-repeat-RoomSessionTest.xml"
+      }
+    ],
+    "app": [
+      {
+        "class": "dev.jamkit.android.InvitationActivityHostTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:54.754Z",
+        "file": "2026-11-28-invitations-repeat-InvitationActivityHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.audio.RoomPlaybackControllerTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:58.807Z",
+        "file": "2026-11-28-invitations-repeat-RoomPlaybackControllerTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.audio.WaveAudioTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:58.973Z",
+        "file": "2026-11-28-invitations-repeat-WaveAudioTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.invite.InvitationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:58.982Z",
+        "file": "2026-11-28-invitations-repeat-InvitationTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.room.JamCoordinatorGoTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:59.096Z",
+        "file": "2026-11-28-invitations-repeat-JamCoordinatorGoTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.room.JamCoordinatorTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:41:59.952Z",
+        "file": "2026-11-28-invitations-repeat-JamCoordinatorTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.InvitationQrHostTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:42:00.027Z",
+        "file": "2026-11-28-invitations-repeat-InvitationQrHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.InvitationUiHostTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:42:02.747Z",
+        "file": "2026-11-28-invitations-repeat-InvitationUiHostTest.xml"
+      },
+      {
+        "class": "dev.jamkit.android.ui.RoomUiHostTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-11-28T17:42:03.583Z",
+        "file": "2026-11-28-invitations-repeat-RoomUiHostTest.xml"
+      }
+    ]
+  },
+  "lint": [
+    {
+      "id": "AndroidGradlePluginVersion",
+      "severity": "Warning",
+      "message": "A newer version of Gradle than 8.13 is available: 8.14.8"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.compose:compose-bom than 2025.08.01 is available: 2026.11.01"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.0"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.2 is available: 2.11.1"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.2 is available: 2.11.1"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.media3:media3-exoplayer than 1.8.0 is available: 1.11.1"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.compose:compose-bom than 2025.08.01 is available: 2026.11.01"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.compose:compose-bom than 2025.08.01 is available: 2026.11.01"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0"
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0"
+    },
+    {
+      "id": "NewerVersionAvailable",
+      "severity": "Warning",
+      "message": "A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.10.2 is available: 1.11.0"
+    },
+    {
+      "id": "NewerVersionAvailable",
+      "severity": "Warning",
+      "message": "A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.10.2 is available: 1.11.0"
+    },
+    {
+      "id": "DataExtractionRules",
+      "severity": "Warning",
+      "message": "The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+    },
+    {
+      "id": "ObsoleteSdkInt",
+      "severity": "Warning",
+      "message": "This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 26. Merge all the resources in this folder into `mipmap-anydpi`."
+    }
+  ]
+}

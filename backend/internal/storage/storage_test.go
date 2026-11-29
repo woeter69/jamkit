@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"os"
 	"testing"
 	"time"
@@ -46,6 +47,11 @@ func TestCommittedUserAndPreferences(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	revisions, err := os.ReadFile("../../migrations/000002_durable_revisions.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	migration = append(migration, revisions...)
 	if _, err := conn.Exec(ctx, string(migration)); err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +70,11 @@ func TestCommittedUserAndPreferences(t *testing.T) {
 		_ = tx.Rollback(ctx)
 		t.Fatal(err)
 	}
-	if _, err := queries.UpsertPreferences(ctx, db.UpsertPreferencesParams{UserID: id, Settings: []byte(`{"theme":"dark"}`)}); err != nil {
+	if _, err := queries.EnsurePreferences(ctx, id); err != nil {
+		_ = tx.Rollback(ctx)
+		t.Fatal(err)
+	}
+	if _, err := queries.UpdatePreferences(ctx, db.UpdatePreferencesParams{UserID: id, Settings: []byte(`{"theme":"dark"}`), Revision: 1}); err != nil {
 		_ = tx.Rollback(ctx)
 		t.Fatal(err)
 	}
@@ -85,5 +95,52 @@ func TestCommittedUserAndPreferences(t *testing.T) {
 	}
 	if loaded.ID != created.ID || loaded.IdentitySubject != "subject-test" {
 		t.Fatalf("committed user: %+v", loaded)
+	}
+	readTheme := func() string {
+		t.Helper()
+		var raw []byte
+		if err := reader.QueryRow(ctx, "SELECT settings FROM preferences WHERE user_id=$1", id).Scan(&raw); err != nil {
+			t.Fatal(err)
+		}
+		var settings map[string]string
+		if err := json.Unmarshal(raw, &settings); err != nil {
+			t.Fatal(err)
+		}
+		return settings["theme"]
+	}
+	if theme := readTheme(); theme != "dark" {
+		t.Fatalf("committed preferences: %s", theme)
+	}
+	tx, err = conn.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.New(tx).UpdatePreferences(ctx, db.UpdatePreferencesParams{UserID: id, Settings: []byte(`{"theme":"light"}`), Revision: 2}); err != nil {
+		_ = tx.Rollback(ctx)
+		t.Fatal(err)
+	}
+	if err := tx.Rollback(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if theme := readTheme(); theme != "dark" {
+		t.Fatalf("rollback changed committed preferences: %s", theme)
+	}
+	rollback, err := os.ReadFile("../../migrations/000001_initial.down.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	revertRevisions, err := os.ReadFile("../../migrations/000002_durable_revisions.down.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rollback = append(revertRevisions, rollback...)
+	if _, err := conn.Exec(ctx, string(rollback)); err != nil {
+		t.Fatalf("down migration: %v", err)
+	}
+	if _, err := conn.Exec(ctx, string(migration)); err != nil {
+		t.Fatalf("reapply migration: %v", err)
+	}
+	if _, err := conn.Exec(ctx, string(rollback)); err != nil {
+		t.Fatalf("second down migration: %v", err)
 	}
 }

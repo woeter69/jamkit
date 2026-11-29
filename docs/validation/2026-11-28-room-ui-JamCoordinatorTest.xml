@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.room.JamCoordinatorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:11:10.111Z" hostname="cachyos-x8664" time="0.052">
+  <properties/>
+  <testcase name="enteringTakesPlayerBeforeTheRpcAndLeavingDrainsItBeforeLocalReuse" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.007"/>
+  <testcase name="uncertaintyRequiresExplicitReviewAndBackgroundRoutesToBinding" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.004"/>
+  <testcase name="verifiesIdentityBeforeRoomCreationAndDoesNotExposeTokenInState" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.02"/>
+  <testcase name="expiredAuthenticationDropsCredentialsOnLeave" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.003"/>
+  <testcase name="roomCreationWithLostResponseIsNeverAutomaticallyRetried" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="guestsCanQueueAndVoteButCannotControlHostPlaybackOrOtherItems" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.004"/>
+  <testcase name="canceledIdentityLookupClosesItsCandidateAndCannotPublishReady" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.003"/>
+  <testcase name="joinRequiresReturnedIdentityToMatchVerifiedIdentity" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.003"/>
+  <testcase name="identityFailureAndOldServerAreActionableAndReleaseChannel" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.001"/>
+  <testcase name="noRoomOperationsBeforeIdentityAndInvalidEndpointsNeverOpen" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.003"/>
+  <testcase name="queueAndPlaybackActionsUseProtocolAndRespectPendingState" classname="dev.jamkit.android.room.JamCoordinatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

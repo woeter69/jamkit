@@ -94,7 +94,7 @@ func TestThreeSeparateProcessesSynchronize(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		args := []string{"-addr", grpcAddr, "-ca", filepath.Join(credsDir, "tls-server.pem"), "-token-file", filepath.Join(root, user+".token"), "-user", user}
+		args := []string{"-addr", grpcAddr, "-ca", filepath.Join(credsDir, "tls-ca.pem"), "-token-file", filepath.Join(root, user+".token"), "-user", user}
 		args = append(args, extra...)
 		cmd := exec.CommandContext(ctx, participant, args...)
 		p := &peer{cmd: cmd, stdout: file, path: path}

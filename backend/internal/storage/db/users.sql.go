@@ -38,21 +38,3 @@ func (q *Queries) GetUserBySubject(ctx context.Context, identitySubject string) 
 	err := row.Scan(&i.ID, &i.IdentitySubject, &i.CreatedAt)
 	return i, err
 }
-
-const upsertPreferences = `-- name: UpsertPreferences :one
-INSERT INTO preferences (user_id, settings) VALUES ($1, $2)
-ON CONFLICT (user_id) DO UPDATE SET settings = EXCLUDED.settings, updated_at = now()
-RETURNING user_id, settings, updated_at
-`
-
-type UpsertPreferencesParams struct {
-	UserID   pgtype.UUID
-	Settings []byte
-}
-
-func (q *Queries) UpsertPreferences(ctx context.Context, arg UpsertPreferencesParams) (Preference, error) {
-	row := q.db.QueryRow(ctx, upsertPreferences, arg.UserID, arg.Settings)
-	var i Preference
-	err := row.Scan(&i.UserID, &i.Settings, &i.UpdatedAt)
-	return i, err
-}

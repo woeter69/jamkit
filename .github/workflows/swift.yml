@@ -1,0 +1,56 @@
+name: Swift client foundation
+
+on:
+  push:
+    paths:
+      - 'apple/**'
+      - 'protocol/**'
+      - 'backend/**'
+      - 'scripts/*swift*'
+      - 'buf*.yaml'
+      - '.github/workflows/swift.yml'
+  pull_request:
+    paths:
+      - 'apple/**'
+      - 'protocol/**'
+      - 'backend/**'
+      - 'scripts/*swift*'
+      - 'buf*.yaml'
+      - '.github/workflows/swift.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux-foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: swift:6.4.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Install pinned Buf
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.tooling/bin"
+          GOBIN="$GITHUB_WORKSPACE/.tooling/bin" go install github.com/bufbuild/buf/cmd/buf@v1.75.0
+      - name: Check generated Swift contracts
+        run: |
+          ./scripts/generate-swift-proto.sh
+          test -z "$(git status --porcelain -- apple/Sources/JamkitProtocol apple/Package.resolved)"
+      - name: Test Go wire fixture
+        working-directory: backend
+        run: go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
+      - name: Lint handwritten Swift
+        run: swift format lint --strict --configuration apple/.swift-format apple/Package.swift apple/Sources/JamkitCore/*.swift apple/Sources/JamkitNetwork/*.swift apple/Tests/JamkitCoreTests/*.swift apple/Tests/JamkitNetworkTests/*.swift
+      - name: Test Swift foundation, binary and TLS interoperability
+        run: ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
+      - name: Retain test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swift-foundation-tests
+          if-no-files-found: ignore
+          path: apple/.build/swift-tests*.xml

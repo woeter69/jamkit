@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.room.DefaultRouteMonitorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:00:12.728Z" hostname="cachyos-x8664" time="0.145">
+  <properties/>
+  <testcase name="providedLinkPropertiesAreSnapshottedWithoutQueryingLiveConnectivityState[26]" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.028"/>
+  <testcase name="defaultReplacementIgnoresDuplicatesAndLateLossOfOldNetwork[26]" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.018"/>
+  <testcase name="callbackBurstsStayBoundedWhileConsumerIsSuspended[26]" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.021"/>
+  <testcase name="providedLinkPropertiesAreSnapshottedWithoutQueryingLiveConnectivityState" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.037"/>
+  <testcase name="defaultReplacementIgnoresDuplicatesAndLateLossOfOldNetwork" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.02"/>
+  <testcase name="callbackBurstsStayBoundedWhileConsumerIsSuspended" classname="dev.jamkit.android.room.DefaultRouteMonitorTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

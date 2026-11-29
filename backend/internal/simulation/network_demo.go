@@ -14,8 +14,8 @@ import (
 	"time"
 
 	pb "appljamkit/backend/gen/appljamkit/v1"
+	"appljamkit/backend/internal/clientstate"
 	"appljamkit/backend/internal/clock"
-	"appljamkit/backend/internal/playback"
 	"appljamkit/backend/internal/transport"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
@@ -45,7 +45,7 @@ type NetworkResult struct {
 }
 
 // RunNetworkDemo uses real loopback TLS/gRPC streams and Go timers. It does not
-// play audio. Each participant simulates a different wall-clock offset.
+// play audio. Each participant simulates a different elapsed-clock offset.
 func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 	serverTLS, clientTLS, err := ephemeralTLS()
 	if err != nil {
@@ -84,10 +84,66 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 		offset   time.Duration
 		stream   grpc.BidiStreamingClient[pb.ClientEvent, pb.ServerEvent]
 		estimate clock.Estimate
+		binding  clientstate.Binding
+		window   clock.Window
+		origin   time.Time
 	}
 	peers := []peer{{id: "alice", offset: -32 * time.Millisecond}, {id: "bob", offset: 47 * time.Millisecond}, {id: "carol", offset: -91 * time.Millisecond}}
+	send := func(p *peer, event *pb.ClientEvent) error {
+		if err := p.binding.Stamp(event); err != nil {
+			return err
+		}
+		return p.stream.Send(event)
+	}
+	receive := func(p *peer, match func(*pb.ServerEvent) bool) (*pb.ServerEvent, error) {
+		for {
+			event, err := p.stream.Recv()
+			if err != nil {
+				return nil, err
+			}
+			applied, err := p.binding.Apply(event)
+			if err != nil {
+				return nil, err
+			}
+			if !applied {
+				continue
+			}
+			if event.GetError() != nil {
+				return nil, fmt.Errorf("room command rejected: %s", event.GetError().GetMessage())
+			}
+			if match(event) {
+				return event, nil
+			}
+		}
+	}
+	sampleClock := func(p *peer) error {
+		p.window.Reset(p.binding.ClockID)
+		for j := 0; j < 5; j++ {
+			now := int64(time.Since(p.origin) + p.offset)
+			probe, err := p.window.Begin(now)
+			if err != nil {
+				return err
+			}
+			if err := send(p, &pb.ClientEvent{Payload: &pb.ClientEvent_ClockProbe{ClockProbe: &pb.ClockProbe{ProbeId: probe.ID, ClientSendElapsedNanos: probe.Sent}}}); err != nil {
+				return err
+			}
+			reply, err := receive(p, func(e *pb.ServerEvent) bool { return e.GetClockReply() != nil })
+			if err != nil {
+				return err
+			}
+			r := reply.GetClockReply()
+			if err := p.window.Accept(reply.GetClockId(), r.GetProbeId(), clock.Exchange{T1: r.GetClientSendElapsedNanos(), T2: r.GetServerReceiveElapsedNanos(), T3: r.GetServerSendElapsedNanos(), T4: int64(time.Since(p.origin) + p.offset)}); err != nil {
+				return err
+			}
+		}
+		var err error
+		p.estimate, err = p.window.Estimate(int64(time.Since(p.origin) + p.offset))
+		return err
+	}
+
 	for i := range peers {
 		p := &peers[i]
+		p.origin = time.Now()
 		if p.id != "alice" {
 			joined, err := client.JoinRoom(peerContext(p.id), &pb.JoinRoomRequest{InviteCode: created.InviteCode})
 			if err != nil {
@@ -101,7 +157,10 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 		if err != nil {
 			return NetworkResult{}, err
 		}
-		if err := p.stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: created.RoomId, ParticipantId: p.id}}}); err != nil {
+		if err := p.stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: created.RoomId, ParticipantId: p.id, UseElapsedTime: true}}}); err != nil {
+			return NetworkResult{}, err
+		}
+		if _, err := receive(p, func(e *pb.ServerEvent) bool { return e.GetRecoveryComplete() != nil }); err != nil {
 			return NetworkResult{}, err
 		}
 	}
@@ -118,31 +177,15 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 		}
 	}
 	for i := range peers {
-		p := &peers[i]
-		samples := make([]clock.Sample, 0, 5)
-		for j := 0; j < 5; j++ {
-			t1 := time.Now().Add(p.offset).UnixNano()
-			if err := p.stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_ClockProbe{ClockProbe: &pb.ClockProbe{ClientSendUnixNanos: t1}}}); err != nil {
-				return NetworkResult{}, err
-			}
-			reply, err := receiveUntil(p.stream, func(e *pb.ServerEvent) bool { return e.GetClockReply() != nil })
-			if err != nil {
-				return NetworkResult{}, err
-			}
-			t4 := time.Now().Add(p.offset).UnixNano()
-			r := reply.GetClockReply()
-			samples = append(samples, clock.Sample{T1: time.Unix(0, t1), T2: time.Unix(0, r.ServerReceiveUnixNanos), T3: time.Unix(0, r.ServerSendUnixNanos), T4: time.Unix(0, t4)})
-		}
-		p.estimate, err = clock.EstimateSamples(samples)
-		if err != nil {
+		if err := sampleClock(&peers[i]); err != nil {
 			return NetworkResult{}, err
 		}
 	}
-	if err := peers[1].stream.Send(&pb.ClientEvent{RequestId: "network-demo-queue", ExpectedStateVersion: state.StateVersion, Payload: &pb.ClientEvent_Queue{Queue: &pb.QueueMutation{Action: pb.QueueMutation_ACTION_ADD, Item: &pb.QueueItem{Id: "demo-item-1", Provider: "demo", TrackId: "tone-A"}}}}); err != nil {
+	if err := send(&peers[1], &pb.ClientEvent{RequestId: "network-demo-queue", ExpectedStateVersion: state.StateVersion, Payload: &pb.ClientEvent_Queue{Queue: &pb.QueueMutation{Action: pb.QueueMutation_ACTION_ADD, Item: &pb.QueueItem{Id: "demo-item-1", Provider: "demo", TrackId: "tone-A"}}}}); err != nil {
 		return NetworkResult{}, err
 	}
 	for i := range peers {
-		e, err := receiveUntil(peers[i].stream, func(e *pb.ServerEvent) bool { return e.GetQueue() != nil })
+		e, err := receive(&peers[i], func(e *pb.ServerEvent) bool { return e.GetQueue() != nil })
 		if err != nil {
 			return NetworkResult{}, err
 		}
@@ -154,12 +197,12 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 	if err != nil {
 		return NetworkResult{}, err
 	}
-	if err := peers[0].stream.Send(&pb.ClientEvent{RequestId: "network-demo-play", ExpectedStateVersion: state.StateVersion, Payload: &pb.ClientEvent_Play{Play: &pb.PlayRequest{TrackId: "demo:tone-A"}}}); err != nil {
+	if err := send(&peers[0], &pb.ClientEvent{RequestId: "network-demo-play", ExpectedStateVersion: state.StateVersion, Payload: &pb.ClientEvent_Play{Play: &pb.PlayRequest{TrackId: "demo:tone-A"}}}); err != nil {
 		return NetworkResult{}, err
 	}
 	var generation uint64
 	for i := range peers {
-		prepare, err := receiveUntil(peers[i].stream, func(e *pb.ServerEvent) bool { return e.GetPrepare() != nil })
+		prepare, err := receive(&peers[i], func(e *pb.ServerEvent) bool { return e.GetPrepare() != nil })
 		if err != nil {
 			return NetworkResult{}, err
 		}
@@ -171,13 +214,13 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 		}
 	}
 	for i := range peers {
-		if err := peers[i].stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Readiness{Readiness: &pb.Readiness{Generation: generation, Ready: true}}}); err != nil {
+		if err := send(&peers[i], &pb.ClientEvent{Payload: &pb.ClientEvent_Readiness{Readiness: &pb.Readiness{Generation: generation, Ready: true}}}); err != nil {
 			return NetworkResult{}, err
 		}
 	}
 	result := NetworkResult{RoomID: created.RoomId, TrackID: "demo:tone-A", QueueItems: len(state.GetQueue().GetItems())}
 	for i := range peers {
-		scheduled, err := receiveUntil(peers[i].stream, func(e *pb.ServerEvent) bool { return e.GetSchedule() != nil })
+		scheduled, err := receive(&peers[i], func(e *pb.ServerEvent) bool { return e.GetSchedule() != nil })
 		if err != nil {
 			return NetworkResult{}, err
 		}
@@ -188,11 +231,16 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 			return NetworkResult{}, errors.New("inconsistent scheduled start")
 		}
 		p := peers[i]
-		localNow := time.Now().Add(p.offset)
-		result.Participants = append(result.Participants, NetworkParticipant{ID: p.id, SimulatedClockOffset: p.offset, EstimatedServerOffset: p.estimate.Offset, RTT: p.estimate.RTT, ClockUncertainty: p.estimate.Uncertainty, ScheduledLocal: playback.Deadline(localNow, start, p.estimate.Offset)})
+		serverNow, err := p.estimate.ServerTime(int64(time.Since(p.origin) + p.offset))
+		if err != nil {
+			return NetworkResult{}, err
+		}
+		wait := time.Duration(scheduled.GetSchedule().GetState().GetScheduledStartElapsedNanos() - serverNow)
+		localDeadline := time.Now().Add(p.offset).Add(wait)
+		result.Participants = append(result.Participants, NetworkParticipant{ID: p.id, SimulatedClockOffset: p.offset, EstimatedServerOffset: p.estimate.Offset, RTT: p.estimate.RTT, ClockUncertainty: p.estimate.Uncertainty, ScheduledLocal: localDeadline})
 	}
-	// All timers wait concurrently. A local simulated wall clock is translated
-	// back to this process's monotonic clock only for the timer test.
+	// All deadlines come from elapsed counters. ScheduledLocal retains a Go
+	// monotonic component for timer waiting; its UTC part is diagnostic only.
 	type trigger struct {
 		index  int
 		actual time.Time
@@ -235,20 +283,24 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 		}
 	}
 	result.MaximumTriggerSkew = max.Sub(min)
-	playingEvent, err := receiveUntil(peers[0].stream, func(e *pb.ServerEvent) bool {
+	playingEvent, err := receive(&peers[0], func(e *pb.ServerEvent) bool {
 		return e.GetPlaybackState() != nil && e.GetPlaybackState().GetStatus() == pb.PlaybackStatus_PLAYBACK_STATUS_PLAYING
 	})
 	if err != nil {
 		return NetworkResult{}, err
 	}
-	expectedMillis := time.Since(result.ScheduledServerTime).Milliseconds()
+	serverNow, err := peers[0].estimate.ServerTime(int64(time.Since(peers[0].origin) + peers[0].offset))
+	if err != nil {
+		return NetworkResult{}, err
+	}
+	expectedMillis := time.Duration(serverNow - playingEvent.GetPlaybackState().GetReferenceServerElapsedNanos()).Milliseconds()
 	if expectedMillis < 0 {
 		expectedMillis = 0
 	}
-	if err := peers[0].stream.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Drift{Drift: &pb.DriftReport{PlaybackStateVersion: playingEvent.GetPlaybackState().GetStateVersion(), ReportedPositionMillis: expectedMillis + 2000, CanSeek: true, ClockUncertaintyNanos: int64(peers[0].estimate.Uncertainty)}}}); err != nil {
+	if err := send(&peers[0], &pb.ClientEvent{Payload: &pb.ClientEvent_Drift{Drift: &pb.DriftReport{PlaybackStateVersion: playingEvent.GetPlaybackState().GetStateVersion(), ReportedPositionMillis: expectedMillis + 2000, ObservedServerElapsedNanos: serverNow, CanSeek: true, ClockUncertaintyNanos: int64(peers[0].estimate.Uncertainty)}}}); err != nil {
 		return NetworkResult{}, err
 	}
-	driftEvent, err := receiveUntil(peers[0].stream, func(e *pb.ServerEvent) bool { return e.GetDriftAssessment() != nil })
+	driftEvent, err := receive(&peers[0], func(e *pb.ServerEvent) bool { return e.GetDriftAssessment() != nil })
 	if err != nil {
 		return NetworkResult{}, err
 	}
@@ -272,7 +324,7 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 	if err != nil {
 		return NetworkResult{}, err
 	}
-	if err := reconnected.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: created.RoomId, ParticipantId: "carol", LastSeenSequence: state.LastSequence}}}); err != nil {
+	if err := reconnected.Send(&pb.ClientEvent{Payload: &pb.ClientEvent_Hello{Hello: &pb.ConnectHello{RoomId: created.RoomId, ParticipantId: "carol", LastSeenSequence: state.LastSequence, UseElapsedTime: true, KnownClockId: peers[2].binding.ClockID, KnownRoomSessionId: peers[2].binding.SessionID}}}); err != nil {
 		return NetworkResult{}, err
 	}
 	first, err := reconnected.Recv()
@@ -282,6 +334,17 @@ func RunNetworkDemo(ctx context.Context) (NetworkResult, error) {
 	snapshot := first.GetSnapshot()
 	if snapshot == nil || len(snapshot.GetParticipantIds()) != 3 || len(snapshot.GetQueue().GetItems()) != 1 || snapshot.GetPlayback().GetScheduledStartUnixNanos() != result.ScheduledServerTime.UnixNano() {
 		return NetworkResult{}, errors.New("reconnect state mismatch")
+	}
+	peers[2].stream = reconnected
+	peers[2].binding = clientstate.Binding{}
+	if _, err := peers[2].binding.Apply(first); err != nil {
+		return NetworkResult{}, err
+	}
+	if _, err := receive(&peers[2], func(e *pb.ServerEvent) bool { return e.GetRecoveryComplete() != nil }); err != nil {
+		return NetworkResult{}, err
+	}
+	if err := sampleClock(&peers[2]); err != nil {
+		return NetworkResult{}, err
 	}
 	result.RecoveredAfterReconnect = true
 	return result, nil

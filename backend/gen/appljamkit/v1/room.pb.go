@@ -273,6 +273,95 @@ func (x *GetRoomStateRequest) GetRoomId() string {
 	return ""
 }
 
+type GetIdentityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetIdentityRequest) Reset() {
+	*x = GetIdentityRequest{}
+	mi := &file_appljamkit_v1_room_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIdentityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIdentityRequest) ProtoMessage() {}
+
+func (x *GetIdentityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_room_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIdentityRequest.ProtoReflect.Descriptor instead.
+func (*GetIdentityRequest) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_room_proto_rawDescGZIP(), []int{5}
+}
+
+// Verified participant identity; this does not authenticate an external account or issue a token.
+type GetIdentityResponse struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ParticipantId          string                 `protobuf:"bytes,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
+	TokenExpiresUnixMillis int64                  `protobuf:"varint,2,opt,name=token_expires_unix_millis,json=tokenExpiresUnixMillis,proto3" json:"token_expires_unix_millis,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetIdentityResponse) Reset() {
+	*x = GetIdentityResponse{}
+	mi := &file_appljamkit_v1_room_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIdentityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIdentityResponse) ProtoMessage() {}
+
+func (x *GetIdentityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_room_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIdentityResponse.ProtoReflect.Descriptor instead.
+func (*GetIdentityResponse) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_room_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetIdentityResponse) GetParticipantId() string {
+	if x != nil {
+		return x.ParticipantId
+	}
+	return ""
+}
+
+func (x *GetIdentityResponse) GetTokenExpiresUnixMillis() int64 {
+	if x != nil {
+		return x.TokenExpiresUnixMillis
+	}
+	return 0
+}
+
 var File_appljamkit_v1_room_proto protoreflect.FileDescriptor
 
 const file_appljamkit_v1_room_proto_rawDesc = "" +
@@ -293,9 +382,14 @@ const file_appljamkit_v1_room_proto_rawDesc = "" +
 	"\aroom_id\x18\x01 \x01(\tR\x06roomId\x12%\n" +
 	"\x0eparticipant_id\x18\x02 \x01(\tR\rparticipantId\".\n" +
 	"\x13GetRoomStateRequest\x12\x17\n" +
-	"\aroom_id\x18\x01 \x01(\tR\x06roomId2\xc1\x02\n" +
+	"\aroom_id\x18\x01 \x01(\tR\x06roomId\"\x14\n" +
+	"\x12GetIdentityRequest\"w\n" +
+	"\x13GetIdentityResponse\x12%\n" +
+	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\x129\n" +
+	"\x19token_expires_unix_millis\x18\x02 \x01(\x03R\x16tokenExpiresUnixMillis2\x97\x03\n" +
 	"\n" +
-	"JamService\x12Q\n" +
+	"JamService\x12T\n" +
+	"\vGetIdentity\x12!.appljamkit.v1.GetIdentityRequest\x1a\".appljamkit.v1.GetIdentityResponse\x12Q\n" +
 	"\n" +
 	"CreateRoom\x12 .appljamkit.v1.CreateRoomRequest\x1a!.appljamkit.v1.CreateRoomResponse\x12K\n" +
 	"\bJoinRoom\x12\x1e.appljamkit.v1.JoinRoomRequest\x1a\x1f.appljamkit.v1.JoinRoomResponse\x12E\n" +
@@ -314,28 +408,32 @@ func file_appljamkit_v1_room_proto_rawDescGZIP() []byte {
 	return file_appljamkit_v1_room_proto_rawDescData
 }
 
-var file_appljamkit_v1_room_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_appljamkit_v1_room_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_appljamkit_v1_room_proto_goTypes = []any{
 	(*CreateRoomRequest)(nil),   // 0: appljamkit.v1.CreateRoomRequest
 	(*CreateRoomResponse)(nil),  // 1: appljamkit.v1.CreateRoomResponse
 	(*JoinRoomRequest)(nil),     // 2: appljamkit.v1.JoinRoomRequest
 	(*JoinRoomResponse)(nil),    // 3: appljamkit.v1.JoinRoomResponse
 	(*GetRoomStateRequest)(nil), // 4: appljamkit.v1.GetRoomStateRequest
-	(*ClientEvent)(nil),         // 5: appljamkit.v1.ClientEvent
-	(*ServerEvent)(nil),         // 6: appljamkit.v1.ServerEvent
-	(*RoomState)(nil),           // 7: appljamkit.v1.RoomState
+	(*GetIdentityRequest)(nil),  // 5: appljamkit.v1.GetIdentityRequest
+	(*GetIdentityResponse)(nil), // 6: appljamkit.v1.GetIdentityResponse
+	(*ClientEvent)(nil),         // 7: appljamkit.v1.ClientEvent
+	(*ServerEvent)(nil),         // 8: appljamkit.v1.ServerEvent
+	(*RoomState)(nil),           // 9: appljamkit.v1.RoomState
 }
 var file_appljamkit_v1_room_proto_depIdxs = []int32{
-	0, // 0: appljamkit.v1.JamService.CreateRoom:input_type -> appljamkit.v1.CreateRoomRequest
-	2, // 1: appljamkit.v1.JamService.JoinRoom:input_type -> appljamkit.v1.JoinRoomRequest
-	5, // 2: appljamkit.v1.JamService.Connect:input_type -> appljamkit.v1.ClientEvent
-	4, // 3: appljamkit.v1.JamService.GetRoomState:input_type -> appljamkit.v1.GetRoomStateRequest
-	1, // 4: appljamkit.v1.JamService.CreateRoom:output_type -> appljamkit.v1.CreateRoomResponse
-	3, // 5: appljamkit.v1.JamService.JoinRoom:output_type -> appljamkit.v1.JoinRoomResponse
-	6, // 6: appljamkit.v1.JamService.Connect:output_type -> appljamkit.v1.ServerEvent
-	7, // 7: appljamkit.v1.JamService.GetRoomState:output_type -> appljamkit.v1.RoomState
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	5, // 0: appljamkit.v1.JamService.GetIdentity:input_type -> appljamkit.v1.GetIdentityRequest
+	0, // 1: appljamkit.v1.JamService.CreateRoom:input_type -> appljamkit.v1.CreateRoomRequest
+	2, // 2: appljamkit.v1.JamService.JoinRoom:input_type -> appljamkit.v1.JoinRoomRequest
+	7, // 3: appljamkit.v1.JamService.Connect:input_type -> appljamkit.v1.ClientEvent
+	4, // 4: appljamkit.v1.JamService.GetRoomState:input_type -> appljamkit.v1.GetRoomStateRequest
+	6, // 5: appljamkit.v1.JamService.GetIdentity:output_type -> appljamkit.v1.GetIdentityResponse
+	1, // 6: appljamkit.v1.JamService.CreateRoom:output_type -> appljamkit.v1.CreateRoomResponse
+	3, // 7: appljamkit.v1.JamService.JoinRoom:output_type -> appljamkit.v1.JoinRoomResponse
+	8, // 8: appljamkit.v1.JamService.Connect:output_type -> appljamkit.v1.ServerEvent
+	9, // 9: appljamkit.v1.JamService.GetRoomState:output_type -> appljamkit.v1.RoomState
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -353,7 +451,7 @@ func file_appljamkit_v1_room_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_appljamkit_v1_room_proto_rawDesc), len(file_appljamkit_v1_room_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

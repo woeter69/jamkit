@@ -19,3 +19,17 @@ func TestScheduledPositionAndDeadline(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestKnownDurationClampsPredictedPosition(t *testing.T) {
+	start := time.Unix(100, 0)
+	for _, status := range []Status{Scheduled, Playing, Paused, Ended} {
+		s := State{Status: status, Position: 2 * time.Second, Duration: 3 * time.Second, ReferenceServerTime: start, ScheduledStartTime: start}
+		expected := 2 * time.Second
+		if status == Playing || status == Scheduled {
+			expected = 3 * time.Second
+		}
+		if got := s.ExpectedPosition(start.Add(time.Hour)); got != expected {
+			t.Fatalf("status %d: %s", status, got)
+		}
+	}
+}

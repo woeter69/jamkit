@@ -1,0 +1,32 @@
+[
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitCore.swiftmodule",
+    "bytes": 39164,
+    "sha256": "7f6ffaf5991d782255b1612630ca6868e2009f683da866f3bf15d81ea9820c45"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitNetwork.swiftmodule",
+    "bytes": 132588,
+    "sha256": "9bcb234231ef38605cbfc35ec41f515625e7c9be2c0561f44b15407301108b42"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitProtocol.swiftmodule",
+    "bytes": 1251220,
+    "sha256": "35ad5a4a50b6b6f3013f4a67062e21a013d9ee3bb669f81aba09295fe76a31ea"
+  },
+  {
+    "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 37911513,
+    "sha256": "a36db7c8ef88d9e35582bc9959b761d041ebd96a3c3a435e12711985219a74c7"
+  },
+  {
+    "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 1057109,
+    "sha256": "736474be112f666eac5888341419212cd878d9dff648b6f9161540aa82158cfa"
+  },
+  {
+    "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+    "bytes": 13070360,
+    "sha256": "b4844460c55220e845dd95d26bccef4d622ec0c6224c3e60879e383b13c185de"
+  }
+]

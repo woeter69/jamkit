@@ -1,0 +1,40 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.30s)
+[1/33] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[2/33] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[3/33] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[4/33] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[5/33] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[6/33] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[7/33] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[8/33] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[9/33] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[10/33] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[11/33] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[12/33] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[13/33] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[14/33] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[15/33] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[16/33] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[17/33] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+[18/33] Testing JamkitNetworkTests.AccessTokensTests/testTokenFormatAndRedaction
+[19/33] Testing JamkitNetworkTests.ConfigurationTests/testCodecsRejectOversizedMessages
+[20/33] Testing JamkitNetworkTests.ConfigurationTests/testEndpointValidation
+[21/33] Testing JamkitNetworkTests.ConfigurationTests/testMemoryTokenReplacementAndClearing
+[22/33] Testing JamkitNetworkTests.ConfigurationTests/testTLSVersionVerificationAndCertificateValidation
+[23/33] Testing JamkitNetworkTests.ConfigurationTests/testTimeoutConfigurationRejectsUnboundedValues
+[24/33] Testing JamkitNetworkTests.NetworkInteropTests/testCallerCancellationStopsLiveStream
+[25/33] Testing JamkitNetworkTests.NetworkInteropTests/testDNSHostnameWorksWithSelectedCA
+[26/33] Testing JamkitNetworkTests.NetworkInteropTests/testGoIdentityRoomStreamConfirmationAndCredentialRotation
+[27/33] Testing JamkitNetworkTests.NetworkInteropTests/testSelectedCertificateStillChecksPeerHostname
+[28/33] Testing JamkitNetworkTests.NetworkInteropTests/testScopeExitStopsRetainedClientAndRejectsCertificateBundles
+[29/33] Testing JamkitNetworkTests.NetworkInteropTests/testTLS12IsRejected
+[30/33] Testing JamkitNetworkTests.NetworkInteropTests/testSystemRootsRejectSelfSignedFixture
+[31/33] Testing JamkitNetworkTests.NetworkInteropTests/testTokenSourceFailureIsRedacted
+[32/33] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+[33/33] Testing JamkitNetworkTests.StandaloneServerTests/testRealServerWithGeneratedDevelopmentCA
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

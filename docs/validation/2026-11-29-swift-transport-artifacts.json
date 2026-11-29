@@ -1,0 +1,37 @@
+[
+  {
+    "path": ".tooling/jamkit-client-fixture",
+    "bytes": 25063341,
+    "sha256": "f214165fa2a50bb9246ff3ab67ed9f117a087803178e5c1c26f3b547c67d6a0a"
+  },
+  {
+    "path": ".tooling/jamkit-android-fixture",
+    "bytes": 25063341,
+    "sha256": "f214165fa2a50bb9246ff3ab67ed9f117a087803178e5c1c26f3b547c67d6a0a"
+  },
+  {
+    "path": ".tooling/jamkit-swift-server",
+    "bytes": 26534917,
+    "sha256": "90e5893743875403000569fee8b5fc4c656b96cb0ad001b5540198a9b426f58d"
+  },
+  {
+    "path": ".tooling/jamkit-devcredentials",
+    "bytes": 6868502,
+    "sha256": "2c110f86508db9cf74a4fb71b146735dcbef92be25309763931348a63b4aa9d8"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitCore.swiftmodule",
+    "bytes": 39164,
+    "sha256": "7f6ffaf5991d782255b1612630ca6868e2009f683da866f3bf15d81ea9820c45"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitNetwork.swiftmodule",
+    "bytes": 59944,
+    "sha256": "68b7cc94ed5911fee90639e6bf3f5c2dafa6485c7864a0b3f72e9432135eac35"
+  },
+  {
+    "path": "apple/.build/x86_64-unknown-linux-gnu/release/Modules/JamkitProtocol.swiftmodule",
+    "bytes": 1251220,
+    "sha256": "35ad5a4a50b6b6f3013f4a67062e21a013d9ee3bb669f81aba09295fe76a31ea"
+  }
+]

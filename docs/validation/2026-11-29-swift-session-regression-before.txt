@@ -1,0 +1,50 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/6] Write sources
+[4/6] Write swift-version-362B742098586E4F.txt
+[6/8] Emitting module JamkitNetworkTests
+[7/8] Compiling JamkitNetworkTests RoomSessionTests.swift
+[8/16] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/17] Write sources
+[10/17] Wrapping AST for JamkitNetworkTests for debugging
+[12/20] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[13/20] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[14/20] Emitting module JamkitPackageDiscoveredTests
+[15/21] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[16/22] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageTests.derived/runner.swift
+[17/22] Write sources
+[18/22] Wrapping AST for JamkitPackageDiscoveredTests for debugging
+[20/24] Emitting module JamkitPackageTests
+[21/24] Compiling JamkitPackageTests runner.swift
+[22/24] Write Objects.LinkFileList
+[23/24] Linking JamkitPackageTests.xctest
+Build complete! (7.18s)
+[1/2] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotBecomeARejectionDuringCatchup
+[2/2] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotRegressWhileWaitingForCatchup
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Test Suite 'Selected tests' started at 2026-11-29 01:23:57.244
+Test Suite 'RoomSessionTests' started at 2026-11-29 01:23:57.245
+Test Case 'RoomSessionTests.testConfirmationCannotBecomeARejectionDuringCatchup' started at 2026-11-29 01:23:57.245
+/home/hy/code/projects/jamkit/apple/Tests/JamkitNetworkTests/RoomSessionTests.swift:314: error: RoomSessionTests.testConfirmationCannotBecomeARejectionDuringCatchup : failed - Session condition not reached
+<EXPR>:0: error: RoomSessionTests.testConfirmationCannotBecomeARejectionDuringCatchup : threw error "timeout"
+Test Case 'RoomSessionTests.testConfirmationCannotBecomeARejectionDuringCatchup' failed (3.004 seconds)
+Test Suite 'RoomSessionTests' failed at 2026-11-29 01:24:00.250
+	 Executed 1 test, with 2 failures (1 unexpected) in 3.004 (3.004) seconds
+Test Suite 'Selected tests' failed at 2026-11-29 01:24:00.250
+	 Executed 1 test, with 2 failures (1 unexpected) in 3.004 (3.004) seconds
+
+Test Suite 'Selected tests' started at 2026-11-29 01:23:57.244
+Test Suite 'RoomSessionTests' started at 2026-11-29 01:23:57.245
+Test Case 'RoomSessionTests.testConfirmationCannotRegressWhileWaitingForCatchup' started at 2026-11-29 01:23:57.245
+/home/hy/code/projects/jamkit/apple/Tests/JamkitNetworkTests/RoomSessionTests.swift:298: error: RoomSessionTests.testConfirmationCannotRegressWhileWaitingForCatchup : failed - Session condition not reached
+<EXPR>:0: error: RoomSessionTests.testConfirmationCannotRegressWhileWaitingForCatchup : threw error "timeout"
+Test Case 'RoomSessionTests.testConfirmationCannotRegressWhileWaitingForCatchup' failed (3.004 seconds)
+Test Suite 'RoomSessionTests' failed at 2026-11-29 01:24:00.249
+	 Executed 1 test, with 2 failures (1 unexpected) in 3.004 (3.004) seconds
+Test Suite 'Selected tests' failed at 2026-11-29 01:24:00.249
+	 Executed 1 test, with 2 failures (1 unexpected) in 3.004 (3.004) seconds
+
+Note: Some test targets reported failures:
+  - JamkitPackageTests (XCTest)

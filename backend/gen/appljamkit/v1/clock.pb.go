@@ -22,10 +22,13 @@ const (
 )
 
 type ClockProbe struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	ClientSendUnixNanos int64                  `protobuf:"varint,1,opt,name=client_send_unix_nanos,json=clientSendUnixNanos,proto3" json:"client_send_unix_nanos,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
+	ClientSendUnixNanos    int64  `protobuf:"varint,1,opt,name=client_send_unix_nanos,json=clientSendUnixNanos,proto3" json:"client_send_unix_nanos,omitempty"`
+	ProbeId                uint64 `protobuf:"varint,2,opt,name=probe_id,json=probeId,proto3" json:"probe_id,omitempty"`
+	ClientSendElapsedNanos int64  `protobuf:"varint,3,opt,name=client_send_elapsed_nanos,json=clientSendElapsedNanos,proto3" json:"client_send_elapsed_nanos,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ClockProbe) Reset() {
@@ -58,6 +61,7 @@ func (*ClockProbe) Descriptor() ([]byte, []int) {
 	return file_appljamkit_v1_clock_proto_rawDescGZIP(), []int{0}
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
 func (x *ClockProbe) GetClientSendUnixNanos() int64 {
 	if x != nil {
 		return x.ClientSendUnixNanos
@@ -65,13 +69,34 @@ func (x *ClockProbe) GetClientSendUnixNanos() int64 {
 	return 0
 }
 
+func (x *ClockProbe) GetProbeId() uint64 {
+	if x != nil {
+		return x.ProbeId
+	}
+	return 0
+}
+
+func (x *ClockProbe) GetClientSendElapsedNanos() int64 {
+	if x != nil {
+		return x.ClientSendElapsedNanos
+	}
+	return 0
+}
+
 type ClockReply struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	ClientSendUnixNanos    int64                  `protobuf:"varint,1,opt,name=client_send_unix_nanos,json=clientSendUnixNanos,proto3" json:"client_send_unix_nanos,omitempty"`
-	ServerReceiveUnixNanos int64                  `protobuf:"varint,2,opt,name=server_receive_unix_nanos,json=serverReceiveUnixNanos,proto3" json:"server_receive_unix_nanos,omitempty"`
-	ServerSendUnixNanos    int64                  `protobuf:"varint,3,opt,name=server_send_unix_nanos,json=serverSendUnixNanos,proto3" json:"server_send_unix_nanos,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
+	ClientSendUnixNanos int64 `protobuf:"varint,1,opt,name=client_send_unix_nanos,json=clientSendUnixNanos,proto3" json:"client_send_unix_nanos,omitempty"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
+	ServerReceiveUnixNanos int64 `protobuf:"varint,2,opt,name=server_receive_unix_nanos,json=serverReceiveUnixNanos,proto3" json:"server_receive_unix_nanos,omitempty"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
+	ServerSendUnixNanos       int64  `protobuf:"varint,3,opt,name=server_send_unix_nanos,json=serverSendUnixNanos,proto3" json:"server_send_unix_nanos,omitempty"`
+	ProbeId                   uint64 `protobuf:"varint,4,opt,name=probe_id,json=probeId,proto3" json:"probe_id,omitempty"`
+	ClientSendElapsedNanos    int64  `protobuf:"varint,5,opt,name=client_send_elapsed_nanos,json=clientSendElapsedNanos,proto3" json:"client_send_elapsed_nanos,omitempty"`
+	ServerReceiveElapsedNanos int64  `protobuf:"varint,6,opt,name=server_receive_elapsed_nanos,json=serverReceiveElapsedNanos,proto3" json:"server_receive_elapsed_nanos,omitempty"`
+	ServerSendElapsedNanos    int64  `protobuf:"varint,7,opt,name=server_send_elapsed_nanos,json=serverSendElapsedNanos,proto3" json:"server_send_elapsed_nanos,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *ClockReply) Reset() {
@@ -104,6 +129,7 @@ func (*ClockReply) Descriptor() ([]byte, []int) {
 	return file_appljamkit_v1_clock_proto_rawDescGZIP(), []int{1}
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
 func (x *ClockReply) GetClientSendUnixNanos() int64 {
 	if x != nil {
 		return x.ClientSendUnixNanos
@@ -111,6 +137,7 @@ func (x *ClockReply) GetClientSendUnixNanos() int64 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
 func (x *ClockReply) GetServerReceiveUnixNanos() int64 {
 	if x != nil {
 		return x.ServerReceiveUnixNanos
@@ -118,9 +145,38 @@ func (x *ClockReply) GetServerReceiveUnixNanos() int64 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/clock.proto.
 func (x *ClockReply) GetServerSendUnixNanos() int64 {
 	if x != nil {
 		return x.ServerSendUnixNanos
+	}
+	return 0
+}
+
+func (x *ClockReply) GetProbeId() uint64 {
+	if x != nil {
+		return x.ProbeId
+	}
+	return 0
+}
+
+func (x *ClockReply) GetClientSendElapsedNanos() int64 {
+	if x != nil {
+		return x.ClientSendElapsedNanos
+	}
+	return 0
+}
+
+func (x *ClockReply) GetServerReceiveElapsedNanos() int64 {
+	if x != nil {
+		return x.ServerReceiveElapsedNanos
+	}
+	return 0
+}
+
+func (x *ClockReply) GetServerSendElapsedNanos() int64 {
+	if x != nil {
+		return x.ServerSendElapsedNanos
 	}
 	return 0
 }
@@ -197,15 +253,21 @@ var File_appljamkit_v1_clock_proto protoreflect.FileDescriptor
 
 const file_appljamkit_v1_clock_proto_rawDesc = "" +
 	"\n" +
-	"\x19appljamkit/v1/clock.proto\x12\rappljamkit.v1\"A\n" +
+	"\x19appljamkit/v1/clock.proto\x12\rappljamkit.v1\"\x9b\x01\n" +
 	"\n" +
-	"ClockProbe\x123\n" +
-	"\x16client_send_unix_nanos\x18\x01 \x01(\x03R\x13clientSendUnixNanos\"\xb1\x01\n" +
+	"ClockProbe\x127\n" +
+	"\x16client_send_unix_nanos\x18\x01 \x01(\x03B\x02\x18\x01R\x13clientSendUnixNanos\x12\x19\n" +
+	"\bprobe_id\x18\x02 \x01(\x04R\aprobeId\x129\n" +
+	"\x19client_send_elapsed_nanos\x18\x03 \x01(\x03R\x16clientSendElapsedNanos\"\x8f\x03\n" +
 	"\n" +
-	"ClockReply\x123\n" +
-	"\x16client_send_unix_nanos\x18\x01 \x01(\x03R\x13clientSendUnixNanos\x129\n" +
-	"\x19server_receive_unix_nanos\x18\x02 \x01(\x03R\x16serverReceiveUnixNanos\x123\n" +
-	"\x16server_send_unix_nanos\x18\x03 \x01(\x03R\x13serverSendUnixNanos\"\xaf\x01\n" +
+	"ClockReply\x127\n" +
+	"\x16client_send_unix_nanos\x18\x01 \x01(\x03B\x02\x18\x01R\x13clientSendUnixNanos\x12=\n" +
+	"\x19server_receive_unix_nanos\x18\x02 \x01(\x03B\x02\x18\x01R\x16serverReceiveUnixNanos\x127\n" +
+	"\x16server_send_unix_nanos\x18\x03 \x01(\x03B\x02\x18\x01R\x13serverSendUnixNanos\x12\x19\n" +
+	"\bprobe_id\x18\x04 \x01(\x04R\aprobeId\x129\n" +
+	"\x19client_send_elapsed_nanos\x18\x05 \x01(\x03R\x16clientSendElapsedNanos\x12?\n" +
+	"\x1cserver_receive_elapsed_nanos\x18\x06 \x01(\x03R\x19serverReceiveElapsedNanos\x129\n" +
+	"\x19server_send_elapsed_nanos\x18\a \x01(\x03R\x16serverSendElapsedNanos\"\xaf\x01\n" +
 	"\x10ClockMeasurement\x12(\n" +
 	"\x10round_trip_nanos\x18\x01 \x01(\x03R\x0eroundTripNanos\x12!\n" +
 	"\foffset_nanos\x18\x02 \x01(\x03R\voffsetNanos\x12+\n" +

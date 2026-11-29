@@ -1,0 +1,8 @@
+[0/1] Planning build
+Building for production...
+[0/3] Write sources
+[2/3] Write swift-version-362B742098586E4F.txt
+[4/4] Compiling JamkitCore ClockWindow.swift
+[5/5] Compiling JamkitNetwork AccessTokens.swift
+Build of target: 'JamkitNetwork' complete! (11.41s)
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

@@ -1,0 +1,101 @@
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+
+11-28 13:43:06.726   574   614 W ActivityManager: Slow operation: 3173ms so far, now at startProcess: done updating pids map
+11-28 13:43:07.350   574  1185 E ActivityManager: ANR in com.android.systemui
+11-28 13:43:07.350   574  1185 E ActivityManager: PID: 938
+11-28 13:43:07.350   574  1185 E ActivityManager: Reason: Process ProcessRecord{8ad4cd6 938:com.android.systemui/u0a123} failed to complete startup
+11-28 13:43:07.350   574  1185 E ActivityManager: ErrorId: e3afa189-bb78-45fc-99cb-f5cea1e3261a
+11-28 13:43:07.350   574  1185 E ActivityManager: Frozen: false
+11-28 13:43:07.350   574  1185 E ActivityManager: Load: 13.52 / 7.31 / 3.18
+11-28 13:43:48.459   574  1340 W ActivityManager: Slow operation: 461ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+11-28 13:43:49.168   574  1185 E ActivityManager: ANR in com.android.phone
+11-28 13:43:49.168   574  1185 E ActivityManager: PID: 1114
+11-28 13:43:49.168   574  1185 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 1114:com.android.phone/1001} failed to complete startup
+11-28 13:43:49.168   574  1185 E ActivityManager: ErrorId: 0894ba4b-8d59-4557-a99d-8a9212348913
+11-28 13:43:49.168   574  1185 E ActivityManager: Frozen: false
+11-28 13:43:49.168   574  1185 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:44:53.692   574   614 W ActivityManager: Slow operation: 666ms so far, now at startProcess: done updating pids map
+11-28 13:44:54.111   574  1720 E ActivityManager: ANR in com.android.phone
+11-28 13:44:54.111   574  1720 E ActivityManager: PID: 1468
+11-28 13:44:54.111   574  1720 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 1468:com.android.phone/1001} failed to complete startup
+11-28 13:44:54.111   574  1720 E ActivityManager: ErrorId: 02f71a65-17b8-4628-9417-89ceb81b0165
+11-28 13:44:54.111   574  1720 E ActivityManager: Frozen: false
+11-28 13:44:54.111   574  1720 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:45:35.610   574   683 W ActivityManager: Slow operation: 176ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+11-28 13:45:37.660   574  1886 E ActivityManager: ANR in com.android.phone
+11-28 13:45:37.660   574  1886 E ActivityManager: PID: 1819
+11-28 13:45:37.660   574  1886 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 1819:com.android.phone/1001} failed to complete startup
+11-28 13:45:37.660   574  1886 E ActivityManager: ErrorId: 3e3a8432-4696-47c8-b818-57c31a578134
+11-28 13:45:37.660   574  1886 E ActivityManager: Frozen: false
+11-28 13:45:37.660   574  1886 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:46:20.500   574  2117 I ActivityManager: Done dumping
+11-28 13:46:20.526   574  2117 E ActivityManager: ANR in com.android.phone
+11-28 13:46:20.526   574  2117 E ActivityManager: PID: 1921
+11-28 13:46:20.526   574  2117 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 1921:com.android.phone/1001} failed to complete startup
+11-28 13:46:20.526   574  2117 E ActivityManager: ErrorId: cf29c374-759e-4b37-af96-3004fb7243c8
+11-28 13:46:20.526   574  2117 E ActivityManager: Frozen: false
+11-28 13:46:20.526   574  2117 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:47:01.246   574  2296 I ActivityManager: Done dumping
+11-28 13:47:01.608   574  2296 E ActivityManager: ANR in com.android.phone
+11-28 13:47:01.608   574  2296 E ActivityManager: PID: 2147
+11-28 13:47:01.608   574  2296 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 2147:com.android.phone/1001} failed to complete startup
+11-28 13:47:01.608   574  2296 E ActivityManager: ErrorId: 5200899a-2e8e-4e08-9c9e-e5c2c6614198
+11-28 13:47:01.608   574  2296 E ActivityManager: Frozen: false
+11-28 13:47:01.608   574  2296 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:47:41.939   574   613 I ActivityManager: Test idle failed due to 518d783 ?:com.android.dynsystem/1000 runnable at -53s273ms because CONTAINS_MANIFEST
+11-28 13:47:42.899   574  2458 E ActivityManager: ANR in com.android.phone
+11-28 13:47:42.899   574  2458 E ActivityManager: PID: 2307
+11-28 13:47:42.899   574  2458 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 2307:com.android.phone/1001} failed to complete startup
+11-28 13:47:42.899   574  2458 E ActivityManager: ErrorId: 99816836-69d5-4597-8f3b-cc79c7664c5b
+11-28 13:47:42.899   574  2458 E ActivityManager: Frozen: false
+11-28 13:47:42.899   574  2458 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:48:18.718   574  2605 I ActivityManager: Done dumping
+11-28 13:48:18.886   574  2605 E ActivityManager: ANR in com.android.phone
+11-28 13:48:18.886   574  2605 E ActivityManager: PID: 2512
+11-28 13:48:18.886   574  2605 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 2512:com.android.phone/1001} failed to complete startup
+11-28 13:48:18.886   574  2605 E ActivityManager: ErrorId: f3a065be-1370-4c93-99db-3ba1bef03cbf
+11-28 13:48:18.886   574  2605 E ActivityManager: Frozen: false
+11-28 13:48:18.886   574  2605 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:48:55.787   574  2763 I ActivityManager: Done dumping
+11-28 13:48:56.051   574  2763 E ActivityManager: ANR in com.android.phone
+11-28 13:48:56.051   574  2763 E ActivityManager: PID: 2627
+11-28 13:48:56.051   574  2763 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 2627:com.android.phone/1001} failed to complete startup
+11-28 13:48:56.051   574  2763 E ActivityManager: ErrorId: 59baa987-bb31-4c89-8d60-14f690c98b4a
+11-28 13:48:56.051   574  2763 E ActivityManager: Frozen: false
+11-28 13:48:56.051   574  2763 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:49:16.040   574  2864 I ActivityManager: Done dumping
+11-28 13:49:16.248   574  2864 E ActivityManager: ANR in com.android.phone
+11-28 13:49:16.248   574  2864 E ActivityManager: PID: 2803
+11-28 13:49:16.248   574  2864 E ActivityManager: Reason: Process ProcessRecord{8cba6c8 2803:com.android.phone/1001} failed to complete startup
+11-28 13:49:16.248   574  2864 E ActivityManager: ErrorId: dd2a3521-cc3f-4d8e-b40a-1c794245e347
+11-28 13:49:16.248   574  2864 E ActivityManager: Frozen: false
+11-28 13:49:16.248   574  2864 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:49:24.251   574  2884 I ActivityManager: Done dumping
+11-28 13:49:24.284   574  2884 E ActivityManager: ANR in dev.jamkit.android
+11-28 13:49:24.284   574  2884 E ActivityManager: PID: 2773
+11-28 13:49:24.284   574  2884 E ActivityManager: Reason: Process ProcessRecord{75cf9c2 2773:dev.jamkit.android/u0a148} failed to complete startup
+11-28 13:49:24.284   574  2884 E ActivityManager: ErrorId: 1fd10f87-5104-4ac0-8b0b-3d06e3d525a7
+11-28 13:49:24.284   574  2884 E ActivityManager: Frozen: false
+11-28 13:49:24.284   574  2884 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:49:26.641   574  2890 I ActivityManager: Done dumping
+11-28 13:49:26.743   574  2890 E ActivityManager: ANR in com.android.phone
+11-28 13:49:26.743   574  2890 E ActivityManager: PID: 2849
+11-28 13:49:26.743   574  2890 E ActivityManager: Reason: Process ProcessRecord{8852721 2849:com.android.phone/1001} failed to complete startup
+11-28 13:49:26.743   574  2890 E ActivityManager: ErrorId: 84f7539e-7186-48ac-948c-014baba1b116
+11-28 13:49:26.743   574  2890 E ActivityManager: Frozen: false
+11-28 13:49:26.743   574  2890 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:49:48.346   574  2924 I ActivityManager: Done dumping
+11-28 13:49:48.553   574  2924 E ActivityManager: ANR in com.android.phone
+11-28 13:49:48.553   574  2924 E ActivityManager: PID: 2868
+11-28 13:49:48.553   574  2924 E ActivityManager: Reason: Process ProcessRecord{f9a4f86 2868:com.android.phone/1001} failed to complete startup
+11-28 13:49:48.553   574  2924 E ActivityManager: ErrorId: 409da54c-4299-4ad0-8dc8-16122e52bab3
+11-28 13:49:48.553   574  2924 E ActivityManager: Frozen: false
+11-28 13:49:48.553   574  2924 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-28 13:50:12.451   574  2960 I ActivityManager: Done dumping
+11-28 13:50:12.626   574  2960 E ActivityManager: ANR in com.android.phone
+11-28 13:50:12.626   574  2960 E ActivityManager: PID: 2929
+11-28 13:50:12.626   574  2960 E ActivityManager: Reason: Process ProcessRecord{f9a4f86 2929:com.android.phone/1001} failed to complete startup
+11-28 13:50:12.626   574  2960 E ActivityManager: ErrorId: 34408269-60b3-4b47-b7f1-8562b26e90f1
+11-28 13:50:12.626   574  2960 E ActivityManager: Frozen: false
+11-28 13:50:12.626   574  2960 E ActivityManager: Load: 0.0 / 0.0 / 0.0

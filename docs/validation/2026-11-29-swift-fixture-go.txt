@@ -1,0 +1,1 @@
+ok  	appljamkit/backend/internal/transport/testdata/swiftfixture	1.024s

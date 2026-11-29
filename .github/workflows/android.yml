@@ -1,0 +1,53 @@
+name: Android demo client
+
+on:
+  push:
+    paths:
+      - 'android/**'
+      - 'protocol/**'
+      - 'backend/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'protocol/**'
+      - 'backend/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Build ephemeral Go interop fixture
+        working-directory: backend
+        run: go build -o "$RUNNER_TEMP/jamkit-android-fixture" ./internal/transport/testdata/androidfixture
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install pinned Android SDK packages
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Build and lint
+        working-directory: android
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:lintDebug --no-daemon
+      - name: Unit and host UI tests
+        working-directory: android
+        env:
+          JAMKIT_GO_FIXTURE: ${{ runner.temp }}/jamkit-android-fixture
+        run: ./gradlew :network:test :app:testDebugUnitTest --no-daemon
+      - name: Retain validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-validation
+          if-no-files-found: ignore
+          path: |
+            android/**/build/test-results/**
+            android/app/build/reports/lint-results-debug.*
+            android/app/build/host-ui-captures/**

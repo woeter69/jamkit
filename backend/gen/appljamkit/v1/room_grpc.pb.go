@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	JamService_GetIdentity_FullMethodName  = "/appljamkit.v1.JamService/GetIdentity"
 	JamService_CreateRoom_FullMethodName   = "/appljamkit.v1.JamService/CreateRoom"
 	JamService_JoinRoom_FullMethodName     = "/appljamkit.v1.JamService/JoinRoom"
 	JamService_Connect_FullMethodName      = "/appljamkit.v1.JamService/Connect"
@@ -29,6 +30,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type JamServiceClient interface {
+	GetIdentity(ctx context.Context, in *GetIdentityRequest, opts ...grpc.CallOption) (*GetIdentityResponse, error)
 	CreateRoom(ctx context.Context, in *CreateRoomRequest, opts ...grpc.CallOption) (*CreateRoomResponse, error)
 	JoinRoom(ctx context.Context, in *JoinRoomRequest, opts ...grpc.CallOption) (*JoinRoomResponse, error)
 	Connect(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ClientEvent, ServerEvent], error)
@@ -41,6 +43,16 @@ type jamServiceClient struct {
 
 func NewJamServiceClient(cc grpc.ClientConnInterface) JamServiceClient {
 	return &jamServiceClient{cc}
+}
+
+func (c *jamServiceClient) GetIdentity(ctx context.Context, in *GetIdentityRequest, opts ...grpc.CallOption) (*GetIdentityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetIdentityResponse)
+	err := c.cc.Invoke(ctx, JamService_GetIdentity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *jamServiceClient) CreateRoom(ctx context.Context, in *CreateRoomRequest, opts ...grpc.CallOption) (*CreateRoomResponse, error) {
@@ -90,6 +102,7 @@ func (c *jamServiceClient) GetRoomState(ctx context.Context, in *GetRoomStateReq
 // All implementations must embed UnimplementedJamServiceServer
 // for forward compatibility.
 type JamServiceServer interface {
+	GetIdentity(context.Context, *GetIdentityRequest) (*GetIdentityResponse, error)
 	CreateRoom(context.Context, *CreateRoomRequest) (*CreateRoomResponse, error)
 	JoinRoom(context.Context, *JoinRoomRequest) (*JoinRoomResponse, error)
 	Connect(grpc.BidiStreamingServer[ClientEvent, ServerEvent]) error
@@ -104,6 +117,9 @@ type JamServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedJamServiceServer struct{}
 
+func (UnimplementedJamServiceServer) GetIdentity(context.Context, *GetIdentityRequest) (*GetIdentityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetIdentity not implemented")
+}
 func (UnimplementedJamServiceServer) CreateRoom(context.Context, *CreateRoomRequest) (*CreateRoomResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateRoom not implemented")
 }
@@ -135,6 +151,24 @@ func RegisterJamServiceServer(s grpc.ServiceRegistrar, srv JamServiceServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&JamService_ServiceDesc, srv)
+}
+
+func _JamService_GetIdentity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetIdentityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(JamServiceServer).GetIdentity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: JamService_GetIdentity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(JamServiceServer).GetIdentity(ctx, req.(*GetIdentityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _JamService_CreateRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -205,6 +239,10 @@ var JamService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "appljamkit.v1.JamService",
 	HandlerType: (*JamServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetIdentity",
+			Handler:    _JamService_GetIdentity_Handler,
+		},
 		{
 			MethodName: "CreateRoom",
 			Handler:    _JamService_CreateRoom_Handler,

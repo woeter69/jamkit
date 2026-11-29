@@ -1,0 +1,14 @@
+{
+  "identical_after_regeneration": true,
+  "files": 8,
+  "sha256": {
+    "appljamkit/v1/clock.pb.go": "d670d62fc924608d0adb3ba83c3b3a90a57b08d2ee0dc866f6c3d2d181f2d0e9",
+    "appljamkit/v1/events.pb.go": "e3adeb474b11b67206fc49fa5b1055c7c97c1b47b0620c21c64d512f09fe02f8",
+    "appljamkit/v1/playback.pb.go": "720b03a0e3884a0ae3005c0fd22b45149249a8cdae355863d70b4a61aed7fc2b",
+    "appljamkit/v1/queue.pb.go": "46d85475bbf8abccc9e4985263e9558451c384f886f0548127047d1ffbac3ffd",
+    "appljamkit/v1/room.pb.go": "0721a90af3c0fe4f1fa5f3db76507283b27ceefa3d5aaed8d71ad2779ca97289",
+    "appljamkit/v1/room_grpc.pb.go": "87e24d868347d7ef8fe442b2066a1ea3022cdbca290ca2a459eb4b1a419883da",
+    "appljamkit/v1/library.pb.go": "d7723fd4b1f0ebca27fee3a3f84b9a96257f1f1dbd595228ac11ee0f7ab3d428",
+    "appljamkit/v1/library_grpc.pb.go": "afe3400defda8ce292a8300f344aa4e4db72d9dfa920f4d4eab9c6372dcba61e"
+  }
+}

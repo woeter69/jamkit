@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.ui.InvitationQrHostTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:02:02.015Z" hostname="cachyos-x8664" time="2.967">
+  <properties/>
+  <testcase name="renderedQrDecodesToExactLinkAndDisappearsAfterExpiryOrConnectionLoss" classname="dev.jamkit.android.ui.InvitationQrHostTest" time="2.967"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

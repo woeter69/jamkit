@@ -11,24 +11,6 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const getSavedRoom = `-- name: GetSavedRoom :one
-SELECT id, owner_id, name, settings, last_opened_at
-FROM saved_rooms WHERE id = $1
-`
-
-func (q *Queries) GetSavedRoom(ctx context.Context, id pgtype.UUID) (SavedRoom, error) {
-	row := q.db.QueryRow(ctx, getSavedRoom, id)
-	var i SavedRoom
-	err := row.Scan(
-		&i.ID,
-		&i.OwnerID,
-		&i.Name,
-		&i.Settings,
-		&i.LastOpenedAt,
-	)
-	return i, err
-}
-
 const insertListeningHistory = `-- name: InsertListeningHistory :exec
 INSERT INTO listening_history (user_id, room_id, provider, track_id, started_at)
 VALUES ($1, $2, $3, $4, $5)
@@ -73,35 +55,4 @@ func (q *Queries) InsertSessionHistory(ctx context.Context, arg InsertSessionHis
 		arg.LeftAt,
 	)
 	return err
-}
-
-const saveRoom = `-- name: SaveRoom :one
-INSERT INTO saved_rooms (id, owner_id, name, settings, last_opened_at)
-VALUES ($1, $2, $3, $4, now())
-RETURNING id, owner_id, name, settings, last_opened_at
-`
-
-type SaveRoomParams struct {
-	ID       pgtype.UUID
-	OwnerID  pgtype.UUID
-	Name     string
-	Settings []byte
-}
-
-func (q *Queries) SaveRoom(ctx context.Context, arg SaveRoomParams) (SavedRoom, error) {
-	row := q.db.QueryRow(ctx, saveRoom,
-		arg.ID,
-		arg.OwnerID,
-		arg.Name,
-		arg.Settings,
-	)
-	var i SavedRoom
-	err := row.Scan(
-		&i.ID,
-		&i.OwnerID,
-		&i.Name,
-		&i.Settings,
-		&i.LastOpenedAt,
-	)
-	return i, err
 }

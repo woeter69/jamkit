@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.network.RoomReplicaTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:59:41.453Z" hostname="cachyos-x8664" time="0.007">
+  <properties/>
+  <testcase name="sharedEventsRequireContiguityEpochAndNondecreasingUnsignedVersion" classname="dev.jamkit.network.RoomReplicaTest" time="0.001"/>
+  <testcase name="privateRepliesNeverAdvanceSharedStateAndCannotClaimSharedCursors" classname="dev.jamkit.network.RoomReplicaTest" time="0.001"/>
+  <testcase name="requiresSnapshotAndMatchingRecoveryBoundaryBeforeStamping" classname="dev.jamkit.network.RoomReplicaTest" time="0.001"/>
+  <testcase name="updatesFullReplicaAcrossPresenceQueuePreparationScheduleAndEnd" classname="dev.jamkit.network.RoomReplicaTest" time="0.003"/>
+  <testcase name="sharedEventBeforeBoundaryAndUnknownPayloadAreRejected" classname="dev.jamkit.network.RoomReplicaTest" time="0.0"/>
+  <testcase name="rejectsMismatchedSnapshotEnvelopeAndPlaybackEpoch" classname="dev.jamkit.network.RoomReplicaTest" time="0.0"/>
+  <testcase name="rejectsMalformedPlaybackAndDoesNotRollBackOlderGenerations" classname="dev.jamkit.network.RoomReplicaTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

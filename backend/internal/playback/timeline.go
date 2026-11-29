@@ -10,27 +10,33 @@ const (
 	Scheduled
 	Playing
 	Paused
+	Ended
 )
 
 type State struct {
-	TrackID             string
-	Position            time.Duration
-	Status              Status
-	ReferenceServerTime time.Time
-	ScheduledStartTime  time.Time
-	Version             uint64
+	TrackID               string
+	QueueItemID, Provider string
+	Duration              time.Duration
+	AutoAdvance           bool
+	CompletionReason      string
+	Position              time.Duration
+	Status                Status
+	ReferenceServerTime   time.Time
+	ScheduledStartTime    time.Time
+	Version               uint64
+	Generation            uint64
+	PreparationFailure    string
 }
 
 func (s State) ExpectedPosition(serverNow time.Time) time.Duration {
-	if s.Status == Scheduled && serverNow.Before(s.ScheduledStartTime) {
-		return s.Position
+	position := s.Position
+	if (s.Status == Playing || s.Status == Scheduled) && serverNow.After(s.ReferenceServerTime) {
+		position += serverNow.Sub(s.ReferenceServerTime)
 	}
-	if s.Status == Playing || s.Status == Scheduled {
-		if serverNow.After(s.ReferenceServerTime) {
-			return s.Position + serverNow.Sub(s.ReferenceServerTime)
-		}
+	if s.Duration > 0 && position > s.Duration {
+		return s.Duration
 	}
-	return s.Position
+	return position
 }
 
 // Deadline maps a server wall-clock timestamp to a client's local monotonic

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:01:59.548Z" hostname="cachyos-x8664" time="1.022">
+  <properties/>
+  <testcase name="missingConnectivityServiceDoesNotTerminateRoomSession[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.834"/>
+  <testcase name="runningBindingOwnsRegistrationAndCloseUnregistersAndFencesLateCallbacks[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.031"/>
+  <testcase name="closeBeforeRunDoesNotRegisterPlatformCallback[26]" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.014"/>
+  <testcase name="missingConnectivityServiceDoesNotTerminateRoomSession" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.101"/>
+  <testcase name="runningBindingOwnsRegistrationAndCloseUnregistersAndFencesLateCallbacks" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.026"/>
+  <testcase name="closeBeforeRunDoesNotRegisterPlatformCallback" classname="dev.jamkit.android.audio.AndroidJamPlaybackHostTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

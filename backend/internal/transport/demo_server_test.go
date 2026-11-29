@@ -10,6 +10,7 @@ import (
 
 	pb "appljamkit/backend/gen/appljamkit/v1"
 	"appljamkit/backend/internal/auth"
+	"appljamkit/backend/internal/clock"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
@@ -24,7 +25,14 @@ func TestThreeGRPCStreamsSchedule(t *testing.T) {
 	listener := bufconn.Listen(1024 * 1024)
 	server := grpc.NewServer()
 	fixed := time.Unix(1_700_000_000, 0)
-	pb.RegisterJamServiceServer(server, NewDemoServer(ctx, func() time.Time { return fixed }, "test-only-secret"))
+	service := NewDemoServer(ctx, func() time.Time { return fixed }, "test-only-secret")
+	controlled, clockErr := clock.NewTimelineSource(fixed, func() time.Duration { return 0 })
+	if clockErr != nil {
+		t.Fatal(clockErr)
+	}
+	service.timeline = controlled
+	service.roomConfig.Now = controlled.Time
+	pb.RegisterJamServiceServer(server, service)
 	go func() { _ = server.Serve(listener) }()
 	defer server.Stop()
 	conn, err := grpc.NewClient("passthrough:///bufnet", grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return listener.Dial() }), grpc.WithTransportCredentials(insecure.NewCredentials()))

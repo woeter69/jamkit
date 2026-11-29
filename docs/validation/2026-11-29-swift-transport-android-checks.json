@@ -1,0 +1,154 @@
+[
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.AccessTokensTest.xml",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.ClockWindowTest.xml",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.GoInteropTest.xml",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.InviteLinkTest.xml",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.JamRpcClientTest.xml",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.RoomReplicaTest.xml",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.RoomSessionClockTest.xml",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "network",
+    "path": "android/network/build/test-results/test/TEST-dev.jamkit.network.RoomSessionTest.xml",
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.InvitationActivityHostTest.xml",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.audio.AndroidJamPlaybackHostTest.xml",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.audio.RoomPlaybackControllerTest.xml",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.audio.WaveAudioTest.xml",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.invite.InvitationTest.xml",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.room.DefaultRouteMonitorTest.xml",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.room.JamCoordinatorGoTest.xml",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.room.JamCoordinatorTest.xml",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.ui.InvitationQrHostTest.xml",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.ui.InvitationUiHostTest.xml",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "path": "android/app/build/test-results/testDebugUnitTest/TEST-dev.jamkit.android.ui.RoomUiHostTest.xml",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

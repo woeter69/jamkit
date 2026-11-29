@@ -10,27 +10,56 @@ enum PlaybackStatus {
   PLAYBACK_STATUS_PLAYING = 4;
   PLAYBACK_STATUS_PAUSED = 5;
   PLAYBACK_STATUS_BUFFERING = 6;
+  PLAYBACK_STATUS_ENDED = 7;
 }
 
 message PlaybackState {
   string track_id = 1;
   int64 position_millis = 2;
   PlaybackStatus status = 3;
-  int64 reference_server_unix_nanos = 4;
-  int64 scheduled_start_unix_nanos = 5;
+  int64 reference_server_unix_nanos = 4 [deprecated = true];
+  int64 scheduled_start_unix_nanos = 5 [deprecated = true];
   uint64 state_version = 6;
+  uint64 generation = 7;
+  string preparation_failure = 8;
+  int64 reference_server_elapsed_nanos = 9;
+  int64 scheduled_start_elapsed_nanos = 10;
+  string clock_id = 11;
+  string room_session_id = 12;
+  string queue_item_id = 13;
+  string provider = 14;
+  int64 duration_millis = 15;
+  bool auto_advance = 16;
+  string completion_reason = 17;
 }
 
-message PlayRequest { string track_id = 1; }
-message TrackPrepare { string track_id = 1; uint64 generation = 2; }
+message PlayRequest {
+  // Opaque demo selection; mutually exclusive with queue_item_id.
+  string track_id = 1;
+  string queue_item_id = 2;
+  // Requires a queued demo selection with known duration; defaults false.
+  bool auto_advance = 3;
+}
+message TrackPrepare {
+  string track_id = 1;
+  uint64 generation = 2;
+  int64 position_millis = 3;
+  string queue_item_id = 4;
+  string provider = 5;
+  int64 duration_millis = 6;
+  bool auto_advance = 7;
+}
+message PauseRequest {}
+message SeekRequest { int64 position_millis = 1; }
 message Readiness { uint64 generation = 1; bool ready = 2; int64 preparation_millis = 3; string failure = 4; }
 message PlaybackSchedule { PlaybackState state = 1; uint64 generation = 2; }
 message DriftReport {
   int64 reported_position_millis = 1;
-  int64 observed_server_unix_nanos = 2;
+  int64 observed_server_unix_nanos = 2 [deprecated = true];
   uint64 playback_state_version = 3;
   bool can_seek = 4;
   int64 clock_uncertainty_nanos = 5;
+  int64 observed_server_elapsed_nanos = 6;
 }
 
 enum DriftAction {
@@ -45,4 +74,6 @@ message DriftAssessment {
   int64 expected_position_millis = 2;
   DriftAction action = 3;
   uint64 correction_count = 4;
+  uint64 playback_state_version = 5;
+  int64 observed_server_elapsed_nanos = 6;
 }

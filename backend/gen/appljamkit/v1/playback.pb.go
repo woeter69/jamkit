@@ -31,6 +31,7 @@ const (
 	PlaybackStatus_PLAYBACK_STATUS_PLAYING     PlaybackStatus = 4
 	PlaybackStatus_PLAYBACK_STATUS_PAUSED      PlaybackStatus = 5
 	PlaybackStatus_PLAYBACK_STATUS_BUFFERING   PlaybackStatus = 6
+	PlaybackStatus_PLAYBACK_STATUS_ENDED       PlaybackStatus = 7
 )
 
 // Enum value maps for PlaybackStatus.
@@ -43,6 +44,7 @@ var (
 		4: "PLAYBACK_STATUS_PLAYING",
 		5: "PLAYBACK_STATUS_PAUSED",
 		6: "PLAYBACK_STATUS_BUFFERING",
+		7: "PLAYBACK_STATUS_ENDED",
 	}
 	PlaybackStatus_value = map[string]int32{
 		"PLAYBACK_STATUS_UNSPECIFIED": 0,
@@ -52,6 +54,7 @@ var (
 		"PLAYBACK_STATUS_PLAYING":     4,
 		"PLAYBACK_STATUS_PAUSED":      5,
 		"PLAYBACK_STATUS_BUFFERING":   6,
+		"PLAYBACK_STATUS_ENDED":       7,
 	}
 )
 
@@ -135,15 +138,28 @@ func (DriftAction) EnumDescriptor() ([]byte, []int) {
 }
 
 type PlaybackState struct {
-	state                    protoimpl.MessageState `protogen:"open.v1"`
-	TrackId                  string                 `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
-	PositionMillis           int64                  `protobuf:"varint,2,opt,name=position_millis,json=positionMillis,proto3" json:"position_millis,omitempty"`
-	Status                   PlaybackStatus         `protobuf:"varint,3,opt,name=status,proto3,enum=appljamkit.v1.PlaybackStatus" json:"status,omitempty"`
-	ReferenceServerUnixNanos int64                  `protobuf:"varint,4,opt,name=reference_server_unix_nanos,json=referenceServerUnixNanos,proto3" json:"reference_server_unix_nanos,omitempty"`
-	ScheduledStartUnixNanos  int64                  `protobuf:"varint,5,opt,name=scheduled_start_unix_nanos,json=scheduledStartUnixNanos,proto3" json:"scheduled_start_unix_nanos,omitempty"`
-	StateVersion             uint64                 `protobuf:"varint,6,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TrackId        string                 `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
+	PositionMillis int64                  `protobuf:"varint,2,opt,name=position_millis,json=positionMillis,proto3" json:"position_millis,omitempty"`
+	Status         PlaybackStatus         `protobuf:"varint,3,opt,name=status,proto3,enum=appljamkit.v1.PlaybackStatus" json:"status,omitempty"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
+	ReferenceServerUnixNanos int64 `protobuf:"varint,4,opt,name=reference_server_unix_nanos,json=referenceServerUnixNanos,proto3" json:"reference_server_unix_nanos,omitempty"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
+	ScheduledStartUnixNanos     int64  `protobuf:"varint,5,opt,name=scheduled_start_unix_nanos,json=scheduledStartUnixNanos,proto3" json:"scheduled_start_unix_nanos,omitempty"`
+	StateVersion                uint64 `protobuf:"varint,6,opt,name=state_version,json=stateVersion,proto3" json:"state_version,omitempty"`
+	Generation                  uint64 `protobuf:"varint,7,opt,name=generation,proto3" json:"generation,omitempty"`
+	PreparationFailure          string `protobuf:"bytes,8,opt,name=preparation_failure,json=preparationFailure,proto3" json:"preparation_failure,omitempty"`
+	ReferenceServerElapsedNanos int64  `protobuf:"varint,9,opt,name=reference_server_elapsed_nanos,json=referenceServerElapsedNanos,proto3" json:"reference_server_elapsed_nanos,omitempty"`
+	ScheduledStartElapsedNanos  int64  `protobuf:"varint,10,opt,name=scheduled_start_elapsed_nanos,json=scheduledStartElapsedNanos,proto3" json:"scheduled_start_elapsed_nanos,omitempty"`
+	ClockId                     string `protobuf:"bytes,11,opt,name=clock_id,json=clockId,proto3" json:"clock_id,omitempty"`
+	RoomSessionId               string `protobuf:"bytes,12,opt,name=room_session_id,json=roomSessionId,proto3" json:"room_session_id,omitempty"`
+	QueueItemId                 string `protobuf:"bytes,13,opt,name=queue_item_id,json=queueItemId,proto3" json:"queue_item_id,omitempty"`
+	Provider                    string `protobuf:"bytes,14,opt,name=provider,proto3" json:"provider,omitempty"`
+	DurationMillis              int64  `protobuf:"varint,15,opt,name=duration_millis,json=durationMillis,proto3" json:"duration_millis,omitempty"`
+	AutoAdvance                 bool   `protobuf:"varint,16,opt,name=auto_advance,json=autoAdvance,proto3" json:"auto_advance,omitempty"`
+	CompletionReason            string `protobuf:"bytes,17,opt,name=completion_reason,json=completionReason,proto3" json:"completion_reason,omitempty"`
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
 }
 
 func (x *PlaybackState) Reset() {
@@ -197,6 +213,7 @@ func (x *PlaybackState) GetStatus() PlaybackStatus {
 	return PlaybackStatus_PLAYBACK_STATUS_UNSPECIFIED
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
 func (x *PlaybackState) GetReferenceServerUnixNanos() int64 {
 	if x != nil {
 		return x.ReferenceServerUnixNanos
@@ -204,6 +221,7 @@ func (x *PlaybackState) GetReferenceServerUnixNanos() int64 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
 func (x *PlaybackState) GetScheduledStartUnixNanos() int64 {
 	if x != nil {
 		return x.ScheduledStartUnixNanos
@@ -218,9 +236,90 @@ func (x *PlaybackState) GetStateVersion() uint64 {
 	return 0
 }
 
+func (x *PlaybackState) GetGeneration() uint64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *PlaybackState) GetPreparationFailure() string {
+	if x != nil {
+		return x.PreparationFailure
+	}
+	return ""
+}
+
+func (x *PlaybackState) GetReferenceServerElapsedNanos() int64 {
+	if x != nil {
+		return x.ReferenceServerElapsedNanos
+	}
+	return 0
+}
+
+func (x *PlaybackState) GetScheduledStartElapsedNanos() int64 {
+	if x != nil {
+		return x.ScheduledStartElapsedNanos
+	}
+	return 0
+}
+
+func (x *PlaybackState) GetClockId() string {
+	if x != nil {
+		return x.ClockId
+	}
+	return ""
+}
+
+func (x *PlaybackState) GetRoomSessionId() string {
+	if x != nil {
+		return x.RoomSessionId
+	}
+	return ""
+}
+
+func (x *PlaybackState) GetQueueItemId() string {
+	if x != nil {
+		return x.QueueItemId
+	}
+	return ""
+}
+
+func (x *PlaybackState) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *PlaybackState) GetDurationMillis() int64 {
+	if x != nil {
+		return x.DurationMillis
+	}
+	return 0
+}
+
+func (x *PlaybackState) GetAutoAdvance() bool {
+	if x != nil {
+		return x.AutoAdvance
+	}
+	return false
+}
+
+func (x *PlaybackState) GetCompletionReason() string {
+	if x != nil {
+		return x.CompletionReason
+	}
+	return ""
+}
+
 type PlayRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TrackId       string                 `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Opaque demo selection; mutually exclusive with queue_item_id.
+	TrackId     string `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
+	QueueItemId string `protobuf:"bytes,2,opt,name=queue_item_id,json=queueItemId,proto3" json:"queue_item_id,omitempty"`
+	// Requires a queued demo selection with known duration; defaults false.
+	AutoAdvance   bool `protobuf:"varint,3,opt,name=auto_advance,json=autoAdvance,proto3" json:"auto_advance,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -262,12 +361,31 @@ func (x *PlayRequest) GetTrackId() string {
 	return ""
 }
 
+func (x *PlayRequest) GetQueueItemId() string {
+	if x != nil {
+		return x.QueueItemId
+	}
+	return ""
+}
+
+func (x *PlayRequest) GetAutoAdvance() bool {
+	if x != nil {
+		return x.AutoAdvance
+	}
+	return false
+}
+
 type TrackPrepare struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TrackId       string                 `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
-	Generation    uint64                 `protobuf:"varint,2,opt,name=generation,proto3" json:"generation,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TrackId        string                 `protobuf:"bytes,1,opt,name=track_id,json=trackId,proto3" json:"track_id,omitempty"`
+	Generation     uint64                 `protobuf:"varint,2,opt,name=generation,proto3" json:"generation,omitempty"`
+	PositionMillis int64                  `protobuf:"varint,3,opt,name=position_millis,json=positionMillis,proto3" json:"position_millis,omitempty"`
+	QueueItemId    string                 `protobuf:"bytes,4,opt,name=queue_item_id,json=queueItemId,proto3" json:"queue_item_id,omitempty"`
+	Provider       string                 `protobuf:"bytes,5,opt,name=provider,proto3" json:"provider,omitempty"`
+	DurationMillis int64                  `protobuf:"varint,6,opt,name=duration_millis,json=durationMillis,proto3" json:"duration_millis,omitempty"`
+	AutoAdvance    bool                   `protobuf:"varint,7,opt,name=auto_advance,json=autoAdvance,proto3" json:"auto_advance,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *TrackPrepare) Reset() {
@@ -314,6 +432,121 @@ func (x *TrackPrepare) GetGeneration() uint64 {
 	return 0
 }
 
+func (x *TrackPrepare) GetPositionMillis() int64 {
+	if x != nil {
+		return x.PositionMillis
+	}
+	return 0
+}
+
+func (x *TrackPrepare) GetQueueItemId() string {
+	if x != nil {
+		return x.QueueItemId
+	}
+	return ""
+}
+
+func (x *TrackPrepare) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *TrackPrepare) GetDurationMillis() int64 {
+	if x != nil {
+		return x.DurationMillis
+	}
+	return 0
+}
+
+func (x *TrackPrepare) GetAutoAdvance() bool {
+	if x != nil {
+		return x.AutoAdvance
+	}
+	return false
+}
+
+type PauseRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PauseRequest) Reset() {
+	*x = PauseRequest{}
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PauseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PauseRequest) ProtoMessage() {}
+
+func (x *PauseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PauseRequest.ProtoReflect.Descriptor instead.
+func (*PauseRequest) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{3}
+}
+
+type SeekRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PositionMillis int64                  `protobuf:"varint,1,opt,name=position_millis,json=positionMillis,proto3" json:"position_millis,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SeekRequest) Reset() {
+	*x = SeekRequest{}
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SeekRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SeekRequest) ProtoMessage() {}
+
+func (x *SeekRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SeekRequest.ProtoReflect.Descriptor instead.
+func (*SeekRequest) Descriptor() ([]byte, []int) {
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *SeekRequest) GetPositionMillis() int64 {
+	if x != nil {
+		return x.PositionMillis
+	}
+	return 0
+}
+
 type Readiness struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Generation        uint64                 `protobuf:"varint,1,opt,name=generation,proto3" json:"generation,omitempty"`
@@ -326,7 +559,7 @@ type Readiness struct {
 
 func (x *Readiness) Reset() {
 	*x = Readiness{}
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[3]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -338,7 +571,7 @@ func (x *Readiness) String() string {
 func (*Readiness) ProtoMessage() {}
 
 func (x *Readiness) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[3]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -351,7 +584,7 @@ func (x *Readiness) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Readiness.ProtoReflect.Descriptor instead.
 func (*Readiness) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{3}
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Readiness) GetGeneration() uint64 {
@@ -392,7 +625,7 @@ type PlaybackSchedule struct {
 
 func (x *PlaybackSchedule) Reset() {
 	*x = PlaybackSchedule{}
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[4]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -404,7 +637,7 @@ func (x *PlaybackSchedule) String() string {
 func (*PlaybackSchedule) ProtoMessage() {}
 
 func (x *PlaybackSchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[4]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -417,7 +650,7 @@ func (x *PlaybackSchedule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaybackSchedule.ProtoReflect.Descriptor instead.
 func (*PlaybackSchedule) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{4}
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PlaybackSchedule) GetState() *PlaybackState {
@@ -435,19 +668,21 @@ func (x *PlaybackSchedule) GetGeneration() uint64 {
 }
 
 type DriftReport struct {
-	state                   protoimpl.MessageState `protogen:"open.v1"`
-	ReportedPositionMillis  int64                  `protobuf:"varint,1,opt,name=reported_position_millis,json=reportedPositionMillis,proto3" json:"reported_position_millis,omitempty"`
-	ObservedServerUnixNanos int64                  `protobuf:"varint,2,opt,name=observed_server_unix_nanos,json=observedServerUnixNanos,proto3" json:"observed_server_unix_nanos,omitempty"`
-	PlaybackStateVersion    uint64                 `protobuf:"varint,3,opt,name=playback_state_version,json=playbackStateVersion,proto3" json:"playback_state_version,omitempty"`
-	CanSeek                 bool                   `protobuf:"varint,4,opt,name=can_seek,json=canSeek,proto3" json:"can_seek,omitempty"`
-	ClockUncertaintyNanos   int64                  `protobuf:"varint,5,opt,name=clock_uncertainty_nanos,json=clockUncertaintyNanos,proto3" json:"clock_uncertainty_nanos,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ReportedPositionMillis int64                  `protobuf:"varint,1,opt,name=reported_position_millis,json=reportedPositionMillis,proto3" json:"reported_position_millis,omitempty"`
+	// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
+	ObservedServerUnixNanos    int64  `protobuf:"varint,2,opt,name=observed_server_unix_nanos,json=observedServerUnixNanos,proto3" json:"observed_server_unix_nanos,omitempty"`
+	PlaybackStateVersion       uint64 `protobuf:"varint,3,opt,name=playback_state_version,json=playbackStateVersion,proto3" json:"playback_state_version,omitempty"`
+	CanSeek                    bool   `protobuf:"varint,4,opt,name=can_seek,json=canSeek,proto3" json:"can_seek,omitempty"`
+	ClockUncertaintyNanos      int64  `protobuf:"varint,5,opt,name=clock_uncertainty_nanos,json=clockUncertaintyNanos,proto3" json:"clock_uncertainty_nanos,omitempty"`
+	ObservedServerElapsedNanos int64  `protobuf:"varint,6,opt,name=observed_server_elapsed_nanos,json=observedServerElapsedNanos,proto3" json:"observed_server_elapsed_nanos,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *DriftReport) Reset() {
 	*x = DriftReport{}
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[5]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -459,7 +694,7 @@ func (x *DriftReport) String() string {
 func (*DriftReport) ProtoMessage() {}
 
 func (x *DriftReport) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[5]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -472,7 +707,7 @@ func (x *DriftReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DriftReport.ProtoReflect.Descriptor instead.
 func (*DriftReport) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{5}
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DriftReport) GetReportedPositionMillis() int64 {
@@ -482,6 +717,7 @@ func (x *DriftReport) GetReportedPositionMillis() int64 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in appljamkit/v1/playback.proto.
 func (x *DriftReport) GetObservedServerUnixNanos() int64 {
 	if x != nil {
 		return x.ObservedServerUnixNanos
@@ -510,19 +746,28 @@ func (x *DriftReport) GetClockUncertaintyNanos() int64 {
 	return 0
 }
 
+func (x *DriftReport) GetObservedServerElapsedNanos() int64 {
+	if x != nil {
+		return x.ObservedServerElapsedNanos
+	}
+	return 0
+}
+
 type DriftAssessment struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	DriftMillis            int64                  `protobuf:"varint,1,opt,name=drift_millis,json=driftMillis,proto3" json:"drift_millis,omitempty"`
-	ExpectedPositionMillis int64                  `protobuf:"varint,2,opt,name=expected_position_millis,json=expectedPositionMillis,proto3" json:"expected_position_millis,omitempty"`
-	Action                 DriftAction            `protobuf:"varint,3,opt,name=action,proto3,enum=appljamkit.v1.DriftAction" json:"action,omitempty"`
-	CorrectionCount        uint64                 `protobuf:"varint,4,opt,name=correction_count,json=correctionCount,proto3" json:"correction_count,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	DriftMillis                int64                  `protobuf:"varint,1,opt,name=drift_millis,json=driftMillis,proto3" json:"drift_millis,omitempty"`
+	ExpectedPositionMillis     int64                  `protobuf:"varint,2,opt,name=expected_position_millis,json=expectedPositionMillis,proto3" json:"expected_position_millis,omitempty"`
+	Action                     DriftAction            `protobuf:"varint,3,opt,name=action,proto3,enum=appljamkit.v1.DriftAction" json:"action,omitempty"`
+	CorrectionCount            uint64                 `protobuf:"varint,4,opt,name=correction_count,json=correctionCount,proto3" json:"correction_count,omitempty"`
+	PlaybackStateVersion       uint64                 `protobuf:"varint,5,opt,name=playback_state_version,json=playbackStateVersion,proto3" json:"playback_state_version,omitempty"`
+	ObservedServerElapsedNanos int64                  `protobuf:"varint,6,opt,name=observed_server_elapsed_nanos,json=observedServerElapsedNanos,proto3" json:"observed_server_elapsed_nanos,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *DriftAssessment) Reset() {
 	*x = DriftAssessment{}
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[6]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -534,7 +779,7 @@ func (x *DriftAssessment) String() string {
 func (*DriftAssessment) ProtoMessage() {}
 
 func (x *DriftAssessment) ProtoReflect() protoreflect.Message {
-	mi := &file_appljamkit_v1_playback_proto_msgTypes[6]
+	mi := &file_appljamkit_v1_playback_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -547,7 +792,7 @@ func (x *DriftAssessment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DriftAssessment.ProtoReflect.Descriptor instead.
 func (*DriftAssessment) Descriptor() ([]byte, []int) {
-	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{6}
+	return file_appljamkit_v1_playback_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DriftAssessment) GetDriftMillis() int64 {
@@ -578,25 +823,63 @@ func (x *DriftAssessment) GetCorrectionCount() uint64 {
 	return 0
 }
 
+func (x *DriftAssessment) GetPlaybackStateVersion() uint64 {
+	if x != nil {
+		return x.PlaybackStateVersion
+	}
+	return 0
+}
+
+func (x *DriftAssessment) GetObservedServerElapsedNanos() int64 {
+	if x != nil {
+		return x.ObservedServerElapsedNanos
+	}
+	return 0
+}
+
 var File_appljamkit_v1_playback_proto protoreflect.FileDescriptor
 
 const file_appljamkit_v1_playback_proto_rawDesc = "" +
 	"\n" +
-	"\x1cappljamkit/v1/playback.proto\x12\rappljamkit.v1\"\xab\x02\n" +
+	"\x1cappljamkit/v1/playback.proto\x12\rappljamkit.v1\"\x88\x06\n" +
 	"\rPlaybackState\x12\x19\n" +
 	"\btrack_id\x18\x01 \x01(\tR\atrackId\x12'\n" +
 	"\x0fposition_millis\x18\x02 \x01(\x03R\x0epositionMillis\x125\n" +
-	"\x06status\x18\x03 \x01(\x0e2\x1d.appljamkit.v1.PlaybackStatusR\x06status\x12=\n" +
-	"\x1breference_server_unix_nanos\x18\x04 \x01(\x03R\x18referenceServerUnixNanos\x12;\n" +
-	"\x1ascheduled_start_unix_nanos\x18\x05 \x01(\x03R\x17scheduledStartUnixNanos\x12#\n" +
-	"\rstate_version\x18\x06 \x01(\x04R\fstateVersion\"(\n" +
+	"\x06status\x18\x03 \x01(\x0e2\x1d.appljamkit.v1.PlaybackStatusR\x06status\x12A\n" +
+	"\x1breference_server_unix_nanos\x18\x04 \x01(\x03B\x02\x18\x01R\x18referenceServerUnixNanos\x12?\n" +
+	"\x1ascheduled_start_unix_nanos\x18\x05 \x01(\x03B\x02\x18\x01R\x17scheduledStartUnixNanos\x12#\n" +
+	"\rstate_version\x18\x06 \x01(\x04R\fstateVersion\x12\x1e\n" +
+	"\n" +
+	"generation\x18\a \x01(\x04R\n" +
+	"generation\x12/\n" +
+	"\x13preparation_failure\x18\b \x01(\tR\x12preparationFailure\x12C\n" +
+	"\x1ereference_server_elapsed_nanos\x18\t \x01(\x03R\x1breferenceServerElapsedNanos\x12A\n" +
+	"\x1dscheduled_start_elapsed_nanos\x18\n" +
+	" \x01(\x03R\x1ascheduledStartElapsedNanos\x12\x19\n" +
+	"\bclock_id\x18\v \x01(\tR\aclockId\x12&\n" +
+	"\x0froom_session_id\x18\f \x01(\tR\rroomSessionId\x12\"\n" +
+	"\rqueue_item_id\x18\r \x01(\tR\vqueueItemId\x12\x1a\n" +
+	"\bprovider\x18\x0e \x01(\tR\bprovider\x12'\n" +
+	"\x0fduration_millis\x18\x0f \x01(\x03R\x0edurationMillis\x12!\n" +
+	"\fauto_advance\x18\x10 \x01(\bR\vautoAdvance\x12+\n" +
+	"\x11completion_reason\x18\x11 \x01(\tR\x10completionReason\"o\n" +
 	"\vPlayRequest\x12\x19\n" +
-	"\btrack_id\x18\x01 \x01(\tR\atrackId\"I\n" +
+	"\btrack_id\x18\x01 \x01(\tR\atrackId\x12\"\n" +
+	"\rqueue_item_id\x18\x02 \x01(\tR\vqueueItemId\x12!\n" +
+	"\fauto_advance\x18\x03 \x01(\bR\vautoAdvance\"\xfe\x01\n" +
 	"\fTrackPrepare\x12\x19\n" +
 	"\btrack_id\x18\x01 \x01(\tR\atrackId\x12\x1e\n" +
 	"\n" +
 	"generation\x18\x02 \x01(\x04R\n" +
-	"generation\"\x8a\x01\n" +
+	"generation\x12'\n" +
+	"\x0fposition_millis\x18\x03 \x01(\x03R\x0epositionMillis\x12\"\n" +
+	"\rqueue_item_id\x18\x04 \x01(\tR\vqueueItemId\x12\x1a\n" +
+	"\bprovider\x18\x05 \x01(\tR\bprovider\x12'\n" +
+	"\x0fduration_millis\x18\x06 \x01(\x03R\x0edurationMillis\x12!\n" +
+	"\fauto_advance\x18\a \x01(\bR\vautoAdvance\"\x0e\n" +
+	"\fPauseRequest\"6\n" +
+	"\vSeekRequest\x12'\n" +
+	"\x0fposition_millis\x18\x01 \x01(\x03R\x0epositionMillis\"\x8a\x01\n" +
 	"\tReadiness\x12\x1e\n" +
 	"\n" +
 	"generation\x18\x01 \x01(\x04R\n" +
@@ -608,18 +891,21 @@ const file_appljamkit_v1_playback_proto_rawDesc = "" +
 	"\x05state\x18\x01 \x01(\v2\x1c.appljamkit.v1.PlaybackStateR\x05state\x12\x1e\n" +
 	"\n" +
 	"generation\x18\x02 \x01(\x04R\n" +
-	"generation\"\x8d\x02\n" +
+	"generation\"\xd4\x02\n" +
 	"\vDriftReport\x128\n" +
-	"\x18reported_position_millis\x18\x01 \x01(\x03R\x16reportedPositionMillis\x12;\n" +
-	"\x1aobserved_server_unix_nanos\x18\x02 \x01(\x03R\x17observedServerUnixNanos\x124\n" +
+	"\x18reported_position_millis\x18\x01 \x01(\x03R\x16reportedPositionMillis\x12?\n" +
+	"\x1aobserved_server_unix_nanos\x18\x02 \x01(\x03B\x02\x18\x01R\x17observedServerUnixNanos\x124\n" +
 	"\x16playback_state_version\x18\x03 \x01(\x04R\x14playbackStateVersion\x12\x19\n" +
 	"\bcan_seek\x18\x04 \x01(\bR\acanSeek\x126\n" +
-	"\x17clock_uncertainty_nanos\x18\x05 \x01(\x03R\x15clockUncertaintyNanos\"\xcd\x01\n" +
+	"\x17clock_uncertainty_nanos\x18\x05 \x01(\x03R\x15clockUncertaintyNanos\x12A\n" +
+	"\x1dobserved_server_elapsed_nanos\x18\x06 \x01(\x03R\x1aobservedServerElapsedNanos\"\xc6\x02\n" +
 	"\x0fDriftAssessment\x12!\n" +
 	"\fdrift_millis\x18\x01 \x01(\x03R\vdriftMillis\x128\n" +
 	"\x18expected_position_millis\x18\x02 \x01(\x03R\x16expectedPositionMillis\x122\n" +
 	"\x06action\x18\x03 \x01(\x0e2\x1a.appljamkit.v1.DriftActionR\x06action\x12)\n" +
-	"\x10correction_count\x18\x04 \x01(\x04R\x0fcorrectionCount*\xe1\x01\n" +
+	"\x10correction_count\x18\x04 \x01(\x04R\x0fcorrectionCount\x124\n" +
+	"\x16playback_state_version\x18\x05 \x01(\x04R\x14playbackStateVersion\x12A\n" +
+	"\x1dobserved_server_elapsed_nanos\x18\x06 \x01(\x03R\x1aobservedServerElapsedNanos*\xfc\x01\n" +
 	"\x0ePlaybackStatus\x12\x1f\n" +
 	"\x1bPLAYBACK_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14PLAYBACK_STATUS_IDLE\x10\x01\x12\x1d\n" +
@@ -627,7 +913,8 @@ const file_appljamkit_v1_playback_proto_rawDesc = "" +
 	"\x19PLAYBACK_STATUS_SCHEDULED\x10\x03\x12\x1b\n" +
 	"\x17PLAYBACK_STATUS_PLAYING\x10\x04\x12\x1a\n" +
 	"\x16PLAYBACK_STATUS_PAUSED\x10\x05\x12\x1d\n" +
-	"\x19PLAYBACK_STATUS_BUFFERING\x10\x06*}\n" +
+	"\x19PLAYBACK_STATUS_BUFFERING\x10\x06\x12\x19\n" +
+	"\x15PLAYBACK_STATUS_ENDED\x10\a*}\n" +
 	"\vDriftAction\x12\x1c\n" +
 	"\x18DRIFT_ACTION_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13DRIFT_ACTION_IGNORE\x10\x01\x12\x18\n" +
@@ -647,17 +934,19 @@ func file_appljamkit_v1_playback_proto_rawDescGZIP() []byte {
 }
 
 var file_appljamkit_v1_playback_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_appljamkit_v1_playback_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_appljamkit_v1_playback_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_appljamkit_v1_playback_proto_goTypes = []any{
 	(PlaybackStatus)(0),      // 0: appljamkit.v1.PlaybackStatus
 	(DriftAction)(0),         // 1: appljamkit.v1.DriftAction
 	(*PlaybackState)(nil),    // 2: appljamkit.v1.PlaybackState
 	(*PlayRequest)(nil),      // 3: appljamkit.v1.PlayRequest
 	(*TrackPrepare)(nil),     // 4: appljamkit.v1.TrackPrepare
-	(*Readiness)(nil),        // 5: appljamkit.v1.Readiness
-	(*PlaybackSchedule)(nil), // 6: appljamkit.v1.PlaybackSchedule
-	(*DriftReport)(nil),      // 7: appljamkit.v1.DriftReport
-	(*DriftAssessment)(nil),  // 8: appljamkit.v1.DriftAssessment
+	(*PauseRequest)(nil),     // 5: appljamkit.v1.PauseRequest
+	(*SeekRequest)(nil),      // 6: appljamkit.v1.SeekRequest
+	(*Readiness)(nil),        // 7: appljamkit.v1.Readiness
+	(*PlaybackSchedule)(nil), // 8: appljamkit.v1.PlaybackSchedule
+	(*DriftReport)(nil),      // 9: appljamkit.v1.DriftReport
+	(*DriftAssessment)(nil),  // 10: appljamkit.v1.DriftAssessment
 }
 var file_appljamkit_v1_playback_proto_depIdxs = []int32{
 	0, // 0: appljamkit.v1.PlaybackState.status:type_name -> appljamkit.v1.PlaybackStatus
@@ -681,7 +970,7 @@ func file_appljamkit_v1_playback_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_appljamkit_v1_playback_proto_rawDesc), len(file_appljamkit_v1_playback_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

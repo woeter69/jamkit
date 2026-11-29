@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.ui.RoomUiHostTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:30:57.531Z" hostname="cachyos-x8664" time="1.784">
+  <properties/>
+  <testcase name="tokenIsMaskedAndClearedAfterConnect" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.281"/>
+  <testcase name="readyFormsSendActualNameAndInvite" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.242"/>
+  <testcase name="unavailableSignInExplainsLocalPlayerAndDevelopmentPath" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.064"/>
+  <testcase name="guestsCannotDrivePlaybackOrRemoveTheHostsTracks" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.15"/>
+  <testcase name="expandedShellUsesRailAndRendersRoomFromActualStateInput" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.153"/>
+  <testcase name="listenReconnectStartsExplicitRecoveryAndOpensJamForReview" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.095"/>
+  <testcase name="darkLargeTextRoomRemainsScrollableAndLeaveIsReachable" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.132"/>
+  <testcase name="hostQueueActionsAndRoomEndConfirmationWork" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.119"/>
+  <testcase name="recoveredUncertaintyBlocksQueueAndRequiresExplicitReview" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.053"/>
+  <testcase name="terminalAuthenticationFailureDoesNotOfferRoomRetry" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.059"/>
+  <testcase name="listenUncertaintyOpensJamReviewWithoutRetryingOrSendingCommands" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.079"/>
+  <testcase name="exhaustedConnectionHasExplicitReconnectAndKeepsUncertaintyReviewDisabled" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.12"/>
+  <testcase name="pausedReconnectAndLeaveAreReachableWithDarkLargeText" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.077"/>
+  <testcase name="tokenIsNotSavedAcrossStateRestoration" classname="dev.jamkit.android.ui.RoomUiHostTest" time="0.158"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.android.InvitationActivityHostTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T17:41:54.754Z" hostname="cachyos-x8664" time="4.044">
+  <properties/>
+  <testcase name="manifestRoutesBrowsableInvitationToMainActivity" classname="dev.jamkit.android.InvitationActivityHostTest" time="1.88"/>
+  <testcase name="coldAndWarmIntentsPopulateInboxWithoutConnectingOrPlaying" classname="dev.jamkit.android.InvitationActivityHostTest" time="1.982"/>
+  <testcase name="consumedIntentIsNotReplayedWhenActivityRecreates" classname="dev.jamkit.android.InvitationActivityHostTest" time="0.181"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

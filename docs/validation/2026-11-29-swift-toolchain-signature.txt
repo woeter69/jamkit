@@ -1,0 +1,12 @@
+[GNUPG:] NEWSIG
+gpg: Signature made Wednesday 28 October 2026 08:06:39 PM IST
+gpg:                using RSA key EF80A866B47A981F
+[GNUPG:] KEY_CONSIDERED 52BB7E3DE28A71BE22EC05FFEF80A866B47A981F 0
+[GNUPG:] SIG_ID V0ibGYY9K6j3mOuNjY6oVRbPsF0 2026-10-28 1793198199
+[GNUPG:] GOODSIG EF80A866B47A981F Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>
+gpg: Good signature from "Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>" [unknown]
+[GNUPG:] VALIDSIG 52BB7E3DE28A71BE22EC05FFEF80A866B47A981F 2026-10-28 1793198199 0 4 0 1 10 00 52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+[GNUPG:] TRUST_UNDEFINED 0 pgp
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 52BB 7E3D E28A 71BE 22EC  05FF EF80 A866 B47A 981F

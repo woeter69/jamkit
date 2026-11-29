@@ -1,0 +1,91 @@
+[0/1] Planning build
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/6] Write sources
+[4/6] Write swift-version-362B742098586E4F.txt
+[6/8] Emitting module JamkitNetworkTests
+[7/8] Compiling JamkitNetworkTests RoomSessionGoTests.swift
+[8/13] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/14] Write sources
+[11/17] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[12/17] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[13/17] Emitting module JamkitPackageDiscoveredTests
+[14/18] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[15/17] Write Objects.LinkFileList
+[16/17] Linking JamkitPackageTests.xctest
+Build complete! (11.90s)
+[1/72] Testing JamkitCoreTests.ClockWindowTests/testAsymmetricDelayAndServerProcessing
+[2/72] Testing JamkitCoreTests.ClockWindowTests/testExtremeOffsetsAndCheckedConversions
+[3/72] Testing JamkitCoreTests.ClockWindowTests/testFasterHalfAndSixteenSampleLimit
+[4/72] Testing JamkitCoreTests.ClockWindowTests/testFreshnessExactBoundaryAndObservationAge
+[5/72] Testing JamkitCoreTests.ClockWindowTests/testIdentityEchoAndDuplicateMatching
+[6/72] Testing JamkitCoreTests.ClockWindowTests/testInvalidExchangesAndBackwardClock
+[7/72] Testing JamkitCoreTests.ClockWindowTests/testJitterAndOldestSelectedSampleBoundUncertainty
+[8/72] Testing JamkitCoreTests.ClockWindowTests/testKnownOffsetRoundTripAgingAndConversion
+[9/72] Testing JamkitCoreTests.ClockWindowTests/testMalformedMatchedReplyConsumesPending
+[10/72] Testing JamkitCoreTests.ClockWindowTests/testProbeTimeoutBoundaryAndLateReply
+[11/72] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[12/72] Testing JamkitCoreTests.ClockWindowTests/testResetPreservesIDsAndDropsOldSamplesAndReply
+[13/72] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[14/72] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[15/72] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[16/72] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[17/72] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[18/72] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[19/72] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[20/72] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[21/72] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[22/72] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[23/72] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[24/72] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[25/72] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[26/72] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[27/72] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+[28/72] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[29/72] Testing JamkitNetworkTests.AccessTokensTests/testTokenFormatAndRedaction
+[30/72] Testing JamkitNetworkTests.ConfigurationTests/testCodecsRejectOversizedMessages
+[31/72] Testing JamkitNetworkTests.ConfigurationTests/testMemoryTokenReplacementAndClearing
+[32/72] Testing JamkitNetworkTests.ConfigurationTests/testEndpointValidation
+[33/72] Testing JamkitNetworkTests.ConfigurationTests/testTLSVersionVerificationAndCertificateValidation
+[34/72] Testing JamkitNetworkTests.ConfigurationTests/testTimeoutConfigurationRejectsUnboundedValues
+[35/72] Testing JamkitNetworkTests.NetworkInteropTests/testCallerCancellationStopsLiveStream
+[36/72] Testing JamkitNetworkTests.NetworkInteropTests/testDNSHostnameWorksWithSelectedCA
+[37/72] Testing JamkitNetworkTests.NetworkInteropTests/testScopeExitStopsRetainedClientAndRejectsCertificateBundles
+[38/72] Testing JamkitNetworkTests.NetworkInteropTests/testGoIdentityRoomStreamConfirmationAndCredentialRotation
+[39/72] Testing JamkitNetworkTests.NetworkInteropTests/testSelectedCertificateStillChecksPeerHostname
+[40/72] Testing JamkitNetworkTests.NetworkInteropTests/testSystemRootsRejectSelfSignedFixture
+[41/72] Testing JamkitNetworkTests.NetworkInteropTests/testTokenSourceFailureIsRedacted
+[42/72] Testing JamkitNetworkTests.NetworkInteropTests/testTLS12IsRejected
+[43/72] Testing JamkitNetworkTests.RoomSessionClockTests/testBackwardClockBetweenPollsInvalidatesTimingBeforeAnotherEvent
+[44/72] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+[45/72] Testing JamkitNetworkTests.RoomSessionClockTests/testFreshnessExpiresWhileRoomRemainsReadyAndPeriodicProbeContinues
+[46/72] Testing JamkitNetworkTests.RoomSessionClockTests/testBackwardClockCannotSendAnUntrackedMutation
+[47/72] Testing JamkitNetworkTests.RoomSessionClockTests/testManagedCalibrationDoesNotDependOnConsumingUpdates
+[48/72] Testing JamkitNetworkTests.RoomSessionClockTests/testMalformedMatchedReplyFailsRecoveryAndClearsTiming
+[49/72] Testing JamkitNetworkTests.RoomSessionClockTests/testManagedProbesCannotBeBypassedAndSamplingCanBeDisabled
+[50/72] Testing JamkitNetworkTests.RoomSessionClockTests/testReconnectDiscardsSamplesAndRetainsProbeCounter
+[51/72] Testing JamkitNetworkTests.RoomSessionClockTests/testSamplingQueuePressureParksWithoutClaimingProtocolFailure
+[52/72] Testing JamkitNetworkTests.RoomSessionClockTests/testResamplingClearsClockAndDoesNotReuseProbeIDs
+[53/72] Testing JamkitNetworkTests.RoomSessionClockTests/testUnknownAndDuplicateRepliesLeaveCurrentProbePending
+[54/72] Testing JamkitNetworkTests.RoomSessionGoTests/testManagedClockCalibrationAndResamplingWithRealGoTLS
+[55/72] Testing JamkitNetworkTests.RoomSessionTests/testAcceptedCommandWaitsForSharedCatchup
+[56/72] Testing JamkitNetworkTests.RoomSessionGoTests/testTwoSessionsRecoverLostRealVoteWithoutReplayingIt
+[57/72] Testing JamkitNetworkTests.RoomSessionTests/testAutomaticBudgetDoesNotResetAfterReadyAndRejectsStaleCallbacks
+[58/72] Testing JamkitNetworkTests.RoomSessionTests/testBlockedOutgoingIsBoundedAndHeartbeatEndsAttempt
+[59/72] Testing JamkitNetworkTests.RoomSessionTests/testConfigurationAndRetryDelayBounds
+[60/72] Testing JamkitNetworkTests.RoomSessionTests/testCloseBeforeRunAndCancellationWhileParked
+[61/72] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotBecomeARejectionDuringCatchup
+[62/72] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotRegressWhileWaitingForCatchup
+[63/72] Testing JamkitNetworkTests.RoomSessionTests/testKnownConfirmationRejectsRegressedRecovery
+[64/72] Testing JamkitNetworkTests.RoomSessionTests/testLostReplyManualRetryPreservesUncertaintyAndDoesNotReplay
+[65/72] Testing JamkitNetworkTests.RoomSessionTests/testObserversAreBoundedAndKeepLatestState
+[66/72] Testing JamkitNetworkTests.RoomSessionTests/testOwnedProtocolFailureRecoversEvenIfTransportWrapsIt
+[67/72] Testing JamkitNetworkTests.RoomSessionTests/testRecoveryBoundaryBlocksCommandsAndRunIsSingleUse
+[68/72] Testing JamkitNetworkTests.RoomSessionTests/testPayloadSizeIsCheckedAfterAddingEpochFields
+[69/72] Testing JamkitNetworkTests.RoomSessionTests/testRejectionSignalsAndInvalidCommands
+[70/72] Testing JamkitNetworkTests.RoomSessionTests/testRecoverySilenceCommandAndBackwardClockTimeouts
+[71/72] Testing JamkitNetworkTests.RoomSessionTests/testTerminalStatusesNeverRetry
+[72/72] Testing JamkitNetworkTests.StandaloneServerTests/testRealServerWithGeneratedDevelopmentCA
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

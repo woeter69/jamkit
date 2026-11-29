@@ -1,0 +1,22 @@
+[
+  {
+    "path": "backend/cmd/server/clock.go",
+    "bytes": 2512,
+    "sha256": "230b884ab00cb8a0768be157b2f9497c8acdcad3527966086204f9e4a06ee2a4"
+  },
+  {
+    "path": "backend/cmd/server/clock_test.go",
+    "bytes": 6357,
+    "sha256": "6abc51139c7c8b5f4a048754875613b285acb6ce1adec11f045ee5d7681e27b9"
+  },
+  {
+    "path": "backend/cmd/server/main.go",
+    "bytes": 6023,
+    "sha256": "fa32c732465d20edd1706dda21c3153d394831707bcdf0bd8a43e0db5ebe4790"
+  },
+  {
+    "path": ".tooling/jamkit-server",
+    "bytes": 26516801,
+    "sha256": "f7105ae809270b95d7ac3c4d8725e27b46c869c9717ba23b27a50824011bc7f7"
+  }
+]

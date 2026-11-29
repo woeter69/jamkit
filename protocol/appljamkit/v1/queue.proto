@@ -2,7 +2,15 @@ syntax = "proto3";
 package appljamkit.v1;
 option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
 
-message QueueItem { string id = 1; string provider = 2; string track_id = 3; string added_by = 4; int32 votes = 5; }
+message QueueItem {
+  string id = 1;
+  string provider = 2;
+  string track_id = 3;
+  string added_by = 4;
+  int32 votes = 5;
+  // Declared demo metadata only: zero is unknown, maximum 24 hours.
+  int64 duration_millis = 6;
+}
 message QueueMutation {
   enum Action { ACTION_UNSPECIFIED = 0; ACTION_ADD = 1; ACTION_REMOVE = 2; ACTION_MOVE = 3; ACTION_VOTE = 4; }
   Action action = 1;

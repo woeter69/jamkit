@@ -1,0 +1,51 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/6] Write sources
+[4/6] Write swift-version-362B742098586E4F.txt
+[6/8] Emitting module JamkitNetworkTests
+[7/8] Compiling JamkitNetworkTests StandaloneServerTests.swift
+[8/13] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/14] Write sources
+[11/17] Emitting module JamkitPackageDiscoveredTests
+[12/17] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[13/17] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[14/18] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[15/17] Write Objects.LinkFileList
+[16/17] Linking JamkitPackageTests.xctest
+Build complete! (4.78s)
+[1/33] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[2/33] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[3/33] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[4/33] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[5/33] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[6/33] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[7/33] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[8/33] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[9/33] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[10/33] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[11/33] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[12/33] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[13/33] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[14/33] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[15/33] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[16/33] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[17/33] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+[18/33] Testing JamkitNetworkTests.AccessTokensTests/testTokenFormatAndRedaction
+[19/33] Testing JamkitNetworkTests.ConfigurationTests/testEndpointValidation
+[20/33] Testing JamkitNetworkTests.ConfigurationTests/testCodecsRejectOversizedMessages
+[21/33] Testing JamkitNetworkTests.ConfigurationTests/testTLSVersionVerificationAndCertificateValidation
+[22/33] Testing JamkitNetworkTests.ConfigurationTests/testMemoryTokenReplacementAndClearing
+[23/33] Testing JamkitNetworkTests.ConfigurationTests/testTimeoutConfigurationRejectsUnboundedValues
+[24/33] Testing JamkitNetworkTests.NetworkInteropTests/testCallerCancellationStopsLiveStream
+[25/33] Testing JamkitNetworkTests.NetworkInteropTests/testDNSHostnameWorksWithSelectedCA
+[26/33] Testing JamkitNetworkTests.NetworkInteropTests/testGoIdentityRoomStreamConfirmationAndCredentialRotation
+[27/33] Testing JamkitNetworkTests.NetworkInteropTests/testScopeExitStopsRetainedClientAndRejectsCertificateBundles
+[28/33] Testing JamkitNetworkTests.NetworkInteropTests/testSelectedCertificateStillChecksPeerHostname
+[29/33] Testing JamkitNetworkTests.NetworkInteropTests/testTLS12IsRejected
+[30/33] Testing JamkitNetworkTests.NetworkInteropTests/testSystemRootsRejectSelfSignedFixture
+[31/33] Testing JamkitNetworkTests.NetworkInteropTests/testTokenSourceFailureIsRedacted
+[32/33] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+[33/33] Testing JamkitNetworkTests.StandaloneServerTests/testRealServerWithGeneratedDevelopmentCA
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

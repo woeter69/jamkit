@@ -1,0 +1,10 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-362B742098586E4F.txt
+Build of product 'protoc-gen-swift' complete! (10.65s)
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Building for debugging...
+[0/2] Write swift-version-362B742098586E4F.txt
+Build of product 'protoc-gen-grpc-swift-2' complete! (3.47s)
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

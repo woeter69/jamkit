@@ -52,7 +52,7 @@ func RunThreeParticipantDemo(ctx context.Context) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	prepareVersion := snapshot.Version
+	prepareVersion := snapshot.Playback.Generation
 	for _, client := range clients {
 		snapshot, err = r.Ready(ctx, client.id, prepareVersion)
 		if err != nil {

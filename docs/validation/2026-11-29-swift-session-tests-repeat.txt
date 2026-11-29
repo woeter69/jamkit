@@ -1,0 +1,57 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.27s)
+[1/50] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[2/50] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[3/50] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[4/50] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[5/50] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[6/50] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[7/50] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[8/50] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[9/50] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[10/50] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[11/50] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[12/50] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[13/50] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[14/50] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[15/50] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[16/50] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[17/50] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+[18/50] Testing JamkitNetworkTests.AccessTokensTests/testTokenFormatAndRedaction
+[19/50] Testing JamkitNetworkTests.ConfigurationTests/testEndpointValidation
+[20/50] Testing JamkitNetworkTests.ConfigurationTests/testCodecsRejectOversizedMessages
+[21/50] Testing JamkitNetworkTests.ConfigurationTests/testMemoryTokenReplacementAndClearing
+[22/50] Testing JamkitNetworkTests.ConfigurationTests/testTLSVersionVerificationAndCertificateValidation
+[23/50] Testing JamkitNetworkTests.ConfigurationTests/testTimeoutConfigurationRejectsUnboundedValues
+[24/50] Testing JamkitNetworkTests.NetworkInteropTests/testCallerCancellationStopsLiveStream
+[25/50] Testing JamkitNetworkTests.NetworkInteropTests/testDNSHostnameWorksWithSelectedCA
+[26/50] Testing JamkitNetworkTests.NetworkInteropTests/testGoIdentityRoomStreamConfirmationAndCredentialRotation
+[27/50] Testing JamkitNetworkTests.NetworkInteropTests/testSelectedCertificateStillChecksPeerHostname
+[28/50] Testing JamkitNetworkTests.NetworkInteropTests/testScopeExitStopsRetainedClientAndRejectsCertificateBundles
+[29/50] Testing JamkitNetworkTests.NetworkInteropTests/testTLS12IsRejected
+[30/50] Testing JamkitNetworkTests.NetworkInteropTests/testSystemRootsRejectSelfSignedFixture
+[31/50] Testing JamkitNetworkTests.NetworkInteropTests/testTokenSourceFailureIsRedacted
+[32/50] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+[33/50] Testing JamkitNetworkTests.RoomSessionTests/testAcceptedCommandWaitsForSharedCatchup
+[34/50] Testing JamkitNetworkTests.RoomSessionGoTests/testTwoSessionsRecoverLostRealVoteWithoutReplayingIt
+[35/50] Testing JamkitNetworkTests.RoomSessionTests/testAutomaticBudgetDoesNotResetAfterReadyAndRejectsStaleCallbacks
+[36/50] Testing JamkitNetworkTests.RoomSessionTests/testBlockedOutgoingIsBoundedAndHeartbeatEndsAttempt
+[37/50] Testing JamkitNetworkTests.RoomSessionTests/testConfigurationAndRetryDelayBounds
+[38/50] Testing JamkitNetworkTests.RoomSessionTests/testCloseBeforeRunAndCancellationWhileParked
+[39/50] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotBecomeARejectionDuringCatchup
+[40/50] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotRegressWhileWaitingForCatchup
+[41/50] Testing JamkitNetworkTests.RoomSessionTests/testKnownConfirmationRejectsRegressedRecovery
+[42/50] Testing JamkitNetworkTests.RoomSessionTests/testLostReplyManualRetryPreservesUncertaintyAndDoesNotReplay
+[43/50] Testing JamkitNetworkTests.RoomSessionTests/testOwnedProtocolFailureRecoversEvenIfTransportWrapsIt
+[44/50] Testing JamkitNetworkTests.RoomSessionTests/testObserversAreBoundedAndKeepLatestState
+[45/50] Testing JamkitNetworkTests.RoomSessionTests/testRecoveryBoundaryBlocksCommandsAndRunIsSingleUse
+[46/50] Testing JamkitNetworkTests.RoomSessionTests/testPayloadSizeIsCheckedAfterAddingEpochFields
+[47/50] Testing JamkitNetworkTests.RoomSessionTests/testRecoverySilenceCommandAndBackwardClockTimeouts
+[48/50] Testing JamkitNetworkTests.RoomSessionTests/testRejectionSignalsAndInvalidCommands
+[49/50] Testing JamkitNetworkTests.RoomSessionTests/testTerminalStatusesNeverRetry
+[50/50] Testing JamkitNetworkTests.StandaloneServerTests/testRealServerWithGeneratedDevelopmentCA
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.

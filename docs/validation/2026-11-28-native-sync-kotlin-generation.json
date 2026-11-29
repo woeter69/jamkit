@@ -1,0 +1,16 @@
+{
+  "files": 10,
+  "identical_after_regeneration": true,
+  "sha256": {
+    "grpckt/appljamkit/v1/LibraryGrpcKt.kt": "be5e053eb13efecf2c16ed137562bb5af29f2acfbefaad71862f4d9d3e3d9eae",
+    "grpckt/appljamkit/v1/RoomGrpcKt.kt": "e3397af7bb1f720f80462063172e9353ee5007f7cc212fc3950f9f69c83f781d",
+    "grpc/appljamkit/v1/JamServiceGrpc.java": "ab012de3dc5e63726c3e2554d4a47a49ccea0b9263d9d1f559140baae1e42624",
+    "grpc/appljamkit/v1/LibraryServiceGrpc.java": "e892f1f58575a64475e3580d793e359b084bb899b7152cf38277592aa2a3a625",
+    "java/appljamkit/v1/Clock.java": "848b0f18fe9184a5dff522a6a43777457633d41526d14658b42162ce7079c2fe",
+    "java/appljamkit/v1/Events.java": "582b2a5fb05d0cedee3b8c5b12be3bcbb45c652dae098a49304c5bcbe8a61d78",
+    "java/appljamkit/v1/Library.java": "557f14eaa8e36a5c7595341d64fcd59f24922beb61a9cacdea4842f153261d60",
+    "java/appljamkit/v1/Playback.java": "70fe466498f7e8fea0bb95cafb746c45cd1af7ebff29a03480f08dce5b40165d",
+    "java/appljamkit/v1/Queue.java": "86f961f7eed5de349474b843202754e813cf97dff9a26510c89647aee0b8c8c2",
+    "java/appljamkit/v1/Room.java": "b4561b6df502b2e679975a9f9960d64bea2d3d67325515d106f6ba4d7f327f96"
+  }
+}

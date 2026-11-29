@@ -1,0 +1,27 @@
+[
+  {
+    "path": "backend/cmd/server/main.go",
+    "bytes": 6155,
+    "sha256": "96ffe6c9365a2ecabbef410b4ae6a6e8f7f1d766128d659e8df1ee985a44ce1d"
+  },
+  {
+    "path": "backend/internal/transport/admission.go",
+    "bytes": 4505,
+    "sha256": "17f4fcc03fd4dbbe245554696f75a5e0c6e6d11500b4965df8d55185d2100653"
+  },
+  {
+    "path": "backend/internal/transport/admission_integration_test.go",
+    "bytes": 6768,
+    "sha256": "14fc8ae9baa4521d019dd91c5f8e0a417f1166586cddae3a19860433fa6016e1"
+  },
+  {
+    "path": "backend/internal/transport/admission_test.go",
+    "bytes": 7499,
+    "sha256": "10024eb1120e11afb26445f011e5c2021d348c7b413f5bf38de89d47e7f6523a"
+  },
+  {
+    "path": ".tooling/jamkit-server",
+    "bytes": 26534917,
+    "sha256": "90e5893743875403000569fee8b5fc4c656b96cb0ad001b5540198a9b426f58d"
+  }
+]

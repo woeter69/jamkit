@@ -2,7 +2,20 @@
 
 **Different devices. Same beat.**
 
-appljamkit is a proposed native collaborative listening platform for Apple Music and independent demo audio. The repository now contains a Go room actor with a bounded shared queue and server-enforced permissions, clock estimator, versioned playback timeline, headless demonstrations, a standalone TLS gRPC server with JWT verification, shared Protocol Buffers, and an initial PostgreSQL schema. It does not yet contain a mobile app or verified MusicKit integration.
+appljamkit is a proposed native collaborative listening platform for Apple Music and independent demo audio. The repository now contains a Go room actor with a bounded shared queue and server-enforced permissions, bounded clock estimator, elapsed playback timeline with clock/session identities, explicit snapshot recovery, pause/seek/resume, demo track completion and optional queue advancement, and room administration, fenced reconnect takeover, bounded headless client reconnect, headless demonstrations, a standalone TLS gRPC server with JWT verification, shared Protocol Buffers, and PostgreSQL-backed personal preferences and saved-room definitions. The `android/` tree now has a native local demo player, generated Kotlin gRPC clients, a TLS transport, and a validated room-session model, development room UI and native demo playback binding. Device audio validation and production sign-in remain unfinished. No verified MusicKit integration exists.
+
+## Run the headless checks
+
+Requires the Go version declared in [backend/go.mod](backend/go.mod).
+
+```sh
+make test
+make race
+make vet
+make demo
+```
+
+The PostgreSQL integration check requires `JAMKIT_TEST_DATABASE_URL`; otherwise it is skipped. [Development instructions](docs/development.md) cover TLS credentials, the standalone server, separate participants, and load checks.
 
 ## Product goal
 
@@ -27,6 +40,7 @@ No JavaScript, TypeScript, Node.js, React, React Native, Electron, Flutter, prim
 - [Protocol](docs/protocol.md)
 - [Synchronization](docs/synchronization.md)
 - [Data](docs/database.md)
+- [Personal library RPCs](docs/library.md)
 - [Security](docs/security.md)
 - [Native clients](docs/clients.md)
 - [MusicKit limits](docs/musickit-limitations.md)
@@ -37,4 +51,8 @@ No JavaScript, TypeScript, Node.js, React, React Native, Electron, Flutter, prim
 
 ## Status
 
-Early implementation. Run `cd backend && go run ./cmd/simulator` for a deterministic three-participant virtual schedule. Run `go run ./cmd/simulator -network` for three TLS loopback gRPC clients with independent simulated wall clocks, clock probes, a shared queue item, preparation, readiness, scheduled start, Go timer dispatch, a synthetic drift assessment, and a reconnect snapshot. Run `go test ./cmd/participant -run TestThreeSeparateProcessesSynchronize -v` for a separate-process server and three headless clients. These are control-plane demonstrations, not audio synchronization measurements or performance benchmarks. No performance target is a measured result. No Apple Music synchronization permission is assumed.
+Early implementation. Run `cd backend && go run ./cmd/simulator` for a deterministic three-participant virtual schedule. Run `go run ./cmd/simulator -network` for three TLS loopback gRPC clients with independent simulated elapsed-clock offsets, clock probes, a shared queue item, preparation, readiness, scheduled start, Go timer dispatch, a synthetic drift assessment, and a reconnect snapshot. Run `go test ./cmd/participant -run TestThreeSeparateProcessesSynchronize -v` for a separate-process server and three headless clients. These are control-plane demonstrations, not audio synchronization measurements or performance benchmarks. No performance target is a measured result. No Apple Music synchronization permission is assumed.
+
+The [Android local demo app](android/README.md) uses native Kotlin/Compose and Media3 to play original synthesized audio without an account. Its [validation record](docs/validation/2026-11-28-android.md) distinguishes builds and JVM tests from emulator/device checks.
+
+The [Swift client foundation](apple/README.md) now provides generated SwiftProtobuf/gRPC declarations, tested room-state recovery logic and a scoped TLS transport verified against Go on Linux. Linux checks cover these libraries; a native Apple app and Apple SDK/device validation remain unfinished.

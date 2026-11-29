@@ -1,0 +1,64 @@
+# Swift client foundation
+
+This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has three libraries:
+
+- `JamkitProtocol`: SwiftProtobuf messages and gRPC Swift 2 client declarations for the root schemas, plus the shared 64 KiB message bound.
+- `JamkitNetwork`: a scoped TLS 1.3 POSIX transport, per-call memory credentials, bounded protobuf codecs and typed room/library RPC wrappers, plus an actor-owned room session with bounded retry, command outcomes, managed clock sampling and a demo playback controller.
+- `JamkitCore`: a value-type room replica with transactional validation, explicit recovery completion, unsigned sequence/version checks, clock/session fencing, playback bounds, generation handling, command stamping, a bounded event decoder, a bounded elapsed-clock estimator, an injectable elapsed clock, playback timeline math and a main-actor audio-provider contract.
+
+The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. These are deployment declarations; Apple SDK builds have not been verified. There is no SwiftUI application target, native audio provider, native Apple networking adapter, Keychain adapter or MusicKit implementation yet.
+
+## Generate and test
+
+Install Swift 6.2 or newer, the Go toolchain declared in `backend/go.mod`, and Buf 1.75.0. Run from the repository root:
+
+```sh
+make proto-swift
+make test-swift
+```
+
+The generator script builds the pinned SwiftProtobuf and gRPC generators from package dependencies. It accepts Buf from `PATH` or `.tooling/bin/buf`, then generates public messages and client declarations using `buf.gen.swift.yaml`. Commit `Package.resolved` and generated sources together. Do not edit generated files by hand.
+
+The test script builds a bounded Go binary-wire fixture, an ephemeral loopback Go TLS server and the actual standalone server/credential utility before running XCTest. It sets `JAMKIT_SWIFT_FIXTURE` and `JAMKIT_SWIFT_NETWORK_FIXTURE`, plus standalone server/utility paths, so binary and real TLS cases actually run. Direct `swift test --package-path apple` skips those cases when the fixture variable is absent. The stdio fixture verifies protobuf bytes and unknown-field retention. Separate real TLS checks cover identity, room recovery/commands, credentials, trust, protocol/size limits and cancellation. The scripts keep Swift caches/configuration under ignored `.tooling/` paths. Go caches honor existing environment settings, falling back to `.tooling/` in the test script.
+
+`RoomReplica` represents one connection attempt and is owned by `RoomSession`. Its `apply` returns false for duplicate shared events; private replies never advance the shared cursor. An invalid event leaves the value unchanged. Command stamping requires a complete recovery and a room that has not ended. `RoomSession` creates a fresh replica on reconnect and reconciles confirmed-command floors and uncertain outcomes before admitting new mutations.
+
+## Validation boundary
+
+The [Linux foundation record](../docs/validation/2026-11-29-swift-foundation.md) lists toolchains, checks and remaining work. On this Arch-based development host, the official Ubuntu toolchain uses local compatibility libraries and `JAMKIT_SWIFT_BUILD_SYSTEM=native`; this is a host workaround for linker environment propagation, not an Apple platform check. The native backend is deprecated in Swift 6.4. CI is configured to use the official Swift Ubuntu container and its default backend, but the new workflow has not run on GitHub.
+
+Native UI, AVAudioEngine scheduling, system audio/lifecycle behavior, secure credential storage, native Apple networking validation, native clock/provider integration, Apple SDK compilation and device audio measurements remain required. Distributed Apple Music playback stays behind the [policy and capability gate](../docs/musickit-limitations.md).
+
+
+## Network ownership and errors
+
+Use `withJamRPCClient` to own one channel inside an async scope. It closes and joins connections when the closure exits or is canceled. Normal system roots are the default; an explicitly selected `TrustedServerCertificate` changes only that scoped channel and still checks the DNS name or peer IP. There is no plaintext or authority override API. The current implementation uses the POSIX NIO transport; upstream recommends Transport Services on Apple, which still needs a native adapter and platform validation.
+
+`MemoryAccessTokens` is an actor with replacement and clearing. A new RPC reads the current token; an existing stream retains its original metadata and server-side expiry. Credential sources must return promptly from memory; sign-in, refresh and Keychain integration belong outside this lookup. Neither production sign-in nor token issuance is implemented here.
+
+Unary timeouts are positive and at most ten seconds. Raw streams run inside caller-owned tasks; `RoomSession` supplies heartbeat/watchdog and control recovery. Both payload directions are capped at 64 KiB, with explicit serializer bounds and unary preflight. The pinned runtime reports oversized inbound frames as `Internal`; serialization failure during an active stream can also surface through a transport error. Treat interrupted mutations as potentially uncertain. No retry/hedging execution policy is configured. See [ADR 0027](../docs/adr/0027-swift-tls-transport.md) and the [TLS validation record](../docs/validation/2026-11-29-swift-transport.md).
+
+The local development utility now writes `tls-ca.pem` for client trust and `tls-server.pem` for the server certificate. Generate into a fresh directory and select the CA; the utility discards the CA private key after signing. A Swift test uses these actual utility outputs with the standalone server, including its clock and admission interceptors.
+
+
+## Room-session ownership
+
+Create and join explicitly, verify the participant identity, then keep the RPC client scope alive while awaiting `RoomSession.run()` in an owner task. Await `close()` to stop/join work; the session is single use. Observe `updates()` for the latest state (at most eight observers). Ready means snapshot recovery is complete. Managed clock sampling runs independently of observers; the demo playback controller independently enforces timing quality before output.
+
+`submit` admits one pending mutation. A confirmed command waits for shared catchup before another command can start. Unknown outcomes become Uncertain across disconnects, remain blocked after recovery and require `acknowledgeUncertain(requestID:)` following inspection. Nothing is replayed. Exhausted transient retries park until an explicit `retryConnection()` admits a new bounded round. Authentication, permission, missing-room and exhausted integrity recovery remain terminal. `latestPrivateEvent` is diagnostic rather than a lossless stream for timing logic. See [ADR 0028](../docs/adr/0028-swift-room-session.md) and the [session record](../docs/validation/2026-11-29-swift-session.md).
+
+## Managed clock samples
+
+`RoomSessionConfig.clockSampling` defaults to true. The actor collects five fresh matched exchanges after recovery and samples roughly once per second afterward, using a window of at most sixteen exchanges. It publishes `clock`, `clockSamples` and `clockRevision`; view collectors can skip updates without losing samples. Probe timeout is two seconds, sample lifetime ten seconds, and uncertainty includes an experimental 200 ppm aging allowance. These are software assumptions, not measured device accuracy.
+
+Ready permits control commands independently of timing. A non-nil estimate can have fewer than five fresh exchanges. A future provider must require sufficient samples and suitable uncertainty, recheck `fresh(at:)`/`uncertainty(at:)` at use, and share the session's injected `nowNanos` origin for observations and deadlines. The default session clock is private and cannot be compared directly to a separately created clock origin. `resampleClock()` invalidates timing after route/lifecycle changes; reconnect, failure, close and room end also clear published estimates. Native lifecycle and route adapters remain to be implemented.
+
+Raw clock probes through `sendSignal` are refused while managed sampling is enabled. `clockSampling: false` permits diagnostic raw probes and produces no estimate. See [ADR 0029](../docs/adr/0029-swift-clock-sampling.md) and the [clock validation record](../docs/validation/2026-11-29-swift-clock.md).
+
+## Portable demo playback binding
+
+`RoomPlaybackController` exclusively owns an `AudioProvider` on the main actor while `run()` executes. Retain one `ElapsedClock` and pass the same `nowNanos: { clock.nanos() }` closure to the session, controller and provider. Await controller `close()` and its runner before reusing the provider; session/RPC ownership remains with the caller.
+
+Only resolved `demo` tracks with matching known durations (or legacy duration zero) and seeking/deadline capabilities are supported. Cancellation-cooperative preparation precedes readiness. The controller requires five fresh samples and aged uncertainty at most 50 ms by default, converts future deadlines, catches up late snapshots with resumed positions, stops output on recovery/clock loss, and consumes timestamped drift advice. Software polling and provider deadlines are best effort.
+
+Call `setForeground`, `networkChanged` or `resume` from a future native lifecycle/route adapter. These pause output before awaiting resampling and fence old clock revisions. No native callbacks or audio adapter are installed by this library. A provider must never start during preparation and must synchronously cancel armed output on `pause()`. Preparation timeouts depend on cancellation cooperation. See [ADR 0030](../docs/adr/0030-swift-demo-playback-binding.md) and the [binding validation record](../docs/validation/2026-11-29-swift-playback.md).

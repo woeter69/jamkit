@@ -1,6 +1,9 @@
 package queue
 
-import "errors"
+import (
+	"errors"
+	"unicode/utf8"
+)
 
 var (
 	ErrInvalid   = errors.New("invalid queue mutation")
@@ -8,6 +11,10 @@ var (
 	ErrNotFound  = errors.New("queue item not found")
 	ErrDuplicate = errors.New("duplicate queue item or vote")
 )
+
+// Byte and voter budgets keep complete queue snapshots and vote state bounded.
+const MaxSnapshotBytes = 48 * 1024
+const MaxVotersPerItem = 128
 
 type Action uint8
 
@@ -21,6 +28,7 @@ const (
 type Item struct {
 	ID, Provider, TrackID, AddedBy string
 	Votes                          int32
+	DurationMillis                 int64
 }
 
 type Mutation struct {
@@ -35,6 +43,7 @@ type State struct {
 	items  []Item
 	voters map[string]map[string]struct{}
 	max    int
+	bytes  int
 }
 
 func New(max int) *State {
@@ -56,16 +65,20 @@ func (q *State) Find(id string) (Item, bool) {
 }
 
 func (q *State) Apply(user string, m Mutation) error {
-	if user == "" {
+	if user == "" || len(user) > 128 || !utf8.ValidString(user) {
 		return ErrInvalid
 	}
 	switch m.Action {
 	case Add:
 		item := m.Item
+		if item.DurationMillis < 0 || item.DurationMillis > 24*60*60*1000 || (item.DurationMillis != 0 && item.Provider != "demo") {
+			return ErrInvalid
+		}
 		if item.ID == "" || len(item.ID) > 64 || item.Provider == "" || len(item.Provider) > 32 || item.TrackID == "" || len(item.TrackID) > 256 {
 			return ErrInvalid
 		}
-		if len(q.items) >= q.max {
+		cost := len(item.ID) + len(item.Provider) + len(item.TrackID) + len(user) + 48
+		if len(q.items) >= q.max || q.bytes+cost > MaxSnapshotBytes {
 			return ErrFull
 		}
 		if _, found := q.Find(item.ID); found {
@@ -73,11 +86,13 @@ func (q *State) Apply(user string, m Mutation) error {
 		}
 		item.AddedBy = user
 		item.Votes = 0
+		q.bytes += cost
 		q.items = append(q.items, item)
 		return nil
 	case Remove:
 		for i, item := range q.items {
 			if item.ID == m.ItemID {
+				q.bytes -= len(item.ID) + len(item.Provider) + len(item.TrackID) + len(item.AddedBy) + 48
 				copy(q.items[i:], q.items[i+1:])
 				q.items = q.items[:len(q.items)-1]
 				delete(q.voters, item.ID)
@@ -117,6 +132,9 @@ func (q *State) Apply(user string, m Mutation) error {
 			}
 			if _, voted := q.voters[item.ID][user]; voted {
 				return ErrDuplicate
+			}
+			if len(q.voters[item.ID]) >= MaxVotersPerItem {
+				return ErrFull
 			}
 			q.voters[item.ID][user] = struct{}{}
 			q.items[i].Votes++

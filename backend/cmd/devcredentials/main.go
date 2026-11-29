@@ -3,9 +3,12 @@
 package main
 
 import (
+	"crypto/ecdsa"
 	"crypto/ed25519"
+	"crypto/elliptic"
 	"crypto/rand"
 	"crypto/x509"
+	"crypto/x509/pkix"
 	"encoding/json"
 	"encoding/pem"
 	"errors"
@@ -20,6 +23,7 @@ import (
 )
 
 type output struct {
+	TLSCACert     string    `json:"tls_ca_cert,omitempty"`
 	TLSServerCert string    `json:"tls_server_cert,omitempty"`
 	TLSServerKey  string    `json:"tls_server_key,omitempty"`
 	JWTPublicKey  string    `json:"jwt_public_key,omitempty"`
@@ -90,9 +94,19 @@ func writeToken(path, token string) error {
 }
 
 func createCredentials(directory string, private ed25519.PrivateKey) (output, error) {
-	if err := os.MkdirAll(directory, 0700); err != nil {
+	directory = filepath.Clean(directory)
+	if err := os.MkdirAll(filepath.Dir(directory), 0700); err != nil {
 		return output{}, err
 	}
+	if err := os.Mkdir(directory, 0700); err != nil {
+		return output{}, err
+	}
+	complete := false
+	defer func() {
+		if !complete {
+			_ = os.RemoveAll(directory)
+		}
+	}()
 	publicDER, err := x509.MarshalPKIXPublicKey(private.Public())
 	if err != nil {
 		return output{}, err
@@ -101,7 +115,7 @@ func createCredentials(directory string, private ed25519.PrivateKey) (output, er
 	if err != nil {
 		return output{}, err
 	}
-	tlsPublic, tlsPrivate, err := ed25519.GenerateKey(rand.Reader)
+	tlsPrivate, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
 		return output{}, err
 	}
@@ -110,17 +124,30 @@ func createCredentials(directory string, private ed25519.PrivateKey) (output, er
 		return output{}, err
 	}
 	now := time.Now()
+	caPrivate, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		return output{}, err
+	}
+	caTemplate := &x509.Certificate{SerialNumber: big.NewInt(now.UnixNano()), Subject: pkix.Name{CommonName: "Jamkit local development CA"}, NotBefore: now.Add(-time.Minute), NotAfter: now.Add(24 * time.Hour), KeyUsage: x509.KeyUsageCertSign | x509.KeyUsageCRLSign, IsCA: true, BasicConstraintsValid: true}
+	caDER, err := x509.CreateCertificate(rand.Reader, caTemplate, caTemplate, &caPrivate.PublicKey, caPrivate)
+	if err != nil {
+		return output{}, err
+	}
 	certTemplate := &x509.Certificate{SerialNumber: big.NewInt(now.UnixNano()), NotBefore: now.Add(-time.Minute), NotAfter: now.Add(24 * time.Hour), DNSNames: []string{"localhost"}, IPAddresses: []net.IP{net.ParseIP("127.0.0.1")}, KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}}
-	certDER, err := x509.CreateCertificate(rand.Reader, certTemplate, certTemplate, tlsPublic, tlsPrivate)
+	certTemplate.SerialNumber.Add(certTemplate.SerialNumber, big.NewInt(1))
+	certTemplate.BasicConstraintsValid = true
+	certDER, err := x509.CreateCertificate(rand.Reader, certTemplate, caTemplate, &tlsPrivate.PublicKey, caPrivate)
 	if err != nil {
 		return output{}, err
 	}
 	result := output{JWTPublicKey: filepath.Join(directory, "jwt-public.pem"), JWTPrivateKey: filepath.Join(directory, "jwt-private.pem"), TLSServerCert: filepath.Join(directory, "tls-server.pem"), TLSServerKey: filepath.Join(directory, "tls-server.key")}
+	result.TLSCACert = filepath.Join(directory, "tls-ca.pem")
 	files := []struct {
 		path string
 		data []byte
 		mode os.FileMode
 	}{
+		{result.TLSCACert, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: caDER}), 0600},
 		{result.JWTPublicKey, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: publicDER}), 0600},
 		{result.JWTPrivateKey, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: privateDER}), 0600},
 		{result.TLSServerCert, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: certDER}), 0600},
@@ -139,6 +166,7 @@ func createCredentials(directory string, private ed25519.PrivateKey) (output, er
 			return output{}, err
 		}
 	}
+	complete = true
 	return result, nil
 }
 

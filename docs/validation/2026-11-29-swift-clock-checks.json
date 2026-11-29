@@ -1,0 +1,38 @@
+{
+  "first": {
+    "passed": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": {
+      "JamkitCoreTests.ClockWindowTests": 11,
+      "JamkitCoreTests.ProtocolInteropTests": 4,
+      "JamkitCoreTests.RoomReplicaTests": 13,
+      "JamkitNetworkTests.AccessTokensTests": 1,
+      "JamkitNetworkTests.ConfigurationTests": 5,
+      "JamkitNetworkTests.NetworkInteropTests": 9,
+      "JamkitNetworkTests.RoomSessionClockTests": 10,
+      "JamkitNetworkTests.RoomSessionGoTests": 2,
+      "JamkitNetworkTests.RoomSessionTests": 16,
+      "JamkitNetworkTests.StandaloneServerTests": 1
+    }
+  },
+  "repeat": {
+    "passed": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": {
+      "JamkitCoreTests.ClockWindowTests": 11,
+      "JamkitCoreTests.ProtocolInteropTests": 4,
+      "JamkitCoreTests.RoomReplicaTests": 13,
+      "JamkitNetworkTests.AccessTokensTests": 1,
+      "JamkitNetworkTests.ConfigurationTests": 5,
+      "JamkitNetworkTests.NetworkInteropTests": 9,
+      "JamkitNetworkTests.RoomSessionClockTests": 10,
+      "JamkitNetworkTests.RoomSessionGoTests": 2,
+      "JamkitNetworkTests.RoomSessionTests": 16,
+      "JamkitNetworkTests.StandaloneServerTests": 1
+    }
+  }
+}

@@ -1,0 +1,63 @@
+syntax = "proto3";
+package appljamkit.v1;
+option go_package = "appljamkit/backend/gen/appljamkit/v1;appljamkitv1";
+
+import "appljamkit/v1/room.proto";
+
+// Durable personal data. Active participants, queues, and schedules remain in JamService memory.
+service LibraryService {
+  rpc GetAccount(GetAccountRequest) returns (GetAccountResponse);
+  rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
+  rpc SaveRoom(SaveRoomRequest) returns (SaveRoomResponse);
+  rpc GetSavedRoom(GetSavedRoomRequest) returns (GetSavedRoomResponse);
+  rpc ListSavedRooms(ListSavedRoomsRequest) returns (ListSavedRoomsResponse);
+  rpc DeleteSavedRoom(DeleteSavedRoomRequest) returns (DeleteSavedRoomResponse);
+  rpc OpenSavedRoom(OpenSavedRoomRequest) returns (OpenSavedRoomResponse);
+}
+
+enum Theme {
+  THEME_UNSPECIFIED = 0;
+  THEME_SYSTEM = 1;
+  THEME_LIGHT = 2;
+  THEME_DARK = 3;
+}
+message Preferences { Theme theme = 1; }
+message Account {
+  string id = 1;
+  int64 created_at_unix_millis = 2;
+  Preferences preferences = 3;
+  uint64 preferences_revision = 4;
+  string participant_id = 5;
+}
+message GetAccountRequest {}
+message UpdatePreferencesRequest { Preferences preferences = 1; uint64 expected_revision = 2; }
+message SavedRoom {
+  string id = 1;
+  string name = 2;
+  bool collaborative_playback = 3;
+  uint64 revision = 4;
+}
+// expected_revision = 0 creates a definition using a client-generated UUID.
+// A retried create returns an existing matching definition; edits require its revision.
+message SaveRoomRequest {
+  string id = 1;
+  string name = 2;
+  bool collaborative_playback = 3;
+  uint64 expected_revision = 4;
+}
+message GetSavedRoomRequest { string id = 1; }
+message ListSavedRoomsRequest {}
+message ListSavedRoomsResponse { repeated SavedRoom rooms = 1; }
+message DeleteSavedRoomRequest { string id = 1; uint64 expected_revision = 2; }
+message DeleteSavedRoomResponse {}
+message OpenSavedRoomRequest { string id = 1; string request_id = 2; }
+
+message GetAccountResponse { Account account = 1; }
+
+message UpdatePreferencesResponse { Account account = 1; }
+
+message SaveRoomResponse { SavedRoom room = 1; }
+
+message GetSavedRoomResponse { SavedRoom room = 1; }
+
+message OpenSavedRoomResponse { CreateRoomResponse room = 1; }

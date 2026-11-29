@@ -6,11 +6,13 @@ import "appljamkit/v1/clock.proto";
 import "appljamkit/v1/playback.proto";
 import "appljamkit/v1/queue.proto";
 
-message ConnectHello { string room_id = 1; string participant_id = 2; uint64 last_seen_sequence = 3; }
+message ConnectHello { string room_id = 1; string participant_id = 2; uint64 last_seen_sequence = 3; string known_room_session_id = 4; string known_clock_id = 5; bool use_elapsed_time = 6; bool command_results = 7; }
 message LeaveRoom { string reason = 1; }
 message Heartbeat { int64 client_unix_nanos = 1; }
 message HostTransfer { string new_host_id = 1; }
 message PermissionChange { bool collaborative_playback = 1; }
+message RemoveParticipant { string participant_id = 1; }
+message EndRoom {}
 
 message RoomState {
   string room_id = 1;
@@ -22,9 +24,21 @@ message RoomState {
   uint64 last_sequence = 7;
   bool collaborative_playback = 8;
   int64 last_activity_unix_nanos = 9;
+  string clock_id = 10;
+  string room_session_id = 11;
+  int64 server_elapsed_nanos = 12;
+  int64 last_activity_elapsed_nanos = 13;
+  string name = 14;
 }
 
+message RecoveryComplete { uint64 through_sequence = 1; uint64 state_version = 2; uint64 playback_generation = 3; }
+
+// Opt-in private confirmation; through_sequence fences local catchup before a new command.
+message CommandAccepted { string request_id = 1; uint64 through_sequence = 2; uint64 state_version = 3; }
+
 message ClientEvent {
+  string clock_id = 17;
+  string room_session_id = 18;
   string request_id = 1;
   uint64 expected_state_version = 2;
   oneof payload {
@@ -38,12 +52,19 @@ message ClientEvent {
     QueueMutation queue = 10;
     HostTransfer host_transfer = 11;
     PermissionChange permission_change = 12;
+    PauseRequest pause = 13;
+    SeekRequest seek = 14;
+    RemoveParticipant remove_participant = 15;
+    EndRoom end_room = 16;
   }
 }
 
 message Presence { string participant_id = 1; bool joined = 2; bool host = 3; }
 message RoomError { string code = 1; string message = 2; string request_id = 3; }
 message ServerEvent {
+  string clock_id = 17;
+  string room_session_id = 18;
+  int64 server_elapsed_nanos = 19;
   uint64 sequence = 1;
   uint64 state_version = 2;
   int64 server_unix_nanos = 3;
@@ -59,5 +80,9 @@ message ServerEvent {
     RoomState snapshot = 12;
     PlaybackState playback_state = 13;
     DriftAssessment drift_assessment = 14;
+    PermissionChange permission_change = 15;
+    EndRoom room_ended = 16;
+    RecoveryComplete recovery_complete = 20;
+    CommandAccepted command_accepted = 21;
   }
 }

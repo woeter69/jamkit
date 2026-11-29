@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.jamkit.network.ClockWindowTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T18:01:49.331Z" hostname="cachyos-x8664" time="0.03">
+  <properties/>
+  <testcase name="resamplingDropsSamplesAndPendingProbeButDoesNotReuseIds" classname="dev.jamkit.network.ClockWindowTest" time="0.02"/>
+  <testcase name="matchesProbeIdentityTimestampAndRejectsDuplicates" classname="dev.jamkit.network.ClockWindowTest" time="0.0"/>
+  <testcase name="backwardLocalTimeInvalidatesSamplesAndPendingAge" classname="dev.jamkit.network.ClockWindowTest" time="0.0"/>
+  <testcase name="selectsFasterHalfAndKeepsOnlySixteenExchanges" classname="dev.jamkit.network.ClockWindowTest" time="0.005"/>
+  <testcase name="expiredPendingProbeCanBeReplacedAndLateReplyCannotConsumeReplacement" classname="dev.jamkit.network.ClockWindowTest" time="0.001"/>
+  <testcase name="estimatesKnownOffsetRttAndBoundedAging" classname="dev.jamkit.network.ClockWindowTest" time="0.0"/>
+  <testcase name="invalidExchangesAndArithmeticOverflowAreRejected" classname="dev.jamkit.network.ClockWindowTest" time="0.001"/>
+  <testcase name="uncertaintyIncludesAgeOfThePlayerObservation" classname="dev.jamkit.network.ClockWindowTest" time="0.0"/>
+  <testcase name="asymmetricNetworkDelayBiasesOffsetWithinTheRoundTripBound" classname="dev.jamkit.network.ClockWindowTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

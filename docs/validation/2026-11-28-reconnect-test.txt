@@ -1,0 +1,22 @@
+cd backend && go test -count=1 ./...
+ok  	appljamkit/backend/cmd/devcredentials	0.010s
+ok  	appljamkit/backend/cmd/loadtest	7.734s
+?   	appljamkit/backend/cmd/migrate	[no test files]
+ok  	appljamkit/backend/cmd/participant	6.066s
+ok  	appljamkit/backend/cmd/server	0.088s
+?   	appljamkit/backend/cmd/simulator	[no test files]
+?   	appljamkit/backend/gen/appljamkit/v1	[no test files]
+ok  	appljamkit/backend/internal/auth	0.008s
+ok  	appljamkit/backend/internal/clientstate	0.006s
+ok  	appljamkit/backend/internal/clock	0.003s
+ok  	appljamkit/backend/internal/config	0.006s
+ok  	appljamkit/backend/internal/playback	0.006s
+ok  	appljamkit/backend/internal/queue	0.004s
+ok  	appljamkit/backend/internal/room	0.078s
+ok  	appljamkit/backend/internal/simulation	0.522s
+ok  	appljamkit/backend/internal/storage	0.219s
+?   	appljamkit/backend/internal/storage/db	[no test files]
+ok  	appljamkit/backend/internal/syncengine	0.006s
+?   	appljamkit/backend/internal/testdb	[no test files]
+ok  	appljamkit/backend/internal/transport	2.260s
+ok  	appljamkit/backend/migrations	0.137s
