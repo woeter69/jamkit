@@ -39,6 +39,7 @@
         #endif
 
         var temporaryFile: URL? { temporary?.file }
+        var engineIsRunning: Bool { engine.isRunning }
         init(nowNanos: @escaping @Sendable () -> Int64, offline: Bool = false) throws {
             guard let format = AVAudioFormat(standardFormatWithSampleRate: Double(DemoPCM.sampleRate), channels: 1)
             else { throw AppleDemoAudioError.engine }
@@ -56,7 +57,7 @@
                 let channel = buffer.floatChannelData?[0]
             else { throw AppleDemoAudioError.engine }
             buffer.frameLength = buffer.frameCapacity
-            for (index, sample) in pcm.samples.enumerated() { channel[index] = Float(sample) / Float(Int16.max) }
+            for (index, sample) in pcm.samples.enumerated() { channel[index] = Float(sample) / 32_768 }
             let temporary = try TemporaryDemoAudio()
             do {
                 let writer = try AVAudioFile(
@@ -80,6 +81,12 @@
                 guard checkedNow >= 0, deadline >= 0,
                     deadline <= checkedNow || deadline - checkedNow <= 30_000_000_000
                 else { throw AppleDemoAudioError.timing }
+                if frame == file.length {
+                    cancelOutput(deactivateSession: true)
+                    base = frame
+                    ended = true
+                    return base
+                }
                 #if os(iOS)
                     if !offline, !sessionActive {
                         try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)

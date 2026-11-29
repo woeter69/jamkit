@@ -288,11 +288,16 @@
         func testRealOfflineEngineRendersBoundedOriginalPCMAndCleansItsPrivateFile() throws {
             let driver = try AVEngineDemoDriver(nowNanos: { 1_000_000_000 }, offline: true)
             defer { driver.close() }
-            try driver.load(pcm())
+            let original = try pcm()
+            try driver.load(original)
             let url = try XCTUnwrap(driver.temporaryFile)
             XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
             let permissions = try FileManager.default.attributesOfItem(atPath: url.path)[.posixPermissions] as? NSNumber
             XCTAssertEqual(permissions?.intValue, 0o600)
+            let stored = try AVAudioFile(forReading: url)
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: stored.processingFormat, frameCapacity: 4096))
+            try stored.read(into: buffer, frameCount: 4096)
+            XCTAssertEqual(try XCTUnwrap(buffer.floatChannelData?[0])[1000], Float(original.samples[1000]) / 32_768)
             _ = try driver.start(deadline: 1_000_000_000, frame: 0, checkedNow: 1_000_000_000)
             let samples = try driver.renderOffline(frames: 4096)
             XCTAssertEqual(samples.count, 4096)
@@ -344,6 +349,7 @@
             let end = try driver.start(deadline: 1_000_000_000, frame: 22_050, checkedNow: 1_000_000_000)
             XCTAssertEqual(end, 22_050)
             XCTAssertTrue(driver.observation().ended)
+            XCTAssertFalse(driver.engineIsRunning)
         }
     }
 #endif
