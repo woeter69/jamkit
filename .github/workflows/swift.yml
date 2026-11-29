@@ -26,6 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container: swift:6.4.2-noble
+    env:
+      CGO_ENABLED: '1'
+      CC: clang
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -42,7 +45,9 @@ jobs:
           test -z "$(git status --porcelain -- apple/Sources/JamkitProtocol apple/Package.resolved)"
       - name: Test Go wire fixture
         working-directory: backend
-        run: go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
+        run: |
+          command -v "$CC"
+          go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
       - name: Lint handwritten Swift
         run: swift format lint --strict --configuration apple/.swift-format apple/Package.swift apple/Sources/JamkitCore/*.swift apple/Sources/JamkitNetwork/*.swift apple/Tests/JamkitCoreTests/*.swift apple/Tests/JamkitNetworkTests/*.swift
       - name: Test Swift foundation, binary and TLS interoperability
