@@ -234,6 +234,26 @@ final class NetworkInteropTests: XCTestCase, @unchecked Sendable {
         try await withJamRPCClient(
             endpoint: f.endpoint, tokens: tokens, certificate: f.certificate, unaryTimeout: .milliseconds(100)
         ) { client in
+            // waitForReady is false: a cold connection can return Unavailable
+            // before the RPC deadline. Establish this fixture's connection first.
+            // These bounded warmup creations affect only its disposable server.
+            let warmupDeadline = ContinuousClock.now.advanced(by: .seconds(5))
+            var warmed = false
+            while ContinuousClock.now < warmupDeadline {
+                do {
+                    var warmup = Appljamkit_V1_CreateRoomRequest()
+                    warmup.name = "Deadline fixture warmup"
+                    _ = try await client.createRoom(warmup)
+                    warmed = true
+                    break
+                } catch let error as RPCError
+                    where error.code == .unavailable || error.code == .deadlineExceeded
+                {
+                    try await Task.sleep(for: .milliseconds(100))
+                }
+            }
+            XCTAssertTrue(warmed, "Fixture connection did not become ready")
+            guard warmed else { return }
             await self.expect(.deadlineExceeded) { _ = try await client.getIdentity() }
             var create = Appljamkit_V1_CreateRoomRequest()
             create.name = String(repeating: "x", count: 70_000)

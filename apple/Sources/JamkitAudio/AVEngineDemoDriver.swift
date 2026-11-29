@@ -29,7 +29,6 @@
         private let format: AVAudioFormat
         private let now: @Sendable () -> Int64
         private let offline: Bool
-        private let diagnostics: Bool
         private var temporary: TemporaryDemoAudio?
         private var file: AVAudioFile?
         private var base: Int64 = 0
@@ -41,13 +40,12 @@
 
         var temporaryFile: URL? { temporary?.file }
         var engineIsRunning: Bool { engine.isRunning }
-        init(nowNanos: @escaping @Sendable () -> Int64, offline: Bool = false, diagnostics: Bool = false) throws {
+        init(nowNanos: @escaping @Sendable () -> Int64, offline: Bool = false) throws {
             guard let format = AVAudioFormat(standardFormatWithSampleRate: Double(DemoPCM.sampleRate), channels: 1)
             else { throw AppleDemoAudioError.engine }
             self.format = format
             self.now = nowNanos
             self.offline = offline
-            self.diagnostics = diagnostics
             engine.attach(player)
             engine.connect(player, to: engine.mainMixerNode, format: format)
             if offline { try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 4096) }
@@ -76,12 +74,8 @@
             self.file = file
             engine.prepare()
         }
-        private func trace(_ phase: String) {
-            if diagnostics { FileHandle.standardError.write(Data("Audio driver: \(phase)\n".utf8)) }
-        }
         func start(deadline: Int64, frame: Int64, checkedNow: Int64) throws -> Int64 {
             do {
-                trace("cancel prior output")
                 cancelOutput(deactivateSession: false)
                 guard let file, (0...file.length).contains(frame) else { throw AppleDemoAudioError.notPrepared }
                 guard checkedNow >= 0, deadline >= 0,
@@ -100,9 +94,7 @@
                         sessionActive = true
                     }
                 #endif
-                trace("engine start")
                 if !engine.isRunning { try engine.start() }
-                trace("engine started")
                 let instant = now()
                 guard instant >= checkedNow, checkedNow >= 0, deadline >= 0 else { throw AppleDemoAudioError.timing }
                 let lateFrames = try DemoPCM.frames(nanos: max(0, instant - deadline))
@@ -113,14 +105,12 @@
                 }
                 let completion = PlaybackCompletion()
                 active = completion
-                trace("schedule segment")
                 player.scheduleSegment(
                     file, startingFrame: base, frameCount: AVAudioFrameCount(file.length - base), at: nil,
                     completionCallbackType: .dataPlayedBack
                 ) { _ in
                     completion.ended.store(true, ordering: .releasing)
                 }
-                trace("segment scheduled")
                 let delay = max(0, deadline - instant)
                 let when: AVAudioTime
                 if offline {
@@ -133,9 +123,7 @@
                     guard !overflow else { throw AppleDemoAudioError.timing }
                     when = AVAudioTime(hostTime: host)
                 }
-                trace("player play")
                 player.play(at: when)
-                trace("player armed")
                 return base
             } catch {
                 stop()
@@ -147,6 +135,7 @@
             if let active { completed = ended || active.ended.load(ordering: .acquiring) } else { completed = ended }
             var value = DemoAudioObservation(running: engine.isRunning && player.isPlaying, ended: completed)
             guard active != nil, !completed, let render = player.lastRenderTime,
+                render.isSampleTimeValid || render.isHostTimeValid,
                 let time = player.playerTime(forNodeTime: render), time.isSampleTimeValid, time.sampleTime >= 0,
                 time.sampleRate == format.sampleRate, let file
             else { return value }
