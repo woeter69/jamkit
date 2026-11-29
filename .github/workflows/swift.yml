@@ -60,7 +60,7 @@ jobs:
       - name: Test Swift foundation, binary and TLS interoperability
         run: |
           ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
-          test -s "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml"
+          swift scripts/check-swift-tests.swift "$GITHUB_WORKSPACE/apple/.build/swift-tests.xml" 106
       - name: Retain test report
         if: always()
         uses: actions/upload-artifact@v4

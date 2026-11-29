@@ -6,14 +6,14 @@ on:
       - 'apple/**'
       - 'backend/**'
       - 'protocol/**'
-      - 'scripts/test-swift.sh'
+      - 'scripts/*swift*'
       - '.github/workflows/apple.yml'
   pull_request:
     paths:
       - 'apple/**'
       - 'backend/**'
       - 'protocol/**'
-      - 'scripts/test-swift.sh'
+      - 'scripts/*swift*'
       - '.github/workflows/apple.yml'
 
 permissions:
@@ -52,7 +52,11 @@ jobs:
       - name: Test Swift libraries with the macOS SDK
         run: |
           ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-tests.txt"
-          test -s "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml"
+          swift scripts/check-swift-tests.swift "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 123
+      - name: Diagnose native integration crash
+        if: failure()
+        run: |
+          xcrun lldb --batch -o run -o "thread backtrace all" -- apple/.build/debug/JamkitPackageTests.xctest/Contents/MacOS/JamkitPackageTests JamkitAudioTests.AVEngineDemoDriverTests/testPublicProviderPreparesAndCancelsARealOfflineSchedule 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-crash.txt"
       - name: Build release library with the macOS SDK
         run: swift build --package-path apple --configuration release --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-release.txt"
       - name: Build release audio library with the macOS SDK

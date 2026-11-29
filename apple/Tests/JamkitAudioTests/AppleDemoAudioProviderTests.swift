@@ -286,24 +286,35 @@
                     notes: [440]))
         }
         func testPublicProviderPreparesAndCancelsARealOfflineSchedule() async throws {
+            func phase(_ name: String) {
+                FileHandle.standardError.write(Data("Audio integration: \(name)\n".utf8))
+            }
+            phase("construct")
             let clock = AudioTestClock()
             let driver = try AVEngineDemoDriver(nowNanos: { clock.now() }, offline: true)
             let provider = AppleDemoAudioProvider(
                 driver: driver, nowNanos: { clock.now() }, hostNow: { AVAudioTime.hostTime(forSeconds: 1) })
             addTeardownBlock { await provider.close() }
+            phase("prepare")
             try await provider.prepare("demo:copper-lines")
+            phase("prepared")
             let file = try XCTUnwrap(driver.temporaryFile)
             XCTAssertEqual(provider.state.status, .ready)
             XCTAssertFalse(driver.engineIsRunning)
+            phase("schedule")
             try provider.playAt(elapsedNanos: clock.now() + 100_000_000, positionMillis: 0)
             XCTAssertEqual(provider.state.status, .ready)
             XCTAssertNil(provider.lastFailure)
+            phase("pause")
             provider.pause()
+            phase("render silence")
             for _ in 0..<4 {
                 XCTAssertLessThanOrEqual(try driver.renderOffline(frames: 4096).map { abs($0) }.max()!, 0.000_001)
             }
+            phase("close")
             await provider.close()
             XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+            phase("done")
         }
         func testRealOfflineEngineRendersBoundedOriginalPCMAndCleansItsPrivateFile() throws {
             let driver = try AVEngineDemoDriver(nowNanos: { 1_000_000_000 }, offline: true)
