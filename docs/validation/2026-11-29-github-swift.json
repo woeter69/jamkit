@@ -1,0 +1,36 @@
+{
+  "run_id": 46285793313,
+  "url": "https://github.com/woeter69/jamkit/actions/runs/46285793313",
+  "head_sha": "53b9ec25d62311d3e65e957469f59984b3a4098f",
+  "conclusion": "success",
+  "artifact": {
+    "id": 15320336407,
+    "name": "swift-foundation-tests",
+    "digest": "sha256:33451ad72c59b13cb90b90e88940b7a2b3ba6888152bfdc9a05fb785fc6bbacf"
+  },
+  "counts": {
+    "tests": 98,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "classes": {
+    "JamkitCoreTests.ClockWindowTests": 11,
+    "JamkitCoreTests.PlaybackTimelineTests": 4,
+    "JamkitCoreTests.ProtocolInteropTests": 4,
+    "JamkitCoreTests.RoomReplicaTests": 13,
+    "JamkitNetworkTests.AccessTokensTests": 1,
+    "JamkitNetworkTests.ConfigurationTests": 5,
+    "JamkitNetworkTests.NetworkInteropTests": 9,
+    "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+    "JamkitNetworkTests.RoomSessionClockTests": 10,
+    "JamkitNetworkTests.RoomSessionGoTests": 2,
+    "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+    "JamkitNetworkTests.RoomSessionTests": 16,
+    "JamkitNetworkTests.StandaloneServerTests": 1
+  },
+  "report": {
+    "path": "docs/validation/2026-11-29-github-swift-tests.xml",
+    "sha256": "6a5661cdd7edefa9ba175ea87eaec2e92e3f42ddfad5700c8939fa619ff398fd"
+  }
+}
