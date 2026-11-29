@@ -40,6 +40,7 @@
 
         var temporaryFile: URL? { temporary?.file }
         var engineIsRunning: Bool { engine.isRunning }
+        var configurationNotificationObject: AnyObject { engine }
         init(nowNanos: @escaping @Sendable () -> Int64, offline: Bool = false) throws {
             guard let format = AVAudioFormat(standardFormatWithSampleRate: Double(DemoPCM.sampleRate), channels: 1)
             else { throw AppleDemoAudioError.engine }

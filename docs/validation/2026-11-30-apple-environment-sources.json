@@ -1,0 +1,62 @@
+[
+  {
+    "path": "apple/Package.swift",
+    "sha256": "604953ede39d503a7558c7bf4b9c11e52e7f537f68a03625a3b7e71fd653644d"
+  },
+  {
+    "path": "apple/Package.resolved",
+    "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/NotificationTokens.swift",
+    "sha256": "f40b71e9987c1ccda7efa4ec1d5d0964dfe8dd17c378e304a3cf687a40f5682a"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/RoomPlaybackController.swift",
+    "sha256": "bd3a08940bc16754e69d085987b6ab7710ec327b8091fcedada526d2b8fa45f1"
+  },
+  {
+    "path": "apple/Sources/JamkitNetwork/RoomPlaybackEnvironment.swift",
+    "sha256": "f2793b13daf4cf0957e3ccc6057965105f2cd136f21651a967dcb51a2950155b"
+  },
+  {
+    "path": "apple/Sources/JamkitAudio/AppleDemoAudioProvider.swift",
+    "sha256": "e4fccec5f99698c72a7559953169cb93256b604869c9f1759525b0176faedf3b"
+  },
+  {
+    "path": "apple/Sources/JamkitAudio/AVEngineDemoDriver.swift",
+    "sha256": "2d474032b2ca1a566ea21558f02d8ca4defef30aeb949a2c92290c9a455be937"
+  },
+  {
+    "path": "apple/Sources/JamkitAudio/AppleAudioEnvironmentMonitor.swift",
+    "sha256": "9b086661569b8e0ce39069d2ba414f633729a6b2221b44f48740e9d14834ee10"
+  },
+  {
+    "path": "apple/Sources/JamkitApple/AppleRoomPlaybackEnvironment.swift",
+    "sha256": "d19bcb9b42658dbeae13e07ddd506522f807055595cad8396e59ab8bca2be57e"
+  },
+  {
+    "path": "apple/Sources/JamkitApple/NetworkPathHints.swift",
+    "sha256": "af696e5f2a4969df29dcdcef4060ec195a50da70c62f22e1b8c05fa185b37450"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/RoomPlaybackEnvironmentTests.swift",
+    "sha256": "aece32fa13bc98fc9e2a47a8b92c79acb9a50f5490feb7bce3be1748402fd11a"
+  },
+  {
+    "path": "apple/Tests/JamkitNetworkTests/AppleRoomPlaybackEnvironmentTests.swift",
+    "sha256": "58031d2aa5b764c0099c09e6cb1449486ec7b0eba54369686dd256f6b9e51cf2"
+  },
+  {
+    "path": "apple/Tests/JamkitAudioTests/AppleAudioEnvironmentMonitorTests.swift",
+    "sha256": "5383958e6a42f95d652125ced53f4ae470d81b9d3f94d05284e218829dbe62ee"
+  },
+  {
+    "path": ".github/workflows/apple.yml",
+    "sha256": "a986a5c6ebac95df61475e3fc7d2b23913151d564dd0749cb0b81c1806a754e8"
+  },
+  {
+    "path": ".github/workflows/swift.yml",
+    "sha256": "4f33e86f18a983d52b6e9cd3fbbb4a753ea9cdfec48bf135ddd254d933336121"
+  }
+]

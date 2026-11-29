@@ -63,6 +63,14 @@
         }
         public func search(_ query: String) -> [AudioTrack] { DemoCatalog.search(query) }
         public func resolve(_ id: String) throws -> AudioTrack { try DemoCatalog.resolve(id).metadata }
+        public func makeEnvironmentMonitor(
+            onChange: @escaping @MainActor @Sendable (AppleAudioEnvironmentChange) -> Void
+        ) throws -> AppleAudioEnvironmentMonitor {
+            guard !closed else { throw AppleDemoAudioError.closed }
+            guard let native = driver as? AVEngineDemoDriver else { throw AppleDemoAudioError.engine }
+            return AppleAudioEnvironmentMonitor(
+                engineObject: native.configurationNotificationObject, onChange: onChange)
+        }
 
         // The task is created in a nonisolated context so CPU synthesis does not
         // inherit MainActor. Its handle is retained, canceled and joined on all exits.

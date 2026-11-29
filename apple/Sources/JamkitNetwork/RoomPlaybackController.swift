@@ -15,7 +15,8 @@ extension RoomSession: RoomPlaybackConnection {
 }
 
 public enum SyncPlaybackPhase: Sendable {
-    case disconnected, background, idle, preparing, waitingForClock, waitingForSchedule, armed, playing, paused, ended,
+    case disconnected, background, suspended, idle, preparing, waitingForClock, waitingForSchedule, armed, playing,
+        paused, ended,
         failed, closed
 }
 public enum SyncPlaybackFailure: Error, Sendable {
@@ -39,7 +40,7 @@ public final class RoomPlaybackController {
         didSet { for observer in observers.values { observer.yield(state) } }
     }
     private let connection: any RoomPlaybackConnection
-    private let provider: any AudioProvider
+    package let provider: any AudioProvider
     private let now: @Sendable () -> Int64
     private let maximumUncertainty: Int64
     private let preparationTimeout: Duration
@@ -48,8 +49,11 @@ public final class RoomPlaybackController {
     private var stopped = false
     private var finished = false
     private var foreground = true
+    private var outputHeld = false
+    private var holdRevision = UUID()
     private var timingChanges = 0
     private var requiredClockRevision: UInt64?
+    private var clockResetExhausted = false
     private var localRevision = UUID()
     private var latest = RoomSessionState()
     private var worker: Task<Void, Never>?
@@ -68,7 +72,7 @@ public final class RoomPlaybackController {
     private enum Mode: Equatable { case active, paused, ended, idle }
     private struct Desired: Equatable {
         let connection: RoomConnection
-        let foreground, timingBlocked: Bool
+        let foreground, outputHeld, timingBlocked, clockResetExhausted: Bool
         let identity: Identity?
         let mode: Mode
         let clockRevision: UInt64
@@ -134,6 +138,28 @@ public final class RoomPlaybackController {
     /// Explicit local catchup/retry; never issues a room Play command.
     public func resume() async { await invalidateTiming() }
     public func networkChanged() async { await invalidateTiming() }
+    /// A native callback can stop output before it schedules any asynchronous
+    /// clock work. The environment owner must use resumeAfterEnvironmentChange
+    /// to release this hold; ordinary resume/network hints cannot bypass it.
+    public func holdOutput(foreground value: Bool? = nil) {
+        guard !stopped else { return }
+        if let value { foreground = value }
+        outputHeld = true
+        holdRevision = UUID()
+        localRevision = UUID()
+        reconcile()
+    }
+    @discardableResult
+    public func resumeAfterEnvironmentChange() async -> Bool {
+        guard !stopped, !Task.isCancelled else { return false }
+        let ticket = holdRevision
+        await invalidateTiming()
+        guard !stopped, !Task.isCancelled, holdRevision == ticket, !clockResetExhausted else { return false }
+        outputHeld = false
+        localRevision = UUID()
+        reconcile()
+        return true
+    }
     private func invalidateTiming() async {
         guard !stopped else { return }
         timingChanges += 1
@@ -141,6 +167,7 @@ public final class RoomPlaybackController {
         localRevision = UUID()
         reconcile()  // Synchronously pauses/cancels output before awaiting RPC work.
         let resetRevision = await connection.resamplePlaybackClock()
+        if resetRevision == nil, baseline == .max { clockResetExhausted = true }
         let required = resetRevision ?? (baseline == .max ? .max : baseline + 1)
         requiredClockRevision = max(requiredClockRevision ?? 0, required)
         if latest.clockRevision >= requiredClockRevision! { requiredClockRevision = nil }
@@ -155,6 +182,7 @@ public final class RoomPlaybackController {
             for await value in stream {
                 guard !stopped, !Task.isCancelled else { break }
                 latest = value
+                if value.clockRevision == .max { clockResetExhausted = true }
                 if let requiredClockRevision, value.clockRevision >= requiredClockRevision {
                     self.requiredClockRevision = nil
                 }
@@ -188,8 +216,9 @@ public final class RoomPlaybackController {
         default: mode = .idle
         }
         return Desired(
-            connection: latest.connection, foreground: foreground,
+            connection: latest.connection, foreground: foreground, outputHeld: outputHeld,
             timingBlocked: timingChanges > 0 || requiredClockRevision != nil,
+            clockResetExhausted: clockResetExhausted,
             identity: identity, mode: mode, clockRevision: latest.clockRevision, localRevision: localRevision)
     }
     private func reconcile() {
@@ -249,6 +278,11 @@ public final class RoomPlaybackController {
         state.failure = nil
         if !target.foreground {
             state.phase = .background
+            return
+        }
+        if target.clockResetExhausted { throw SyncPlaybackFailure.timing }
+        if target.outputHeld {
+            state.phase = .suspended
             return
         }
         if target.connection != .ready {

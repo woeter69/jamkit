@@ -1,11 +1,12 @@
 # Swift client foundation
 
-This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has four libraries:
+This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has five libraries:
 
 - `JamkitProtocol`: SwiftProtobuf messages and gRPC Swift 2 client declarations for the root schemas, plus the shared 64 KiB message bound.
 - `JamkitNetwork`: a scoped TLS 1.3 POSIX transport, per-call memory credentials, bounded protobuf codecs and typed room/library RPC wrappers, plus an actor-owned room session with bounded retry, command outcomes, managed clock sampling and a demo playback controller.
 - `JamkitCore`: a value-type room replica with transactional validation, explicit recovery completion, unsigned sequence/version checks, clock/session fencing, playback bounds, generation handling, command stamping, a bounded event decoder, a bounded elapsed-clock estimator, an injectable elapsed clock, playback timeline math and a main-actor audio-provider contract.
 - `JamkitAudio`: an Apple-only original demo-audio provider using AVAudioEngine, with portable PCM generation in core. See the [audio stage record](../docs/validation/2026-11-29-apple-audio.md) for completed SDK/render checks.
+- `JamkitApple`: native application/audio/default-network event ownership around the room playback controller. See the [environment stage record](../docs/validation/2026-11-30-apple-environment.md) for verified checks and remaining platform gates.
 
 The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. There is no SwiftUI application target, native Apple networking adapter, Keychain adapter or MusicKit implementation yet. Native demo audio still needs application/lifecycle integration and device validation.
 
@@ -65,3 +66,11 @@ Only resolved `demo` tracks with matching known durations (or legacy duration ze
 Call `setForeground`, `networkChanged` or `resume` from a future native lifecycle/route adapter. These pause output before awaiting resampling and fence old clock revisions. The controller does not register native callbacks; the application injects its audio provider. A provider must never start during preparation and must synchronously cancel armed output on `pause()`. Preparation timeouts depend on cancellation cooperation. See [ADR 0030](../docs/adr/0030-swift-demo-playback-binding.md) and the [binding validation record](../docs/validation/2026-11-29-swift-playback.md).
 
 `AppleDemoAudioProvider(nowNanos:)` uses the same three original tracks as Android. Share the retained elapsed clock with the session/controller; preparation creates one bounded private temporary CAF file and never starts output. Pause unschedules starts; await provider `close()` after its controller has joined. Render observations are software positions, not audible/DAC measurements. Live device output and system lifecycle/route handling remain unverified. [ADR 0031](../docs/adr/0031-apple-demo-audio-provider.md) records bounds, ownership and validation requirements.
+
+## Native playback environment
+
+Construct `AppleRoomPlaybackEnvironment(controller:provider:)` with the same exclusively owned `AppleDemoAudioProvider` before running the controller, then call `start()`. It holds output until an initial default-network hint and fresh calibration. iOS app inactivity and macOS system sleep stop output; ordinary macOS focus loss does not. Headphone removal and interruptions require explicit local `resume()`. That method requests recalibration/activation and never issues a shared room Play command. Native activation failure remains a playback failure, not permission to emit audio.
+
+Read `state.blockers` for inactive/network/interruption/local-resume/service states. Engine configuration changes or media-server resets set `audioRestartRequired`: the application owner must close and recreate the audio environment/controller/provider, preserving any local pause intent. The active control session and its uncertain commands must not be discarded as part of an ordinary audio rebuild. A separate exhausted clock-revision failure requires replacing the control session with explicit review of uncertain command outcomes.
+
+On normal teardown, await environment `close()`, controller `close()` and its runner, then provider `close()`. The caller still owns the room session/RPC scope. The environment joins its path intake and serialized reset work; native audio callbacks hand off without waiting for MainActor. No background media capability or SwiftUI owner is supplied by these libraries. [ADR 0032](../docs/adr/0032-apple-playback-environment.md) records event policy, bounded ownership and the application/device validation gates.
