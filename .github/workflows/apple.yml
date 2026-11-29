@@ -46,6 +46,10 @@ jobs:
             xcrun --sdk iphonesimulator --show-sdk-version
             go version
           } | tee "$RUNNER_TEMP/jamkit-apple-toolchain.txt"
+      - name: Check report validator with the Apple toolchain
+        run: |
+          printf '%s' '<testsuites><testsuite><testcase/></testsuite></testsuites>' > "$RUNNER_TEMP/jamkit-swift-report-fixture.xml"
+          swift scripts/check-swift-tests.swift "$RUNNER_TEMP/jamkit-swift-report-fixture.xml" 1
       - name: Test native Go fixtures
         working-directory: backend
         run: go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
