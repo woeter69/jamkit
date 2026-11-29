@@ -236,14 +236,15 @@ final class NetworkInteropTests: XCTestCase, @unchecked Sendable {
         ) { client in
             // waitForReady is false: a cold connection can return Unavailable
             // before the RPC deadline. Establish this fixture's connection first.
-            // These bounded warmup creations affect only its disposable server.
+            // The server rejects an empty name before creating any room.
             let warmupDeadline = ContinuousClock.now.advanced(by: .seconds(5))
             var warmed = false
             while ContinuousClock.now < warmupDeadline {
                 do {
-                    var warmup = Appljamkit_V1_CreateRoomRequest()
-                    warmup.name = "Deadline fixture warmup"
-                    _ = try await client.createRoom(warmup)
+                    _ = try await client.createRoom(Appljamkit_V1_CreateRoomRequest())
+                    XCTFail("Fixture accepted an invalid warmup request")
+                    return
+                } catch let error as RPCError where error.code == .invalidArgument {
                     warmed = true
                     break
                 } catch let error as RPCError
