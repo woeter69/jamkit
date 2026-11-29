@@ -1,218 +1,218 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <testsuites>
-<testsuite name="TestResults" errors="0" tests="106" failures="0" time="10.080002305999997">
-<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testCodecsRejectOversizedMessages" time="0.013251354">
+<testsuite name="TestResults" errors="0" tests="106" failures="0" time="9.626918850000004">
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testCodecsRejectOversizedMessages" time="0.012974099">
 </testcase>
-<testcase classname="JamkitNetworkTests.AccessTokensTests" name="testTokenFormatAndRedaction" time="0.013255101">
+<testcase classname="JamkitNetworkTests.AccessTokensTests" name="testTokenFormatAndRedaction" time="0.01297511">
 </testcase>
-<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testMemoryTokenReplacementAndClearing" time="0.112078023">
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testMemoryTokenReplacementAndClearing" time="0.011795834">
 </testcase>
-<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testEndpointValidation" time="0.112080848">
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testEndpointValidation" time="0.011796546">
 </testcase>
-<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTimeoutConfigurationRejectsUnboundedValues" time="0.014211382">
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTimeoutConfigurationRejectsUnboundedValues" time="0.011247545">
 </testcase>
-<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTLSVersionVerificationAndCertificateValidation" time="0.014212074">
+<testcase classname="JamkitNetworkTests.ConfigurationTests" name="testTLSVersionVerificationAndCertificateValidation" time="0.011247594">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testCallerCancellationStopsLiveStream" time="0.054144071">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testDNSHostnameWorksWithSelectedCA" time="0.050799935">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testDNSHostnameWorksWithSelectedCA" time="0.054140895">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testCallerCancellationStopsLiveStream" time="0.050811416">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testScopeExitStopsRetainedClientAndRejectsCertificateBundles" time="0.068023455">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testScopeExitStopsRetainedClientAndRejectsCertificateBundles" time="0.064138133">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testGoIdentityRoomStreamConfirmationAndCredentialRotation" time="0.068029326">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testGoIdentityRoomStreamConfirmationAndCredentialRotation" time="0.064141669">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSelectedCertificateStillChecksPeerHostname" time="0.050714124">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSystemRootsRejectSelfSignedFixture" time="0.05567693">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSystemRootsRejectSelfSignedFixture" time="0.050715136">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testSelectedCertificateStillChecksPeerHostname" time="0.055678594">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTokenSourceFailureIsRedacted" time="0.040140462">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTokenSourceFailureIsRedacted" time="0.03770178">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTLS12IsRejected" time="0.040141314">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testTLS12IsRejected" time="0.037702141">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testBackwardsClockAndExcessiveScheduleLeadFailWithoutOutput" time="0.175806381">
+<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testUnaryDeadlineAndMessageBounds" time="0.174465248">
 </testcase>
-<testcase classname="JamkitNetworkTests.NetworkInteropTests" name="testUnaryDeadlineAndMessageBounds" time="0.175808005">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testBackwardsClockAndExcessiveScheduleLeadFailWithoutOutput" time="0.174464837">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testCloseBeforeRunAndCancellationJoinPreparationAndFinishObservers" time="0.615279608">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testCloseBeforeRunAndCancellationJoinPreparationAndFinishObservers" time="0.615292797">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testCorrectionsRequireCurrentEpochVersionFreshnessAndCooldown" time="0.615276532">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testCorrectionsRequireCurrentEpochVersionFreshnessAndCooldown" time="0.615292476">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testEndCloseAndSingleUseNeverSendPlayCommands" time="0.416609844">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testEndCloseAndSingleUseNeverSendPlayCommands" time="0.416200617">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testDriftUsesObservationTimeAndRejectsOldFutureAndDuplicateFrames" time="0.416619322">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testDriftUsesObservationTimeAndRejectsOldFutureAndDuplicateFrames" time="0.41620751">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testLateSnapshotCatchesUpFromResumedPosition" time="0.041210851">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testLateSnapshotCatchesUpFromResumedPosition" time="0.042256917">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testExplicitResumeRetriesFailedLocalReadinessAfterCalibration" time="0.041212574">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testExplicitResumeRetriesFailedLocalReadinessAfterCalibration" time="0.042262889">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testNewGenerationCancelsAndJoinsSlowPreparation" time="0.173390885">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testNewGenerationCancelsAndJoinsSlowPreparation" time="0.070957081">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testNetworkBarrierPausesBeforeSuspendedResetAndWaitsForPublishedRevision" time="0.173393891">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testNetworkBarrierPausesBeforeSuspendedResetAndWaitsForPublishedRevision" time="0.070992578">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testOverlappingInvalidationsWaitForAllResetsAndBackgroundPreventsOutput" time="0.017147845">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testOverlappingInvalidationsWaitForAllResetsAndBackgroundPreventsOutput" time="0.01724703">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testObservationCapturedDuringProviderReadIsNotFutureDated" time="0.017148255">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testObservationCapturedDuringProviderReadIsNotFutureDated" time="0.01724731">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testPreparationTimeoutAndSignalQueueFailureAreExplicit" time="0.025563198">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testPreparationTimeoutAndSignalQueueFailureAreExplicit" time="0.126389779">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testPauseAndDisconnectCancelArmedStart" time="0.025560523">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testPauseAndDisconnectCancelArmedStart" time="0.126389899">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testRejectedOverlappingResetsDoNotPreventNextRecoveredClockRevision" time="0.069670134">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testReadinessWaitsForPreparationAndFiveFreshSamples" time="0.071306363">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testReadinessWaitsForPreparationAndFiveFreshSamples" time="0.069670775">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testRejectedOverlappingResetsDoNotPreventNextRecoveredClockRevision" time="0.071310842">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleReceivedDuringPreparationIsNotLost" time="0.117184026">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleReceivedDuringPreparationIsNotLost" time="0.117189135">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleMapsDeadlineAndPlayingTransitionDoesNotRearm" time="0.117188083">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleMapsDeadlineAndPlayingTransitionDoesNotRearm" time="0.117195097">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleWaitsForClockFreshThroughItsDeadline" time="0.142533218">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testStaleClockPausesAndFreshClockCatchesUpWithoutPreparingAgain" time="0.142086209">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testStaleClockPausesAndFreshClockCatchesUpWithoutPreparingAgain" time="0.142530592">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testScheduleWaitsForClockFreshThroughItsDeadline" time="0.142089154">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testUnsupportedTrackDurationCapabilityAndFailedPreparationCannotReady" time="0.041678777">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testUnsupportedTrackDurationCapabilityAndFailedPreparationCannotReady" time="0.04091313">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testUncertainClockWaitsUntilQualityImproves" time="0.041679729">
+<testcase classname="JamkitNetworkTests.RoomPlaybackControllerTests" name="testUncertainClockWaitsUntilQualityImproves" time="0.040923669">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testBackwardClockBetweenPollsInvalidatesTimingBeforeAnotherEvent" time="0.615805735">
+<testcase classname="JamkitNetworkTests.RoomPlaybackGoTests" name="testRealGoReadinessScheduleDriftPauseAndResampling" time="0.62255735">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomPlaybackGoTests" name="testRealGoReadinessScheduleDriftPauseAndResampling" time="0.615807368">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testBackwardClockBetweenPollsInvalidatesTimingBeforeAnotherEvent" time="0.622555847">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testFreshnessExpiresWhileRoomRemainsReadyAndPeriodicProbeContinues" time="0.06472192">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testFreshnessExpiresWhileRoomRemainsReadyAndPeriodicProbeContinues" time="0.065236225">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testBackwardClockCannotSendAnUntrackedMutation" time="0.064727081">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testBackwardClockCannotSendAnUntrackedMutation" time="0.065243077">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testMalformedMatchedReplyFailsRecoveryAndClearsTiming" time="0.120795618">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testMalformedMatchedReplyFailsRecoveryAndClearsTiming" time="0.020016911">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testManagedCalibrationDoesNotDependOnConsumingUpdates" time="0.120806498">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testManagedCalibrationDoesNotDependOnConsumingUpdates" time="0.020017753">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testManagedProbesCannotBeBypassedAndSamplingCanBeDisabled" time="0.026740678">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testManagedProbesCannotBeBypassedAndSamplingCanBeDisabled" time="0.024016995">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testReconnectDiscardsSamplesAndRetainsProbeCounter" time="0.026723756">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testReconnectDiscardsSamplesAndRetainsProbeCounter" time="0.024021994">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testSamplingQueuePressureParksWithoutClaimingProtocolFailure" time="0.039653371">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testSamplingQueuePressureParksWithoutClaimingProtocolFailure" time="0.039685642">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testResamplingClearsClockAndDoesNotReuseProbeIDs" time="0.039656386">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testResamplingClearsClockAndDoesNotReuseProbeIDs" time="0.039688418">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testUnknownAndDuplicateRepliesLeaveCurrentProbePending" time="0.086498375">
+<testcase classname="JamkitNetworkTests.RoomSessionClockTests" name="testUnknownAndDuplicateRepliesLeaveCurrentProbePending" time="0.081711591">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionGoTests" name="testManagedClockCalibrationAndResamplingWithRealGoTLS" time="0.086534633">
+<testcase classname="JamkitNetworkTests.RoomSessionGoTests" name="testManagedClockCalibrationAndResamplingWithRealGoTLS" time="0.081799278">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testAcceptedCommandWaitsForSharedCatchup" time="0.168485602">
+<testcase classname="JamkitNetworkTests.RoomSessionGoTests" name="testTwoSessionsRecoverLostRealVoteWithoutReplayingIt" time="0.167547231">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionGoTests" name="testTwoSessionsRecoverLostRealVoteWithoutReplayingIt" time="0.168597615">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testAcceptedCommandWaitsForSharedCatchup" time="0.16747728">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testBlockedOutgoingIsBoundedAndHeartbeatEndsAttempt" time="0.039753199">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testAutomaticBudgetDoesNotResetAfterReadyAndRejectsStaleCallbacks" time="0.040721666">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testAutomaticBudgetDoesNotResetAfterReadyAndRejectsStaleCallbacks" time="0.039820146">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testBlockedOutgoingIsBoundedAndHeartbeatEndsAttempt" time="0.040723309">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testCloseBeforeRunAndCancellationWhileParked" time="0.014840825">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testCloseBeforeRunAndCancellationWhileParked" time="0.014780223">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfigurationAndRetryDelayBounds" time="0.014838931">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfigurationAndRetryDelayBounds" time="0.014781545">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfirmationCannotBecomeARejectionDuringCatchup" time="0.11634197">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfirmationCannotBecomeARejectionDuringCatchup" time="0.018364819">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfirmationCannotRegressWhileWaitingForCatchup" time="0.116341791">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testConfirmationCannotRegressWhileWaitingForCatchup" time="0.018365109">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testKnownConfirmationRejectsRegressedRecovery" time="0.088971329">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testKnownConfirmationRejectsRegressedRecovery" time="0.084999345">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testLostReplyManualRetryPreservesUncertaintyAndDoesNotReplay" time="0.088914411">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testLostReplyManualRetryPreservesUncertaintyAndDoesNotReplay" time="0.085003162">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testObserversAreBoundedAndKeepLatestState" time="0.01662784">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testOwnedProtocolFailureRecoversEvenIfTransportWrapsIt" time="0.015988574">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testOwnedProtocolFailureRecoversEvenIfTransportWrapsIt" time="0.016630115">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testObserversAreBoundedAndKeepLatestState" time="0.015990657">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testPayloadSizeIsCheckedAfterAddingEpochFields" time="0.115645351">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRecoveryBoundaryBlocksCommandsAndRunIsSingleUse" time="0.013827446">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRecoveryBoundaryBlocksCommandsAndRunIsSingleUse" time="0.115664507">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testPayloadSizeIsCheckedAfterAddingEpochFields" time="0.013828358">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRejectionSignalsAndInvalidCommands" time="0.219145183">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRecoverySilenceCommandAndBackwardClockTimeouts" time="0.316893917">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRecoverySilenceCommandAndBackwardClockTimeouts" time="0.219151054">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testRejectionSignalsAndInvalidCommands" time="0.316891442">
 </testcase>
-<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testTerminalStatusesNeverRetry" time="0.062595523">
+<testcase classname="JamkitNetworkTests.RoomSessionTests" name="testTerminalStatusesNeverRetry" time="0.055570179">
 </testcase>
-<testcase classname="JamkitNetworkTests.StandaloneServerTests" name="testRealServerWithGeneratedDevelopmentCA" time="0.062593749">
+<testcase classname="JamkitNetworkTests.StandaloneServerTests" name="testRealServerWithGeneratedDevelopmentCA" time="0.055623479">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testAsymmetricDelayAndServerProcessing" time="0.012785662">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testExtremeOffsetsAndCheckedConversions" time="0.011979593">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testExtremeOffsetsAndCheckedConversions" time="0.01278493">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testAsymmetricDelayAndServerProcessing" time="0.012027684">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testFreshnessExactBoundaryAndObservationAge" time="0.012580333">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testFasterHalfAndSixteenSampleLimit" time="0.011831472">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testFasterHalfAndSixteenSampleLimit" time="0.012586785">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testFreshnessExactBoundaryAndObservationAge" time="0.011831432">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testInvalidExchangesAndBackwardClock" time="0.011755079">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testIdentityEchoAndDuplicateMatching" time="0.01122384">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testIdentityEchoAndDuplicateMatching" time="0.011760109">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testInvalidExchangesAndBackwardClock" time="0.01122377">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testKnownOffsetRoundTripAgingAndConversion" time="0.012451167">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testKnownOffsetRoundTripAgingAndConversion" time="0.011583422">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testJitterAndOldestSelectedSampleBoundUncertainty" time="0.012459794">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testJitterAndOldestSelectedSampleBoundUncertainty" time="0.011587851">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testMalformedMatchedReplyConsumesPending" time="0.011497421">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testProbeTimeoutBoundaryAndLateReply" time="0.011027778">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testProbeTimeoutBoundaryAndLateReply" time="0.011496539">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testMalformedMatchedReplyConsumesPending" time="0.011027849">
 </testcase>
-<testcase classname="JamkitCoreTests.ClockWindowTests" name="testResetPreservesIDsAndDropsOldSamplesAndReply" time="0.012758821">
+<testcase classname="JamkitCoreTests.ClockWindowTests" name="testResetPreservesIDsAndDropsOldSamplesAndReply" time="0.013303182">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testCancellationIsCheckedBeforeAndDuringSynthesis" time="0.012757328">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testCancellationIsCheckedBeforeAndDuringSynthesis" time="0.013303363">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testCatalogMatchesTheOriginalAndroidSelections" time="0.010785122">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testCatalogMatchesTheOriginalAndroidSelections" time="0.012860122">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testElapsedFrameConversionHandlesSignedRangeWithoutOverflow" time="0.010786714">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testElapsedFrameConversionHandlesSignedRangeWithoutOverflow" time="0.012860052">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testKnownSamplesMatchIndependentFormulaWithinOneLeastSignificantBit" time="0.399075637">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testEveryTrackHasBoundedOriginalPCMAndFadedEndpoints" time="0.392181989">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testEveryTrackHasBoundedOriginalPCMAndFadedEndpoints" time="0.399083822">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testKnownSamplesMatchIndependentFormulaWithinOneLeastSignificantBit" time="0.392182019">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testMalformedSelectionsAreRejectedBeforeAllocation" time="0.164328577">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testMalformedSelectionsAreRejectedBeforeAllocation" time="0.165729836">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testMaximumDurationIsBounded" time="0.164327084">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testMaximumDurationIsBounded" time="0.165728303">
 </testcase>
-<testcase classname="JamkitCoreTests.DemoPCMTests" name="testSearchAndUnknownTracks" time="0.011419864">
+<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testBeforeScheduleAndPausedDoNotProgress" time="0.011337485">
 </testcase>
-<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testBeforeScheduleAndPausedDoNotProgress" time="0.011421617">
+<testcase classname="JamkitCoreTests.DemoPCMTests" name="testSearchAndUnknownTracks" time="0.011341563">
 </testcase>
-<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testInvalidPositionDurationAndTimestampAreRejected" time="0.010913204">
+<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testInvalidPositionDurationAndTimestampAreRejected" time="0.011030383">
 </testcase>
-<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testPlayingUsesReferenceAndResumedPositionAndClampsAtEnd" time="0.010912282">
+<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testPlayingUsesReferenceAndResumedPositionAndClampsAtEnd" time="0.011032797">
 </testcase>
-<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGeneratedServiceDescriptorsMatchWireMethods" time="0.011459599">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGeneratedServiceDescriptorsMatchWireMethods" time="0.112753266">
 </testcase>
-<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testSharedElapsedClockHasOneRetainedOrigin" time="0.01146021">
+<testcase classname="JamkitCoreTests.PlaybackTimelineTests" name="testSharedElapsedClockHasOneRetainedOrigin" time="0.112763655">
 </testcase>
-<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoClientIdentityAndLibraryMessages" time="0.230193082">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoSnapshotRecoveryAndUnsignedValues" time="0.233526396">
 </testcase>
-<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoSnapshotRecoveryAndUnsignedValues" time="0.230193122">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testGoClientIdentityAndLibraryMessages" time="0.233532337">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testDecoderBoundsAndMalformedWire" time="0.070235676">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testDecoderBoundsAndMalformedWire" time="0.070157696">
 </testcase>
-<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testSwiftCommandsSurviveGoDecoding" time="0.070310076">
+<testcase classname="JamkitCoreTests.ProtocolInteropTests" name="testSwiftCommandsSurviveGoDecoding" time="0.070164338">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testMalformedPlaybackDoesNotChangeReplica" time="0.014005964">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testMalformedPlaybackDoesNotChangeReplica" time="0.014179864">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testInvalidSnapshotIsTransactional" time="0.014068401">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testInvalidSnapshotIsTransactional" time="0.014181086">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPreparationSchedulePlaybackAndEnd" time="0.012534265">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testOldGenerationCannotReplacePlayback" time="0.011988068">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testOldGenerationCannotReplacePlayback" time="0.012534305">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPreparationSchedulePlaybackAndEnd" time="0.011987978">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPrivateRepliesDoNotAdvanceSharedState" time="0.011406719">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPrivateRepliesDoNotAdvanceSharedState" time="0.011464586">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPresenceQueueHostAndPermissions" time="0.011410677">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testPresenceQueueHostAndPermissions" time="0.011467151">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsSharedEventsAndConfirmationsBeforeRecovery" time="0.01165526">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsMismatchedSnapshotEnvelopes" time="0.011809951">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsMismatchedSnapshotEnvelopes" time="0.011657925">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRejectsSharedEventsAndConfirmationsBeforeRecovery" time="0.01180897">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRequiresSnapshotAndBoundaryBeforeCommands" time="0.011432428">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testRequiresSnapshotAndBoundaryBeforeCommands" time="0.011174377">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testScheduleGenerationMustMatchItsState" time="0.011436055">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testScheduleGenerationMustMatchItsState" time="0.011178003">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testUnsignedCountersAndMaximumCursor" time="0.011261774">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testUnsignedCountersAndMaximumCursor" time="0.011623257">
 </testcase>
-<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testSharedSequenceAndVersionValidation" time="0.011287704">
+<testcase classname="JamkitCoreTests.RoomReplicaTests" name="testSharedSequenceAndVersionValidation" time="0.011625371">
 </testcase>
 </testsuite>
 </testsuites>

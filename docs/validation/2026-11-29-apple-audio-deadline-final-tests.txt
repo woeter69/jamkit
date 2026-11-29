@@ -1,0 +1,121 @@
+Run 1:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/6] Write sources
+[4/6] Write swift-version-362B742098586E4F.txt
+[6/8] Emitting module JamkitNetworkTests
+[7/8] Compiling JamkitNetworkTests NetworkInteropTests.swift
+[8/13] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/14] Write sources
+[11/17] Compiling JamkitPackageDiscoveredTests JamkitAudioTests.swift
+[12/17] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[13/17] Emitting module JamkitPackageDiscoveredTests
+[14/19] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[15/19] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[16/18] Write Objects.LinkFileList
+[17/18] Linking JamkitPackageTests.xctest
+Build complete! (5.22s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 2:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.30s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 3:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 4:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.30s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 5:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.30s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 6:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 7:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 8:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 9:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips
+
+Run 10:
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/5] Write swift-version-362B742098586E4F.txt
+Build complete! (0.29s)
+[1/1] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 1 XCTest cases without failures, errors or skips

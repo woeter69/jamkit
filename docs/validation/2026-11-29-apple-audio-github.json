@@ -1,0 +1,438 @@
+{
+  "linux": {
+    "run_id": 46289699200,
+    "url": "https://github.com/woeter69/jamkit/actions/runs/46289699200",
+    "conclusion": "success",
+    "artifact": {
+      "id": 15321960911,
+      "name": "swift-foundation-tests",
+      "digest": "sha256:b7b938c2f2d21dfd14b215a7bea2cb6e3f898ad9dc0e105f4f2653ce01a52b38"
+    },
+    "counts": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "classes": {
+      "JamkitCoreTests.ClockWindowTests": 11,
+      "JamkitCoreTests.DemoPCMTests": 8,
+      "JamkitCoreTests.PlaybackTimelineTests": 4,
+      "JamkitCoreTests.ProtocolInteropTests": 4,
+      "JamkitCoreTests.RoomReplicaTests": 13,
+      "JamkitNetworkTests.AccessTokensTests": 1,
+      "JamkitNetworkTests.ConfigurationTests": 5,
+      "JamkitNetworkTests.NetworkInteropTests": 9,
+      "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+      "JamkitNetworkTests.RoomSessionClockTests": 10,
+      "JamkitNetworkTests.RoomSessionGoTests": 2,
+      "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+      "JamkitNetworkTests.RoomSessionTests": 16,
+      "JamkitNetworkTests.StandaloneServerTests": 1
+    },
+    "report": {
+      "path": "docs/validation/2026-11-29-apple-audio-github-linux-tests.xml",
+      "sha256": "b5ed8ba099dcf919922a081f975db15276645f2ad32081d2fb45c142dc8f5649"
+    }
+  },
+  "ios": {
+    "run_id": 46289699205,
+    "job_id": 141430258187,
+    "url": "https://github.com/woeter69/jamkit/actions/runs/46289699205/job/141430258187",
+    "conclusion": "success",
+    "triple": "arm64-apple-ios18.0-simulator",
+    "artifact": {
+      "id": 15321711917,
+      "name": "ios-library-validation",
+      "digest": "sha256:8604f0e7f73e021c6f995ce0cd6444eccb5b7e18f22a90b2ce44b6ccc023b5a2"
+    },
+    "logs": {
+      "ios-network.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-ios-network.txt",
+        "sha256": "7b7c3c9515960fd28740c0fa9950240196c2d54fe274113eea6d7ad5cdfe154b"
+      },
+      "ios-audio.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-ios-audio.txt",
+        "sha256": "d0a3704bfefffbadfeb016b6074a00accbe084b57ed10b7b2b1694dd39f14528"
+      }
+    },
+    "scope": "JamkitNetwork and JamkitAudio debug library cross-compilation; no app or simulator execution"
+  },
+  "macos_initial": {
+    "run_id": 46289699205,
+    "url": "https://github.com/woeter69/jamkit/actions/runs/46289699205",
+    "reported_ci_conclusion": "success",
+    "verified_test_result": "failed",
+    "counts": {
+      "tests": 123,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failure": "testPublicProviderPreparesAndCancelsARealOfflineSchedule aborted: freed pointer was not the last allocation",
+    "artifact": {
+      "id": 15321877435,
+      "name": "apple-sdk-validation",
+      "digest": "sha256:17b06d8c934d9f5dfa2b8b59ea822a886a06c7326443b63c9d88e2a82c2ef2bf"
+    },
+    "reports": {
+      "macos-failed-tests.xml": {
+        "path": "docs/validation/2026-11-29-apple-audio-macos-failed-tests.xml",
+        "sha256": "105eccf68795d368cf46e432ef94161133466f2b2bce9af696d9bc0b0932fd6d"
+      },
+      "macos-toolchain.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-macos-toolchain.txt",
+        "sha256": "e9177616ebee7fbb7d0ee01bd4e8987a15e0eae324f6b1d38c1d418e6d53f981"
+      },
+      "macos-tests.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-macos-tests.txt",
+        "sha256": "4fdd97b33effb2fa9ac5993819a964b3e8c95d18307c8eebf5cc6641ae71b991"
+      },
+      "macos-release.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-macos-release.txt",
+        "sha256": "e4155046772e6186d51f125b410370e9305459bf9e109a7b4e638f1b5bd46d60"
+      },
+      "macos-audio-release.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-macos-audio-release.txt",
+        "sha256": "46e28da5184354d63e7e72a30f95be845efbd83a1dcd7135173eb254c1f54cf7"
+      }
+    },
+    "release_targets": {
+      "JamkitNetwork": "passed",
+      "JamkitAudio": "passed"
+    },
+    "scope": "Release libraries compiled; native test crash prevents a passing audio validation claim"
+  },
+  "macos_diagnostic": {
+    "run_id": 46292635597,
+    "head_sha": "1d001e42907de42a83eec9d8b4be7b8706facb15",
+    "url": "https://github.com/woeter69/jamkit/actions/runs/46292635597",
+    "conclusion": "failure",
+    "artifact": {
+      "id": 15322907575,
+      "name": "apple-sdk-validation",
+      "digest": "sha256:3a7131f622be4e3cefdccc1d99dc0e3d15053990bf3f341281a08c93e6fd72f2"
+    },
+    "reports": {
+      "native-crash.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-native-crash.txt",
+        "sha256": "11c1c64edbb1e076088efe2a429faf30e10b9cf9e4c6ce0fe71a844d46e6fa0b"
+      },
+      "native-crash-tests.xml": {
+        "path": "docs/validation/2026-11-29-apple-audio-native-crash-tests.xml",
+        "sha256": "5c826060ffd3775db8232fd7da62d5706f15e6c1b13fef56ac7ac0b5840934f7"
+      }
+    },
+    "diagnosis": "AVAudioPlayerNode asserts that input node time must have a valid sample or host time. Adapter queried before first valid render timestamp. Also observed cold-channel Unavailable in 100 ms deadline test."
+  },
+  "initial_head_sha": "f798edb45bdab15bfff471d57a1ca7cbe219acc2",
+  "local_final": {
+    "head_sha": "5fea0a1cbdde9bfdc689e7978ada60718654371c",
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reports": {
+      "linux-tests.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-linux-tests.txt",
+        "sha256": "4bf71035814f44bb76208ae2935400d3b3307f2d71683e6df86ad9bba2f41178"
+      },
+      "linux-tests.xml": {
+        "path": "docs/validation/2026-11-29-apple-audio-linux-tests.xml",
+        "sha256": "9b662142e74dfaa26afff312353c6865858431bdca7d4b3984ab33b886fd6854"
+      },
+      "format.txt": {
+        "path": "docs/validation/2026-11-29-apple-audio-format.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "timestamp_fix": {
+    "head_sha": "954b94da0fbc90715eb48f3581b976f4d9f59c9a",
+    "linux": {
+      "run_id": 46293588732,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46293588732",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15323073254,
+        "name": "swift-foundation-tests",
+        "digest": "sha256:d17827455464a62e46069249b6c48c7116bb041c0d3feee6b8df48792d5c1ca1"
+      },
+      "counts": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report": {
+        "path": "docs/validation/2026-11-29-apple-audio-github-linux-final-tests.xml",
+        "sha256": "c537204514f4711b7f51ee7172a193b38585d4b49dd89b9429b5c4b008c46e78"
+      }
+    },
+    "ios": {
+      "run_id": 46293588714,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46293588714",
+      "job": "ios-libraries",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15322439129,
+        "name": "ios-library-validation",
+        "digest": "sha256:13a0156c840f36648d5b3b101877fcf904950442cb907a6efa8967e1ac10931c"
+      },
+      "triple": "arm64-apple-ios18.0-simulator",
+      "logs": {
+        "ios-final-network.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-ios-final-network.txt",
+          "sha256": "125b1f392a351606348bd7e47e75c7a2de06eda327441f217d1f5dfffb140e61"
+        },
+        "ios-final-audio.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-ios-final-audio.txt",
+          "sha256": "93cbb59cbaf7daa537bf4ee2b6fb63be87006d5baff4f9b6c1b110ae44e9632b"
+        }
+      },
+      "scope": "JamkitNetwork/JamkitAudio debug library cross-compilation; no app or simulator execution"
+    },
+    "macos": {
+      "run_id": 46293588714,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46293588714",
+      "conclusion": "failure",
+      "counts": {
+        "tests": 123,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "native_audio_counts": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "remaining_failure": "NetworkInteropTests.testUnaryDeadlineAndMessageBounds expected DeadlineExceeded; received Unavailable",
+      "artifact": {
+        "id": 15322854651,
+        "name": "apple-sdk-validation",
+        "digest": "sha256:dc9336c887f711cf46be116ccef8129b41208382fa001d9a1ea6e39a127183e0"
+      },
+      "reports": {
+        "timestamp-fix-tests.xml": {
+          "path": "docs/validation/2026-11-29-apple-audio-timestamp-fix-tests.xml",
+          "sha256": "a311fa85cf0ac768f9d586be71b6ef4e9a5f01b124244a92c0e5703fd4c209b2"
+        },
+        "timestamp-fix-tests.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-timestamp-fix-tests.txt",
+          "sha256": "bf0686cab4a8f4485c37118064002733fdd541ed0af29653227947e7f57510b7"
+        },
+        "timestamp-fix-native-recheck.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-timestamp-fix-native-recheck.txt",
+          "sha256": "1c8ffa7a5ee3586875e736c05fb236f61d9788743e3c18fc23189e443147acad"
+        }
+      }
+    }
+  },
+  "deadline_final_repetitions": {
+    "head_sha": "eb5cad9f6016777938fa595524dad100b0d4826d",
+    "runs": 10,
+    "tests_per_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reports": [
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-1.xml",
+        "sha256": "eb46d52328006c99e5023ef0af3c24060ea665774904cab377ddbea98d96ab3e"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-2.xml",
+        "sha256": "8bdbf39a2f838979c55cb6cf6d3a7f39e7747526d9b49d4ac0a64f04ef83b089"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-3.xml",
+        "sha256": "253b88d69a7a8882b709bd1e936ae1dfbe6d2b924bf46e3091b3636f073b852e"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-4.xml",
+        "sha256": "35404341fce19ed03ca4805fcb87a3471174b9fb3d08aa05bbc575fd7357e356"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-5.xml",
+        "sha256": "43bfb45d7f853d3a391478dff26c73c89b7e2d5726316c709baf4f623e0b0520"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-6.xml",
+        "sha256": "733fe75cdde28dc0305aba40011229a56620f87cace078a650b1d3c6c1953012"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-7.xml",
+        "sha256": "ac5bfa49bd8c296aa387eeb92deb4d066f4e2ef9d896c153145a3a6e4d9388f3"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-8.xml",
+        "sha256": "c8e5c2a129a9275640698827d667ba5213a3519cdbfdb74ee3973d4604f30375"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-9.xml",
+        "sha256": "3221cf091ecf3bce82b5f622f040dc078053af29c2538108c5309afd4ffd7fd0"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-10.xml",
+        "sha256": "2c667b9751eb45777c0dfa165dffd8842742db73dba6ae59b1b63f662c730858"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-final-tests.txt",
+        "sha256": "5489687535835ff356749667e1493830b1e04ae76ca1339f5edff5069e5d983b"
+      }
+    ]
+  },
+  "final": {
+    "source_head_sha": "5fea0a1cbdde9bfdc689e7978ada60718654371c",
+    "linux": {
+      "head_sha": "d4f19a888248684813d483a6c73e420a7968cb3f",
+      "run_id": 46295221717,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46295221717",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15323364885,
+        "name": "swift-foundation-tests",
+        "digest": "sha256:eb3d9344e9c1068244536c578d344e9af2b1f6ec6ef9b8563d0177dc2c84f3d5"
+      },
+      "counts": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "report": {
+        "path": "docs/validation/2026-11-29-apple-audio-linux-ci-tests.xml",
+        "sha256": "a9ae69d345d9cbfb5e89aab04b4af8f536643a8b8062d587682788ef52ebcc43"
+      },
+      "scope": "Portable libraries; AVFAudio code/tests excluded. 5fea0a1 changes only the Apple workflow."
+    },
+    "ios": {
+      "head_sha": "5fea0a1cbdde9bfdc689e7978ada60718654371c",
+      "run_id": 46295256668,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46295256668",
+      "job": "ios-libraries",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15323424515,
+        "name": "ios-library-validation",
+        "digest": "sha256:7834eef2ce7cd7eda88453dfe30edabf868282ad88b7f0606e68bc4153ecf434"
+      },
+      "triple": "arm64-apple-ios18.0-simulator",
+      "logs": {
+        "ios-ci-network.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-ios-ci-network.txt",
+          "sha256": "26863ddd39c96263fad3fe24f40a0feeceffbc4f0a986c63454586f438092c89"
+        },
+        "ios-ci-audio.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-ios-ci-audio.txt",
+          "sha256": "995d3241ad8e4acd78148dc685d358a7bf59147e43625631268a1826fb28f87c"
+        }
+      },
+      "scope": "JamkitNetwork/JamkitAudio debug library cross-compilation; no application build or simulator execution"
+    },
+    "macos": {
+      "head_sha": "5fea0a1cbdde9bfdc689e7978ada60718654371c",
+      "run_id": 46295256668,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46295256668",
+      "job": "macos-libraries",
+      "conclusion": "success",
+      "runner": "macos-15",
+      "host": "Darwin arm64",
+      "xcode": "26.3",
+      "xcode_build": "17C529",
+      "swift": "Apple Swift 6.2.4",
+      "target": "arm64-apple-macosx15.0",
+      "macos_sdk": "26.2",
+      "ios_simulator_sdk_reported": "26.2",
+      "go": "go1.26.0 darwin/arm64",
+      "artifact": {
+        "id": 15323593056,
+        "name": "apple-sdk-validation",
+        "digest": "sha256:e66a608ed787bb14f09e2d1c94a7a888b4233be6004cf915066beb1dcf0c85cf"
+      },
+      "counts": {
+        "tests": 123,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": {
+        "JamkitAudioTests.AVEngineDemoDriverTests": 6,
+        "JamkitAudioTests.AppleDemoAudioProviderTests": 11,
+        "JamkitNetworkTests.AccessTokensTests": 1,
+        "JamkitCoreTests.ClockWindowTests": 11,
+        "JamkitNetworkTests.ConfigurationTests": 5,
+        "JamkitCoreTests.DemoPCMTests": 8,
+        "JamkitNetworkTests.NetworkInteropTests": 9,
+        "JamkitCoreTests.PlaybackTimelineTests": 4,
+        "JamkitCoreTests.ProtocolInteropTests": 4,
+        "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+        "JamkitCoreTests.RoomReplicaTests": 13,
+        "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+        "JamkitNetworkTests.RoomSessionClockTests": 10,
+        "JamkitNetworkTests.RoomSessionGoTests": 2,
+        "JamkitNetworkTests.RoomSessionTests": 16,
+        "JamkitNetworkTests.StandaloneServerTests": 1
+      },
+      "reports": {
+        "macos-ci-tests.xml": {
+          "path": "docs/validation/2026-11-29-apple-audio-macos-ci-tests.xml",
+          "sha256": "47dcc010f94b82a6a0cbdaeb095cdf7254935a1ff7b349f932240a61ca71981e"
+        },
+        "macos-ci-toolchain.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-macos-ci-toolchain.txt",
+          "sha256": "e9177616ebee7fbb7d0ee01bd4e8987a15e0eae324f6b1d38c1d418e6d53f981"
+        },
+        "macos-ci-tests.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-macos-ci-tests.txt",
+          "sha256": "9f9f68e5bbf5d90fd45f6dfa97a50c08042fe1b47e174a7ce79f3254bddd3824"
+        },
+        "macos-ci-release.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-macos-ci-release.txt",
+          "sha256": "798b54e75cb0d92f78b6c803f2f792c67624734dc30b99043de955e368f60065"
+        },
+        "macos-ci-audio-release.txt": {
+          "path": "docs/validation/2026-11-29-apple-audio-macos-ci-audio-release.txt",
+          "sha256": "73e4241b621791574031eba27e22726cb43dde1e31c036aaa6730fe7460a0c07"
+        }
+      },
+      "release_targets": {
+        "JamkitNetwork": "passed",
+        "JamkitAudio": "passed"
+      },
+      "scope": "Native macOS tests including seventeen audio cases and real offline AVAudioEngine; release libraries. No physical output or application/device validation."
+    }
+  },
+  "deadline_warmup_repetitions": {
+    "head_sha": "954b94da0fbc90715eb48f3581b976f4d9f59c9a",
+    "runs": 3,
+    "reports": [
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-1.txt",
+        "sha256": "764d4c3e4a5bb56e49746abcd81a59a83d45ac842986847fb18da8b9f59c6538"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-1.xml",
+        "sha256": "bdc56ed9a617c3e67dda484cddef60b5e89ff679430d6055897529316e7a5d34"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-2.txt",
+        "sha256": "764d4c3e4a5bb56e49746abcd81a59a83d45ac842986847fb18da8b9f59c6538"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-2.xml",
+        "sha256": "691c038a339f10fbd799efcfa3cf2745ba244e6805262c0379720947b64a2407"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-3.txt",
+        "sha256": "1f315e3040d1e1f47767842d066d37c4e8ad4bc46479fabafc25b338d2f2731c"
+      },
+      {
+        "path": "docs/validation/2026-11-29-apple-audio-deadline-repeat-3.xml",
+        "sha256": "b0270e7fd61199da6bc3f6748a854ef824354628e0a0cb39f518f5ffc3ac51a3"
+      }
+    ]
+  }
+}

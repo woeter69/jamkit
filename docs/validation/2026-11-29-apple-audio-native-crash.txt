@@ -1,0 +1,32 @@
+(lldb) target create "/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest"
+Current executable set to '/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest' (arm64).
+(lldb) settings set -- target.run-args  "-XCTest" "JamkitAudioTests.AVEngineDemoDriverTests/testPublicProviderPreparesAndCancelsARealOfflineSchedule" "apple/.build/debug/JamkitPackageTests.xctest"
+(lldb) settings set target.process.stop-on-exec false
+(lldb) run
+Test Suite 'Selected tests' started at 2026-11-29 18:06:27.689.
+Test Suite 'JamkitPackageTests.xctest' started at 2026-11-29 18:06:27.692.
+Test Suite 'AVEngineDemoDriverTests' started at 2026-11-29 18:06:27.692.
+Test Case '-[JamkitAudioTests.AVEngineDemoDriverTests testPublicProviderPreparesAndCancelsARealOfflineSchedule]' started.
+Audio integration: construct
+2026-11-29 18:06:29.034851+0000 xctest[13835:38432] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600001e7be60> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+Audio integration: prepare
+Audio integration: prepared
+Audio integration: schedule
+Audio driver: cancel prior output
+Audio driver: engine start
+Audio driver: engine started
+Audio driver: schedule segment
+Audio driver: segment scheduled
+Audio driver: player play
+Audio driver: player armed
+2026-11-29 18:06:29.497374+0000 xctest[13835:38432] [avae]            AVAEInternal.h:71    required condition is false: [AVAudioPlayerNode.mm:1181:-[AVAudioPlayerNode playerTimeForNodeTime:]: (nodeTime == nil || nodeTime.sampleTimeValid || nodeTime.hostTimeValid)]
+freed pointer was not the last allocationProcess 13835 launched: '/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest' (arm64)
+Process 13835 stopped
+* thread #5, name = 'Task 3', queue = 'com.apple.main-thread', stop reason = signal SIGABRT
+    frame #0: 0x0000000193982388 libsystem_kernel.dylib`__pthread_kill + 8
+libsystem_kernel.dylib`__pthread_kill:
+->  0x193982388 <+8>:  b.lo   0x1939823a8               ; <+40>
+    0x19398238c <+12>: pacibsp 
+    0x193982390 <+16>: stp    x29, x30, [sp, #-0x10]!
+    0x193982394 <+20>: mov    x29, sp
+Target 0: (xctest) stopped.

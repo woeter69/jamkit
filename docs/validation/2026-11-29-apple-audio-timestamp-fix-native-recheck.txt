@@ -1,0 +1,19 @@
+(lldb) target create "/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest"
+Current executable set to '/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest' (arm64).
+(lldb) settings set -- target.run-args  "-XCTest" "JamkitAudioTests.AVEngineDemoDriverTests/testPublicProviderPreparesAndCancelsARealOfflineSchedule" "apple/.build/debug/JamkitPackageTests.xctest"
+(lldb) settings set target.process.stop-on-exec false
+(lldb) run
+Test Suite 'Selected tests' started at 2026-11-29 18:15:33.989.
+Test Suite 'JamkitPackageTests.xctest' started at 2026-11-29 18:15:33.990.
+Test Suite 'AVEngineDemoDriverTests' started at 2026-11-29 18:15:33.990.
+Test Case '-[JamkitAudioTests.AVEngineDemoDriverTests testPublicProviderPreparesAndCancelsARealOfflineSchedule]' started.
+2026-11-29 18:15:34.738964+0000 xctest[12352:33920] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000209c440> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+Test Case '-[JamkitAudioTests.AVEngineDemoDriverTests testPublicProviderPreparesAndCancelsARealOfflineSchedule]' passed (1.117 seconds).
+Test Suite 'AVEngineDemoDriverTests' passed at 2026-11-29 18:15:35.107.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.117 (1.117) seconds
+Test Suite 'JamkitPackageTests.xctest' passed at 2026-11-29 18:15:35.107.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.117 (1.117) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 18:15:35.107.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.117 (1.118) seconds
+Process 12352 launched: '/Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xctest' (arm64)
+Process 12352 exited with status = 0 (0x00000000)
