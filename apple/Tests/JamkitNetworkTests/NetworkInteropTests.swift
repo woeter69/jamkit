@@ -255,7 +255,23 @@ final class NetworkInteropTests: XCTestCase, @unchecked Sendable {
             }
             XCTAssertTrue(warmed, "Fixture connection did not become ready")
             guard warmed else { return }
-            await self.expect(.deadlineExceeded) { _ = try await client.getIdentity() }
+            let started = ContinuousClock.now
+            do {
+                _ = try await client.getIdentity()
+                XCTFail("Delayed identity escaped its RPC deadline")
+            } catch let error as RPCError {
+                let elapsed = started.duration(to: .now)
+                XCTAssertGreaterThanOrEqual(elapsed, .milliseconds(90))
+                XCTAssertLessThan(elapsed, .seconds(3))
+                // The pinned NIO transport maps an HTTP/2 CANCEL reset to
+                // Unavailable. The server's grpc-timeout and the client's local
+                // deadline can race. Accept only that specific reset after the
+                // timeout budget; other Unavailable errors must still fail.
+                let canceledReset =
+                    error.code == .unavailable
+                    && error.message.contains("RST_STREAM") && error.message.contains("CANCEL")
+                XCTAssertTrue(error.code == .deadlineExceeded || canceledReset, "Unexpected deadline error: \(error)")
+            }
             var create = Appljamkit_V1_CreateRoomRequest()
             create.name = String(repeating: "x", count: 70_000)
             let request = create
