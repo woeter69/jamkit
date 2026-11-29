@@ -1,5 +1,8 @@
 import Foundation
-import FoundationXML
+
+#if canImport(FoundationXML)
+    import FoundationXML
+#endif
 
 // SwiftPM can return success after a parallel XCTest process aborts. Validate
 // the retained report independently, including an explicit minimum case count.
