@@ -285,6 +285,25 @@
                     metadata: .init(id: "demo:offline", title: "Offline", artist: "Jamkit", durationMillis: 1000),
                     notes: [440]))
         }
+        func testPublicProviderPreparesAndCancelsARealOfflineSchedule() async throws {
+            let clock = AudioTestClock()
+            let driver = try AVEngineDemoDriver(nowNanos: { clock.now() }, offline: true)
+            let provider = AppleDemoAudioProvider(driver: driver, nowNanos: { clock.now() })
+            addTeardownBlock { await provider.close() }
+            try await provider.prepare("demo:copper-lines")
+            let file = try XCTUnwrap(driver.temporaryFile)
+            XCTAssertEqual(provider.state.status, .ready)
+            XCTAssertFalse(driver.engineIsRunning)
+            try provider.playAt(elapsedNanos: clock.now() + 100_000_000, positionMillis: 0)
+            XCTAssertEqual(provider.state.status, .ready)
+            XCTAssertNil(provider.lastFailure)
+            provider.pause()
+            for _ in 0..<4 {
+                XCTAssertLessThanOrEqual(try driver.renderOffline(frames: 4096).map { abs($0) }.max()!, 0.000_001)
+            }
+            await provider.close()
+            XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        }
         func testRealOfflineEngineRendersBoundedOriginalPCMAndCleansItsPrivateFile() throws {
             let driver = try AVEngineDemoDriver(nowNanos: { 1_000_000_000 }, offline: true)
             defer { driver.close() }

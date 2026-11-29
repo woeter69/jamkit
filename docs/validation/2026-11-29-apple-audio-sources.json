@@ -13,7 +13,7 @@
   },
   {
     "path": "apple/Sources/JamkitAudio/AppleDemoAudioProvider.swift",
-    "sha256": "dcaae9e46af9809c8979f3f8a12eb589acbd4d64764a2c2f3c53e1e817df4733"
+    "sha256": "7f8d9b0f43cbfb3b65e5b68f75cfed2d103ccb8dd2929457509148a026be9176"
   },
   {
     "path": "apple/Sources/JamkitCore/DemoPCM.swift",
@@ -25,6 +25,6 @@
   },
   {
     "path": "apple/Tests/JamkitAudioTests/AppleDemoAudioProviderTests.swift",
-    "sha256": "70d37cfbff3cb01535a89273df32f19ca525f908447d6ae77080ac8d3a7afcda"
+    "sha256": "cd8539f89b6464bea287e1cef1659c481addf5cb1a59738d968e322c61061bb2"
   }
 ]

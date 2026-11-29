@@ -207,10 +207,10 @@
                     driver.stop()
                     return
                 }
-                guard observation.running else { throw AppleDemoAudioError.engine }
                 snapshot.status = .ready
                 snapshot.observedElapsedNanos = nil
                 guard instant >= deadline else { return }
+                guard observation.running else { throw AppleDemoAudioError.engine }
                 guard let frame = observation.frame else {
                     guard instant - deadline < 500_000_000 else { throw AppleDemoAudioError.timing }
                     return
