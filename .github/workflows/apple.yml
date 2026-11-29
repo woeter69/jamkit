@@ -1,0 +1,60 @@
+name: Apple SDK libraries
+
+on:
+  push:
+    paths:
+      - 'apple/**'
+      - 'backend/**'
+      - 'protocol/**'
+      - 'scripts/test-swift.sh'
+      - '.github/workflows/apple.yml'
+  pull_request:
+    paths:
+      - 'apple/**'
+      - 'backend/**'
+      - 'protocol/**'
+      - 'scripts/test-swift.sh'
+      - '.github/workflows/apple.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  macos-libraries:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      CGO_ENABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Record Apple toolchain
+        run: |
+          {
+            uname -sm
+            xcodebuild -version
+            xcrun swift --version
+            xcrun --sdk macosx --show-sdk-version
+            xcrun --sdk iphonesimulator --show-sdk-version
+            go version
+          } | tee "$RUNNER_TEMP/jamkit-apple-toolchain.txt"
+      - name: Test native Go fixtures
+        working-directory: backend
+        run: go test -race -count=1 ./internal/transport/testdata/swiftfixture ./internal/transport/testdata/androidfixture
+      - name: Test Swift libraries with the macOS SDK
+        run: ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-tests.txt"
+      - name: Build release library with the macOS SDK
+        run: swift build --package-path apple --configuration release --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-release.txt"
+      - name: Retain SDK validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-sdk-validation
+          if-no-files-found: ignore
+          path: |
+            apple/.build/swift-tests-macos*.xml
+            ${{ runner.temp }}/jamkit-apple-*.txt
