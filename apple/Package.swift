@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "JamkitProtocol", targets: ["JamkitProtocol"]),
         .library(name: "JamkitCore", targets: ["JamkitCore"]),
         .library(name: "JamkitNetwork", targets: ["JamkitNetwork"]),
+        .library(name: "JamkitAudio", targets: ["JamkitAudio"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-protobuf.git", exact: "1.41.0"),
@@ -18,6 +19,8 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-nio-ssl.git", exact: "2.37.8"),
     ],
     targets: [
+        .target(name: "JamkitAudio", dependencies: ["JamkitCore"]),
+        .testTarget(name: "JamkitAudioTests", dependencies: ["JamkitAudio", "JamkitCore"]),
         .target(
             name: "JamkitProtocol",
             dependencies: [

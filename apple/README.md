@@ -1,12 +1,13 @@
 # Swift client foundation
 
-This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has three libraries:
+This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has four libraries:
 
 - `JamkitProtocol`: SwiftProtobuf messages and gRPC Swift 2 client declarations for the root schemas, plus the shared 64 KiB message bound.
 - `JamkitNetwork`: a scoped TLS 1.3 POSIX transport, per-call memory credentials, bounded protobuf codecs and typed room/library RPC wrappers, plus an actor-owned room session with bounded retry, command outcomes, managed clock sampling and a demo playback controller.
 - `JamkitCore`: a value-type room replica with transactional validation, explicit recovery completion, unsigned sequence/version checks, clock/session fencing, playback bounds, generation handling, command stamping, a bounded event decoder, a bounded elapsed-clock estimator, an injectable elapsed clock, playback timeline math and a main-actor audio-provider contract.
+- `JamkitAudio`: an Apple-only original demo-audio provider using AVAudioEngine, with portable PCM generation in core. See the [audio stage record](../docs/validation/2026-11-29-apple-audio.md) for completed SDK/render checks.
 
-The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. There is no SwiftUI application target, native audio provider, native Apple networking adapter, Keychain adapter or MusicKit implementation yet.
+The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. There is no SwiftUI application target, native Apple networking adapter, Keychain adapter or MusicKit implementation yet. Native demo audio still needs application/lifecycle integration and device validation.
 
 ## Generate and test
 
@@ -62,3 +63,5 @@ Raw clock probes through `sendSignal` are refused while managed sampling is enab
 Only resolved `demo` tracks with matching known durations (or legacy duration zero) and seeking/deadline capabilities are supported. Cancellation-cooperative preparation precedes readiness. The controller requires five fresh samples and aged uncertainty at most 50 ms by default, converts future deadlines, catches up late snapshots with resumed positions, stops output on recovery/clock loss, and consumes timestamped drift advice. Software polling and provider deadlines are best effort.
 
 Call `setForeground`, `networkChanged` or `resume` from a future native lifecycle/route adapter. These pause output before awaiting resampling and fence old clock revisions. No native callbacks or audio adapter are installed by this library. A provider must never start during preparation and must synchronously cancel armed output on `pause()`. Preparation timeouts depend on cancellation cooperation. See [ADR 0030](../docs/adr/0030-swift-demo-playback-binding.md) and the [binding validation record](../docs/validation/2026-11-29-swift-playback.md).
+
+`AppleDemoAudioProvider(nowNanos:)` uses the same three original tracks as Android. Share the retained elapsed clock with the session/controller; preparation creates one bounded private temporary CAF file and never starts output. Pause unschedules starts; await provider `close()` after its controller has joined. Render observations are software positions, not audible/DAC measurements. Live device output and system lifecycle/route handling remain unverified. [ADR 0031](../docs/adr/0031-apple-demo-audio-provider.md) records bounds, ownership and validation requirements.

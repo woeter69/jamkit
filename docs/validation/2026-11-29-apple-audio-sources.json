@@ -1,0 +1,30 @@
+[
+  {
+    "path": "apple/Package.swift",
+    "sha256": "32395a63708cfd8351b77eb3c53a556d25bfb09edbdbeacf40d00dfb1601adc5"
+  },
+  {
+    "path": "apple/Package.resolved",
+    "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/Sources/JamkitAudio/AVEngineDemoDriver.swift",
+    "sha256": "b731821dbc9749c4a6737398fd825fe85261a11d9f9458de742633744f8d9a57"
+  },
+  {
+    "path": "apple/Sources/JamkitAudio/AppleDemoAudioProvider.swift",
+    "sha256": "dcaae9e46af9809c8979f3f8a12eb589acbd4d64764a2c2f3c53e1e817df4733"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/DemoPCM.swift",
+    "sha256": "712bd566559c1f8dd8c05101b3c2dabced0c45ce9d682a7617cf28fe8aed6fb6"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/DemoPCMTests.swift",
+    "sha256": "ca877cb1ef85536dca7064813a7d4492506ed33a46df3fe500ba4a809881091f"
+  },
+  {
+    "path": "apple/Tests/JamkitAudioTests/AppleDemoAudioProviderTests.swift",
+    "sha256": "36374f64eb65015248f2c25781f1fcfcc5e43249da8c566086982ebcc6e8b6aa"
+  }
+]

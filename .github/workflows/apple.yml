@@ -51,6 +51,8 @@ jobs:
           test -s "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml"
       - name: Build release library with the macOS SDK
         run: swift build --package-path apple --configuration release --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-release.txt"
+      - name: Build release audio library with the macOS SDK
+        run: swift build --package-path apple --configuration release --target JamkitAudio --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-audio-release.txt"
       - name: Retain SDK validation reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,3 +63,25 @@ jobs:
           path: |
             apple/.build/swift-tests-macos*.xml
             ${{ runner.temp }}/jamkit-apple-*.txt
+  ios-libraries:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cross-compile libraries for the iOS simulator SDK
+        run: |
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          xcodebuild -version
+          xcrun swift --version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          swift build --package-path apple --scratch-path "$GITHUB_WORKSPACE/.tooling/swift-ios-build" --sdk "$sdk" --triple arm64-apple-ios18.0-simulator --target JamkitNetwork --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-network.txt"
+          swift build --package-path apple --scratch-path "$GITHUB_WORKSPACE/.tooling/swift-ios-build" --sdk "$sdk" --triple arm64-apple-ios18.0-simulator --target JamkitAudio --jobs 2 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-audio.txt"
+      - name: Retain iOS library build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-library-validation
+          if-no-files-found: error
+          path: ${{ runner.temp }}/jamkit-ios-*.txt
