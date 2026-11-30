@@ -52,12 +52,14 @@ import XCTest
 final class LocalDemoPlayerTests: XCTestCase {
     private var resources: [LocalTestResource] = []
     private func make(delay: Duration = .zero) -> LocalDemoPlayer {
-        let player = LocalDemoPlayer(nowNanos: { 1_000_000_000 }) { [self] emit in
-            let resource = LocalTestResource(emit)
-            resource.audio.delay = delay
-            resources.append(resource)
-            return resource
-        }
+        let player = LocalDemoPlayer(
+            nowNanos: { 1_000_000_000 },
+            makeResource: { [self] emit in
+                let resource = LocalTestResource(emit)
+                resource.audio.delay = delay
+                resources.append(resource)
+                return resource
+            })
         addTeardownBlock { await player.close() }
         return player
     }
@@ -197,9 +199,11 @@ final class LocalDemoPlayerTests: XCTestCase {
     }
     func testSavedDemosIgnoreUnknownIDsAndPersistOnlyCatalogSelections() {
         var saved: [String] = []
-        let player = LocalDemoPlayer(nowNanos: { 0 }, savedIDs: ["unknown", "demo:blue-hour"], save: { saved = $0 }) {
-            _ in fatalError("No audio at launch")
-        }
+        let player = LocalDemoPlayer(
+            nowNanos: { 0 }, savedIDs: ["unknown", "demo:blue-hour"], save: { saved = $0 },
+            makeResource: {
+                _ in fatalError("No audio at launch")
+            })
         XCTAssertEqual(player.savedIDs, ["demo:blue-hour"])
         player.toggleSaved("unknown")
         XCTAssertTrue(saved.isEmpty)

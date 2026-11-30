@@ -1,0 +1,58 @@
+[
+  {
+    "path": "apple/Package.swift",
+    "sha256": "53aa18f351c695c90df2e34f1769398aa0d82d095fd19808b837c777d28811d1"
+  },
+  {
+    "path": "apple/Package.resolved",
+    "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/AudioProvider.swift",
+    "sha256": "ba317d13b4d6cd32e292f4710d15a9e858e05b615d7c82634141584b1b40a0e3"
+  },
+  {
+    "path": "apple/Sources/JamkitCore/LocalDemoPlayer.swift",
+    "sha256": "fcfa7cbd2cd1a49ea4d41143224222cc420fc0f315b0c4db87ebb8b386446011"
+  },
+  {
+    "path": "apple/Sources/JamkitApple/AppleLocalAudioResource.swift",
+    "sha256": "47daf24e5e00f31a906573035dc0c438282886007b5e35118cf90f4246df944e"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/JamkitRootView.swift",
+    "sha256": "30579beb150ad007c9f7e3dfc817e56638873b08469a692a844bc31d4d579ee5"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/UITestPlayer.swift",
+    "sha256": "c34377e25953442b2ba6701b04b7c545b882ee6a29f6fcc368d4dcebccb6484c"
+  },
+  {
+    "path": "apple/Apps/JamkitApp.swift",
+    "sha256": "f17a42128bcefd94232b68754b185602c89e594866efcde5e68668ee563b138b"
+  },
+  {
+    "path": "apple/Apps/Jamkit.xcodeproj/project.pbxproj",
+    "sha256": "9b15fdf3681c71926a49879c8da40bb1c5656666011da7eda0d7cc2ab0ff4eac"
+  },
+  {
+    "path": "apple/Apps/UITests/JamkitUITests.swift",
+    "sha256": "47d78bb2ce4e57b0877510b868e9d7a536f292fdd329c810d98f7de9972b99d8"
+  },
+  {
+    "path": "apple/Tests/JamkitCoreTests/LocalDemoPlayerTests.swift",
+    "sha256": "1a740615a3bf29fa2263c784bfa91b2b835444bac00ae0fe1263e36c9f584660"
+  },
+  {
+    "path": ".github/workflows/apple.yml",
+    "sha256": "4172a70b7363c90e075dc11d70bc39fa5bb815ef1514c3ea410efd81e0436d06"
+  },
+  {
+    "path": ".github/workflows/apple-app.yml",
+    "sha256": "9b3455dba5e71495097a2265fd7c962eae0a67ded9bf3012125c39b65a0a99bd"
+  },
+  {
+    "path": ".github/workflows/swift.yml",
+    "sha256": "5de1cf1b05e051ad52b32cc1df016968612ac5dbf067bf72e48e05b8bade840c"
+  }
+]

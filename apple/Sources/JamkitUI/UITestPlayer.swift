@@ -5,10 +5,12 @@
     @MainActor public enum JamkitUITestPlayer {
         public static func make(resetOnFirstPlay: Bool = false) -> LocalDemoPlayer {
             var count = 0
-            return LocalDemoPlayer(nowNanos: { 1_000_000_000 }) { event in
-                count += 1
-                return SilentUIResource(reset: resetOnFirstPlay && count == 1, event: event)
-            }
+            return LocalDemoPlayer(
+                nowNanos: { 1_000_000_000 },
+                makeResource: { event in
+                    count += 1
+                    return SilentUIResource(reset: resetOnFirstPlay && count == 1, event: event)
+                })
         }
     }
     @MainActor private final class SilentUIResource: LocalAudioResource, AudioProvider {

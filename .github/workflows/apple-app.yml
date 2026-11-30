@@ -16,6 +16,9 @@ jobs:
   native-app:
     runs-on: macos-15
     timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
