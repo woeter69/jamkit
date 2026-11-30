@@ -1,0 +1,9 @@
+# SwiftUI local application stage — 2026-11-30
+
+The source now includes the observable local player owner, native resource reopening, SwiftUI navigation/player/search/library, a debug-only silent UI harness, and shared Xcode application schemes for iOS and macOS. [ADR 0033](../adr/0033-swiftui-local-application.md) defines the stage and remaining product scope.
+
+Local portable verification: **127 XCTest cases passed**, zero failures/errors/skips. Eleven local-player tests cover silent launch, explicit playback, serialized replacement, cancellation, seeking, reset/reopening, stale callbacks, native cleanup joining, repeat/selection, bounded saved IDs, retry position and run cancellation. [Log](2026-11-30-swiftui-app-linux-tests.txt), [XML](2026-11-30-swiftui-app-linux-tests.xml) and [strict format output](2026-11-30-swiftui-app-format.txt) retain that evidence. Apple-only UI/resource code is excluded from Linux; this pass does not prove application compilation or appearance.
+
+**Apple library/application builds, simulator tests and visual review are pending.** The application workflow inspects installed runtimes, builds the actual macOS and iOS applications, renders macOS light/dark/enlarged text, and requests iPhone/iPad UI tests and attachments. Its UI harness is explicitly silent software; passing it would not establish audible output or room synchronization. Capture availability, actual test counts and findings must be inspected before claiming UI sign-off.
+
+The [input hash manifest](2026-11-30-swiftui-app-sources.json) identifies the current implementation. The existing [native environment stage](2026-11-30-apple-environment.md) remains the verified SDK baseline. There is no production sign-in, native room UI, background media integration, device audio measurement or MusicKit capability claim from this stage.

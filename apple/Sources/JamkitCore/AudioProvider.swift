@@ -42,3 +42,10 @@ public protocol AudioProvider: AnyObject, Sendable {
     func pause()
     func seek(positionMillis: Int64) throws
 }
+
+/// Local application ownership includes native subscriptions and async cleanup.
+@MainActor
+public protocol LocalAudioResource: AnyObject, Sendable {
+    var provider: any AudioProvider { get }
+    func close() async
+}

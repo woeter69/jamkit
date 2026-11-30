@@ -34,3 +34,4 @@ Each ADR records context, decision, consequences, and status. Accepted initial d
 - [0030: Swift demo playback binding](0030-swift-demo-playback-binding.md)
 - [0031: Original PCM and Apple demo-audio provider](0031-apple-demo-audio-provider.md)
 - [0032: Native Apple playback environment](0032-apple-playback-environment.md)
+- [0033: SwiftUI local application and audio ownership](0033-swiftui-local-application.md)
