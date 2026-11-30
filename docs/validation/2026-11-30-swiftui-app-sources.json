@@ -1,7 +1,7 @@
 [
   {
     "path": ".github/workflows/apple-app.yml",
-    "sha256": "993067a6dc0297ba06a074466575d50d449310631c8b25b87d8bb95619f6cc54"
+    "sha256": "a1631cb1b33a637c21efc27f77ad1b3ec1883b74850b27b2ebeaacd521571329"
   },
   {
     "path": ".github/workflows/apple-macos-app.yml",
@@ -97,11 +97,11 @@
   },
   {
     "path": "apple/Apps/JamkitApp.swift",
-    "sha256": "b1b5795efd4731d593448c4db73be106ce61b1d5438528cbdd494eeac11b8717"
+    "sha256": "f7eb2830bc4b31e82b91c63183307c27680d3598e67437d0a85c0eebbff86614"
   },
   {
     "path": "apple/Apps/UITests/JamkitUITests.swift",
-    "sha256": "7ea824e446c62630d79e72c7240787782cc549353c4ba54ce29befa1e4b89ef3"
+    "sha256": "76298e5e2e17f4115141257b7dfa14e4d8374ae8f6569133cebc04c6fbc40bb4"
   },
   {
     "path": "apple/Package.resolved",

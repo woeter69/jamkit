@@ -1,107 +1,145 @@
 import Foundation
+import JamkitCore
 import JamkitUI
 import SwiftUI
 
+@MainActor private func makeApplicationPlayer() -> LocalDemoPlayer {
+    #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-testing") {
+            return JamkitUITestPlayer.make(
+                resetOnFirstPlay: ProcessInfo.processInfo.arguments.contains("--reset-audio"))
+        }
+    #endif
+    return JamkitPlayerFactory.native()
+}
+
 #if os(macOS)
     import AppKit
-    import Combine
 
-    @MainActor private final class JamkitMacDelegate: NSObject, NSApplicationDelegate, ObservableObject {
-        @Published private(set) var didLaunch = false
-        func applicationDidFinishLaunching(_ notification: Notification) {
-            #if DEBUG
-                trace("finished launch before activation")
-            #endif
+    @main
+    @MainActor final class JamkitApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
+        private let player = makeApplicationPlayer()
+        private var window: NSWindow?
+        private var quitting = false
+
+        static func main() {
             let app = NSApplication.shared
+            let delegate = JamkitApp()
+            app.delegate = delegate
             _ = app.setActivationPolicy(.regular)
-            app.activate(ignoringOtherApps: true)
-            didLaunch = true
+            withExtendedLifetime(delegate) { app.run() }
+        }
+        func applicationDidFinishLaunching(_ notification: Notification) {
+            installMenu()
+            let controller = NSHostingController(
+                rootView: JamkitApplicationView(player: player).frame(minWidth: 700, minHeight: 560))
+            controller.title = "Jamkit"
+            let window = NSWindow(contentViewController: controller)
+            window.identifier = NSUserInterfaceItemIdentifier("main")
+            window.contentMinSize = NSSize(width: 700, height: 560)
+            window.setContentSize(NSSize(width: 940, height: 760))
+            window.center()
+            window.setFrameAutosaveName("JamkitMainWindow")
+            window.delegate = self
+            self.window = window
+            showMainWindow()
             #if DEBUG
-                trace("requested foreground activation")
+                if ProcessInfo.processInfo.arguments.contains("--render") {
+                    FileHandle.standardError.write(Data("Jamkit render: created main AppKit window\n".utf8))
+                }
             #endif
         }
-        func applicationDidBecomeActive(_ notification: Notification) {
-            #if DEBUG
-                trace("became active")
-            #endif
+        func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+            showMainWindow()
+            return false
         }
-        #if DEBUG
-            private func trace(_ stage: String) {
-                guard ProcessInfo.processInfo.arguments.contains("--render") else { return }
-                let app = NSApplication.shared
-                let visible = app.windows.filter(\.isVisible).count
-                let message =
-                    "Jamkit render: \(stage); policy \(app.activationPolicy().rawValue); windows \(app.windows.count); visible \(visible)\n"
-                FileHandle.standardError.write(Data(message.utf8))
+        func windowWillClose(_ notification: Notification) { player.pause() }
+        func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+            guard !quitting else { return .terminateLater }
+            quitting = true
+            player.pause()
+            Task {
+                await player.close()
+                sender.reply(toApplicationShouldTerminate: true)
             }
-        #endif
+            return .terminateLater
+        }
+        @objc private func showMainWindow() {
+            window?.deminiaturize(nil)
+            window?.makeKeyAndOrderFront(nil)
+            NSApplication.shared.activate(ignoringOtherApps: true)
+        }
+        private func installMenu() {
+            let menu = NSMenu()
+            func submenu(_ title: String) -> NSMenu {
+                let item = NSMenuItem()
+                item.title = title
+                let child = NSMenu(title: title)
+                item.submenu = child
+                menu.addItem(item)
+                return child
+            }
+            let app = submenu("Jamkit")
+            app.addItem(
+                withTitle: "About Jamkit", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
+                keyEquivalent: "")
+            app.addItem(.separator())
+            app.addItem(withTitle: "Hide Jamkit", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+            let hideOthers = app.addItem(
+                withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h"
+            )
+            hideOthers.keyEquivalentModifierMask = [.command, .option]
+            app.addItem(
+                withTitle: "Show All", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
+            app.addItem(.separator())
+            app.addItem(withTitle: "Quit Jamkit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            let edit = submenu("Edit")
+            for (title, action, key) in [
+                ("Undo", "undo:", "z"), ("Redo", "redo:", "Z"), ("Cut", "cut:", "x"), ("Copy", "copy:", "c"),
+                ("Paste", "paste:", "v"), ("Select All", "selectAll:", "a"),
+            ] {
+                edit.addItem(withTitle: title, action: NSSelectorFromString(action), keyEquivalent: key)
+            }
+            let windows = submenu("Window")
+            let show = windows.addItem(withTitle: "Show Jamkit", action: #selector(showMainWindow), keyEquivalent: "0")
+            show.target = self
+            windows.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+            windows.addItem(
+                withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+            windows.addItem(withTitle: "Zoom", action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
+            NSApplication.shared.windowsMenu = windows
+            NSApplication.shared.mainMenu = menu
+        }
+    }
+#else
+    @main
+    struct JamkitApp: App {
+        @State private var player = makeApplicationPlayer()
+        var body: some Scene {
+            WindowGroup { JamkitApplicationView(player: player) }
+        }
     }
 #endif
 
-@main
-struct JamkitApp: App {
-    #if os(macOS)
-        @NSApplicationDelegateAdaptor(JamkitMacDelegate.self) private var appDelegate
-        @Environment(\.openWindow) private var openWindow
-    #endif
-    init() {
-        #if DEBUG && os(macOS)
-            if ProcessInfo.processInfo.arguments.contains("--render") {
-                FileHandle.standardError.write(Data("Jamkit render: application initialized\n".utf8))
-            }
-        #endif
-    }
-    var body: some Scene {
-        #if DEBUG && os(macOS)
-            let _ = traceConstruction("constructing scenes")
-        #endif
-        #if os(macOS)
-            Window("Jamkit", id: "main") { root.frame(minWidth: 700, minHeight: 560) }
-                .defaultSize(width: 940, height: 760)
-                .defaultLaunchBehavior(.presented)
-                .onChange(of: appDelegate.didLaunch, initial: true) {
-                    if appDelegate.didLaunch {
-                        #if DEBUG
-                            traceConstruction("requesting main window")
-                        #endif
-                        openWindow(id: "main")
-                    }
-                }
-        #else
-            WindowGroup { root }
-        #endif
-    }
-    #if DEBUG && os(macOS)
-        private func traceConstruction(_ stage: String) {
-            if ProcessInfo.processInfo.arguments.contains("--render") {
-                FileHandle.standardError.write(Data("Jamkit render: \(stage)\n".utf8))
-            }
-        }
-    #endif
-    @ViewBuilder private var root: some View {
-        #if DEBUG && os(macOS)
-            let _ = traceConstruction("constructing root view")
-        #endif
-        #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--ui-testing") {
-                JamkitRootView(
-                    player: JamkitUITestPlayer.make(
-                        resetOnFirstPlay: ProcessInfo.processInfo.arguments.contains("--reset-audio"))
-                )
+@MainActor private struct JamkitApplicationView: View {
+    let player: LocalDemoPlayer
+    var body: some View {
+        JamkitRootView(player: player)
+            #if DEBUG
                 .preferredColorScheme(
-                    ProcessInfo.processInfo.arguments.contains("--render")
+                    ProcessInfo.processInfo.arguments.contains("--ui-testing")
+                        && ProcessInfo.processInfo.arguments.contains("--render")
                         ? (ProcessInfo.processInfo.arguments.contains("--dark") ? .dark : .light) : nil
                 )
                 .transformEnvironment(\.dynamicTypeSize) { value in
-                    if ProcessInfo.processInfo.arguments.contains("--large-text") { value = .accessibility3 }
+                    if ProcessInfo.processInfo.arguments.contains("--ui-testing")
+                        && ProcessInfo.processInfo.arguments.contains("--large-text")
+                    {
+                        value = .accessibility3
+                    }
                 }
                 .task { await renderIfRequested() }
-            } else {
-                JamkitRootView()
-            }
-        #else
-            JamkitRootView()
-        #endif
+            #endif
     }
     #if DEBUG
         @MainActor private func renderIfRequested() async {

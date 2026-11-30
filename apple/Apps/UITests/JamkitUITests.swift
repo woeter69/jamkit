@@ -80,6 +80,11 @@ final class JamkitUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Play Copper lines"].waitForExistence(timeout: 5))
         selectDestination("Search", in: app)
         let search = app.searchFields.firstMatch
+        if !search.waitForExistence(timeout: 2) {
+            let searchButton = app.navigationBars["Search"].buttons["Search"]
+            XCTAssertTrue(searchButton.waitForExistence(timeout: 5))
+            searchButton.tap()
+        }
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("not-a-demo")

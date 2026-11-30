@@ -15,7 +15,7 @@ concurrency:
 jobs:
   ios-app:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash
@@ -31,6 +31,7 @@ jobs:
           xcrun xcresulttool help export attachments
           xcrun simctl help bootstatus
       - name: Build iOS application and UI runner
+        timeout-minutes: 20
         id: ios-build
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-app-build.txt"
@@ -62,9 +63,12 @@ jobs:
               output.write('JAMKIT_IPHONE_LATEST='+runtimes[newest][0]['udid']+'\n')
           PY
       - name: Run iPhone interaction tests
+        timeout-minutes: 15
         id: iphone-tests
         if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPHONE" -b
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-tests.txt"
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-iphone.xcresult" > "$RUNNER_TEMP/jamkit-iphone-summary.json"
           python3 - <<'PY'
@@ -73,6 +77,7 @@ jobs:
           assert r['passedTests'] >= 3 and r['failedTests']==0 and r['skippedTests']==0,r
           PY
       - name: Run dark enlarged iPhone interaction tests
+        timeout-minutes: 15
         if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
           xcrun simctl bootstatus "$JAMKIT_IPHONE" -b
@@ -80,12 +85,18 @@ jobs:
           xcrun simctl ui "$JAMKIT_IPHONE" content_size accessibility-extra-extra-large
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
       - name: Run iPad interaction tests
+        timeout-minutes: 15
         if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPAD" -b
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
       - name: Run interaction tests on the newest installed iOS runtime
+        timeout-minutes: 15
         if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPHONE_LATEST" -b
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE_LATEST" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-latest.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-latest-tests.txt"
       - name: Export simulator screenshots
         if: always()
