@@ -1,0 +1,8 @@
+Darwin arm64
+Xcode 26.3
+Build version 17C529
+Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+Target: arm64-apple-macosx15.0
+26.2
+26.2
+go version go1.26.0 darwin/arm64

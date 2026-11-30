@@ -1,0 +1,9 @@
+[0/1] Planning build
+Building for debugging...
+[0/1] Write sources
+[1/2] Write swift-version-1977FEB4D2752686.txt
+[3/5] Compiling JamkitAudio AVEngineDemoDriver.swift
+[4/5] Compiling JamkitAudio AppleAudioEnvironmentMonitor.swift
+[5/5] Emitting module JamkitAudio
+[6/6] Compiling JamkitAudio AppleDemoAudioProvider.swift
+Build of target: 'JamkitAudio' complete! (11.02s)

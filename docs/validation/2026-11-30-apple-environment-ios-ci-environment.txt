@@ -1,0 +1,7 @@
+Building for debugging...
+[0/1] Write sources
+[1/2] Write swift-version-1977FEB4D2752686.txt
+[3/4] Compiling JamkitApple AppleRoomPlaybackEnvironment.swift
+[4/4] Emitting module JamkitApple
+[5/5] Compiling JamkitApple NetworkPathHints.swift
+Build of target: 'JamkitApple' complete! (4.96s)

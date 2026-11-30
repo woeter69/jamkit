@@ -42,5 +42,140 @@
       "digest": "sha256:a5842855c01ac8034b3521eab9f07bd4a7fe70124d12c2cd17f4e7d8dca64357"
     },
     "scope": "Passed before the explicit post-reset resume/unscoped AVAudioSession observer correction."
+  },
+  "final": {
+    "head_sha": "b2f8fb84b500c4c98fea862ad3b148238f34b8e9",
+    "linux": {
+      "run_id": 46350676415,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46350676415",
+      "conclusion": "success",
+      "counts": {
+        "tests": 116,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifact": {
+        "id": 15346600592,
+        "name": "swift-foundation-tests",
+        "digest": "sha256:a1641f7ed4c5b2e9da3d282bf56d04c8dcb8e51ee266d5505a9d0575cf7457df"
+      },
+      "report": {
+        "path": "docs/validation/2026-11-30-apple-environment-linux-ci-tests.xml",
+        "sha256": "44f0ee324ea8412f09618e13f04f7b3b7f33e446fc794aa6748a308aca4ead1e"
+      },
+      "scope": "Portable libraries; Apple code/tests excluded"
+    },
+    "ios": {
+      "run_id": 46350676433,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46350676433",
+      "job": "ios-libraries",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15345629728,
+        "name": "ios-library-validation",
+        "digest": "sha256:8ed0b8ebf6327e7ab56546f67eba9b6ae3b2ee35be55bd0002d3923c39f2f6ca"
+      },
+      "triple": "arm64-apple-ios18.0-simulator",
+      "targets": [
+        "JamkitNetwork",
+        "JamkitAudio",
+        "JamkitApple"
+      ],
+      "logs": {
+        "ios-ci-network.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-ios-ci-network.txt",
+          "sha256": "e60927749628b8f168e1b35f79ea7468c66fd2c15cce9cf1d3a3897a4b8f83be"
+        },
+        "ios-ci-audio.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-ios-ci-audio.txt",
+          "sha256": "c8b43a1a1ea414d43cfa945906fee06a88a07d45eaa59a179b5aee5c6b97ed2a"
+        },
+        "ios-ci-environment.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-ios-ci-environment.txt",
+          "sha256": "17049e2505ad96b8eeceba522d24f11251e28ca075e3a69f784df3b9ce369212"
+        }
+      },
+      "scope": "Debug library cross-compilation; no application build or UIKit/audio-session runtime checks"
+    },
+    "macos": {
+      "run_id": 46350676433,
+      "url": "https://github.com/woeter69/jamkit/actions/runs/46350676433",
+      "job": "macos-libraries",
+      "conclusion": "success",
+      "runner": "macos-15",
+      "host": "Darwin arm64",
+      "xcode": "26.3",
+      "xcode_build": "17C529",
+      "swift": "Apple Swift 6.2.4",
+      "target": "arm64-apple-macosx15.0",
+      "macos_sdk": "26.2",
+      "ios_simulator_sdk_reported": "26.2",
+      "go": "go1.26.0 darwin/arm64",
+      "counts": {
+        "tests": 146,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "classes": {
+        "JamkitAudioTests.AVEngineDemoDriverTests": 6,
+        "JamkitNetworkTests.AccessTokensTests": 1,
+        "JamkitAudioTests.AppleAudioEnvironmentMonitorTests": 6,
+        "JamkitAudioTests.AppleDemoAudioProviderTests": 11,
+        "JamkitNetworkTests.AppleRoomPlaybackEnvironmentTests": 7,
+        "JamkitCoreTests.ClockWindowTests": 11,
+        "JamkitNetworkTests.ConfigurationTests": 5,
+        "JamkitCoreTests.DemoPCMTests": 8,
+        "JamkitNetworkTests.NetworkInteropTests": 9,
+        "JamkitCoreTests.PlaybackTimelineTests": 4,
+        "JamkitCoreTests.ProtocolInteropTests": 4,
+        "JamkitNetworkTests.RoomPlaybackControllerTests": 21,
+        "JamkitNetworkTests.RoomPlaybackEnvironmentTests": 10,
+        "JamkitCoreTests.RoomReplicaTests": 13,
+        "JamkitNetworkTests.RoomPlaybackGoTests": 1,
+        "JamkitNetworkTests.RoomSessionClockTests": 10,
+        "JamkitNetworkTests.RoomSessionGoTests": 2,
+        "JamkitNetworkTests.RoomSessionTests": 16,
+        "JamkitNetworkTests.StandaloneServerTests": 1
+      },
+      "artifact": {
+        "id": 15346159080,
+        "name": "apple-sdk-validation",
+        "digest": "sha256:acfc9a9877fb86160e6fa5eacd3c9826ad0a27eb51288c6af9ee2aa246a80f4b"
+      },
+      "release_targets": [
+        "JamkitNetwork",
+        "JamkitAudio",
+        "JamkitApple"
+      ],
+      "reports": {
+        "macos-ci-tests.xml": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-tests.xml",
+          "sha256": "6ee34aa6ab1758a98dbf06890bf53275ed25f58f7ff7a660d4a12834b8b449e6"
+        },
+        "macos-ci-toolchain.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-toolchain.txt",
+          "sha256": "e9177616ebee7fbb7d0ee01bd4e8987a15e0eae324f6b1d38c1d418e6d53f981"
+        },
+        "macos-ci-tests.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-tests.txt",
+          "sha256": "c8700ef0c3a7ea27b051a5670af9f57125fc0eace4c55625d2dc0480a7e496d7"
+        },
+        "macos-ci-release.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-release.txt",
+          "sha256": "1a6b8535074f0cfc86e46c62bb517c8fcbcd09a353e6bf31a6764fa5780bf8a0"
+        },
+        "macos-ci-environment-release.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-environment-release.txt",
+          "sha256": "6485eaf06c84caee38bc39431186ba4468ab32eaba122bdf63326200d6ace86c"
+        },
+        "macos-ci-audio-release.txt": {
+          "path": "docs/validation/2026-11-30-apple-environment-macos-ci-audio-release.txt",
+          "sha256": "6211b0e730d5533b55da401f3f04043d12b8284cefa595109c4fecc4d6266770"
+        }
+      },
+      "scope": "Thirteen new native tests use NotificationCenter, synthetic lifecycle/path signals, real offline rendering, and a passive initial NWPathMonitor callback. No physical route/sleep/interruption/network transition or audible alignment claim."
+    }
   }
 }

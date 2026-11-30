@@ -1,6 +1,6 @@
 # ADR 0032: Native Apple playback environment
 
-Status: Implemented; 116 portable tests and strict format checks pass. The first native run passes 146 tests and all three macOS release/iOS library targets; the post-reset policy correction still needs final SDK verification.
+Status: Implemented and verified with 116 portable/146 macOS tests, three macOS release-library builds and three iOS simulator library cross-compilations. Native application ownership and device transitions remain open; see the [stage record](../validation/2026-11-30-apple-environment.md).
 
 ## Context
 

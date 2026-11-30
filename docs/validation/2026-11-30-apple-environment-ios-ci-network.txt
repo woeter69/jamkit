@@ -1,0 +1,1993 @@
+Fetching https://github.com/apple/swift-http-structured-headers.git
+Fetching https://github.com/apple/swift-numerics.git
+[1/1284] Fetching swift-http-structured-headers
+[1285/8146] Fetching swift-http-structured-headers, swift-numerics
+Fetched https://github.com/apple/swift-numerics.git from cache (0.84s)
+Fetched https://github.com/apple/swift-http-structured-headers.git from cache (0.84s)
+Fetching https://github.com/apple/swift-asn1.git
+Fetching https://github.com/apple/swift-certificates.git
+[1/2088] Fetching swift-asn1
+[2089/9779] Fetching swift-asn1, swift-certificates
+Fetched https://github.com/apple/swift-asn1.git from cache (0.67s)
+Fetched https://github.com/apple/swift-certificates.git from cache (0.68s)
+Fetching https://github.com/apple/swift-system.git
+Fetching https://github.com/apple/swift-async-algorithms.git
+[1/7107] Fetching swift-async-algorithms
+[7108/14708] Fetching swift-async-algorithms, swift-system
+Fetched https://github.com/apple/swift-system.git from cache (0.80s)
+Fetched https://github.com/apple/swift-async-algorithms.git from cache (0.80s)
+Fetching https://github.com/apple/swift-collections.git
+Fetching https://github.com/apple/swift-crypto.git
+[1/19023] Fetching swift-crypto
+[2094/49588] Fetching swift-crypto, swift-collections
+Fetched https://github.com/apple/swift-crypto.git from cache (1.79s)
+Fetched https://github.com/apple/swift-collections.git from cache (1.79s)
+Fetching https://github.com/apple/swift-nio-extras.git
+Fetching https://github.com/swift-server/swift-service-lifecycle.git
+[1/2937] Fetching swift-service-lifecycle
+[2938/9727] Fetching swift-service-lifecycle, swift-nio-extras
+Fetched https://github.com/swift-server/swift-service-lifecycle.git from cache (0.56s)
+[476/6790] Fetching swift-nio-extras
+Fetching https://github.com/grpc/grpc-swift-nio-transport.git
+Fetched https://github.com/apple/swift-nio-extras.git from cache (0.70s)
+Fetching https://github.com/apple/swift-nio-http2.git
+[1/6649] Fetching grpc-swift-nio-transport
+Fetched https://github.com/grpc/grpc-swift-nio-transport.git from cache (0.72s)
+Fetching https://github.com/grpc/grpc-swift-2.git
+[1/12441] Fetching swift-nio-http2
+[12442/43690] Fetching swift-nio-http2, grpc-swift-2
+Fetched https://github.com/apple/swift-nio-http2.git from cache (1.12s)
+[8125/31249] Fetching grpc-swift-2
+Fetching https://github.com/apple/swift-log.git
+[23126/39846] Fetching grpc-swift-2, swift-log
+Fetched https://github.com/apple/swift-log.git from cache (0.68s)
+[27812/31249] Fetching grpc-swift-2
+Fetching https://github.com/apple/swift-algorithms.git
+Fetched https://github.com/grpc/grpc-swift-2.git from cache (1.69s)
+Fetching https://github.com/apple/swift-nio.git
+[1/6208] Fetching swift-algorithms
+Fetched https://github.com/apple/swift-algorithms.git from cache (0.66s)
+Fetching https://github.com/grpc/grpc-swift-protobuf.git
+[1/2661] Fetching grpc-swift-protobuf
+Fetched https://github.com/grpc/grpc-swift-protobuf.git from cache (0.50s)
+Fetching https://github.com/apple/swift-atomics.git
+[1/87249] Fetching swift-nio
+[3491/89185] Fetching swift-nio, swift-atomics
+Fetched https://github.com/apple/swift-atomics.git from cache (0.64s)
+[24430/87249] Fetching swift-nio
+Fetching https://github.com/apple/swift-http-types.git
+[59331/89239] Fetching swift-nio, swift-http-types
+Fetched https://github.com/apple/swift-http-types.git from cache (0.58s)
+[63692/87249] Fetching swift-nio
+Fetching https://github.com/apple/swift-nio-ssl.git
+[87250/104262] Fetching swift-nio, swift-nio-ssl
+Fetched https://github.com/apple/swift-nio-ssl.git from cache (2.03s)
+Fetching https://github.com/apple/swift-nio-transport-services.git
+[1/2881] Fetching swift-nio-transport-services
+Fetched https://github.com/apple/swift-nio-transport-services.git from cache (0.67s)
+Fetching https://github.com/apple/swift-protobuf.git
+Fetched https://github.com/apple/swift-nio.git from cache (5.20s)
+[1/57655] Fetching swift-protobuf
+Fetched https://github.com/apple/swift-protobuf.git from cache (6.03s)
+Computing version for https://github.com/apple/swift-nio-ssl.git
+Computed https://github.com/apple/swift-nio-ssl.git at 2.37.8 (18.97s)
+Computing version for https://github.com/apple/swift-nio.git
+Computed https://github.com/apple/swift-nio.git at 2.105.2 (0.69s)
+Computing version for https://github.com/grpc/grpc-swift-nio-transport.git
+Computed https://github.com/grpc/grpc-swift-nio-transport.git at 2.13.3 (0.38s)
+Computing version for https://github.com/grpc/grpc-swift-protobuf.git
+Computed https://github.com/grpc/grpc-swift-protobuf.git at 2.5.0 (0.31s)
+Computing version for https://github.com/grpc/grpc-swift-2.git
+Computed https://github.com/grpc/grpc-swift-2.git at 2.4.4 (0.30s)
+Computing version for https://github.com/apple/swift-protobuf.git
+Computed https://github.com/apple/swift-protobuf.git at 1.41.0 (0.39s)
+Computing version for https://github.com/apple/swift-system.git
+Computed https://github.com/apple/swift-system.git at 1.9.0 (0.46s)
+Computing version for https://github.com/apple/swift-collections.git
+Computed https://github.com/apple/swift-collections.git at 1.7.6 (0.54s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.40s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.5 (3.77s)
+Computing version for https://github.com/apple/swift-certificates.git
+Computed https://github.com/apple/swift-certificates.git at 1.21.2 (0.47s)
+Computing version for https://github.com/apple/swift-nio-extras.git
+Computed https://github.com/apple/swift-nio-extras.git at 1.35.3 (0.49s)
+Computing version for https://github.com/apple/swift-nio-transport-services.git
+Computed https://github.com/apple/swift-nio-transport-services.git at 1.28.0 (0.36s)
+Computing version for https://github.com/apple/swift-nio-http2.git
+Computed https://github.com/apple/swift-nio-http2.git at 1.46.1 (0.32s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.2.0 (0.80s)
+Computing version for https://github.com/apple/swift-log.git
+Computed https://github.com/apple/swift-log.git at 1.17.2 (0.34s)
+Computing version for https://github.com/apple/swift-async-algorithms.git
+Computed https://github.com/apple/swift-async-algorithms.git at 1.1.7 (0.43s)
+Computing version for https://github.com/swift-server/swift-service-lifecycle.git
+Computed https://github.com/swift-server/swift-service-lifecycle.git at 2.13.0 (0.32s)
+Computing version for https://github.com/apple/swift-algorithms.git
+Computed https://github.com/apple/swift-algorithms.git at 1.2.1 (2.54s)
+Computing version for https://github.com/apple/swift-http-structured-headers.git
+Computed https://github.com/apple/swift-http-structured-headers.git at 1.7.0 (0.35s)
+Computing version for https://github.com/apple/swift-http-types.git
+Computed https://github.com/apple/swift-http-types.git at 1.8.0 (0.42s)
+Computing version for https://github.com/apple/swift-numerics.git
+Computed https://github.com/apple/swift-numerics.git at 1.1.1 (0.38s)
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/grpc/grpc-swift-nio-transport.git
+Working copy of https://github.com/grpc/grpc-swift-nio-transport.git resolved at 2.13.3
+Creating working copy for https://github.com/apple/swift-collections.git
+Working copy of https://github.com/apple/swift-collections.git resolved at 1.7.6
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.5
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.2.0
+Creating working copy for https://github.com/apple/swift-nio.git
+Working copy of https://github.com/apple/swift-nio.git resolved at 2.105.2
+Creating working copy for https://github.com/apple/swift-nio-extras.git
+Working copy of https://github.com/apple/swift-nio-extras.git resolved at 1.35.3
+Creating working copy for https://github.com/apple/swift-algorithms.git
+Working copy of https://github.com/apple/swift-algorithms.git resolved at 1.2.1
+Creating working copy for https://github.com/apple/swift-protobuf.git
+Working copy of https://github.com/apple/swift-protobuf.git resolved at 1.41.0
+Creating working copy for https://github.com/swift-server/swift-service-lifecycle.git
+Working copy of https://github.com/swift-server/swift-service-lifecycle.git resolved at 2.13.0
+Creating working copy for https://github.com/apple/swift-system.git
+Working copy of https://github.com/apple/swift-system.git resolved at 1.9.0
+Creating working copy for https://github.com/grpc/grpc-swift-2.git
+Working copy of https://github.com/grpc/grpc-swift-2.git resolved at 2.4.4
+Creating working copy for https://github.com/apple/swift-nio-transport-services.git
+Working copy of https://github.com/apple/swift-nio-transport-services.git resolved at 1.28.0
+Creating working copy for https://github.com/grpc/grpc-swift-protobuf.git
+Working copy of https://github.com/grpc/grpc-swift-protobuf.git resolved at 2.5.0
+Creating working copy for https://github.com/apple/swift-async-algorithms.git
+Working copy of https://github.com/apple/swift-async-algorithms.git resolved at 1.1.7
+Creating working copy for https://github.com/apple/swift-http-types.git
+Working copy of https://github.com/apple/swift-http-types.git resolved at 1.8.0
+Creating working copy for https://github.com/apple/swift-nio-http2.git
+Working copy of https://github.com/apple/swift-nio-http2.git resolved at 1.46.1
+Creating working copy for https://github.com/apple/swift-nio-ssl.git
+Working copy of https://github.com/apple/swift-nio-ssl.git resolved at 2.37.8
+Creating working copy for https://github.com/apple/swift-log.git
+Working copy of https://github.com/apple/swift-log.git resolved at 1.17.2
+Creating working copy for https://github.com/apple/swift-http-structured-headers.git
+Working copy of https://github.com/apple/swift-http-structured-headers.git resolved at 1.7.0
+Creating working copy for https://github.com/apple/swift-numerics.git
+Working copy of https://github.com/apple/swift-numerics.git resolved at 1.1.1
+Creating working copy for https://github.com/apple/swift-certificates.git
+Working copy of https://github.com/apple/swift-certificates.git resolved at 1.21.2
+Building for debugging...
+[0/836] Write sources
+[1/836] Copying PrivacyInfo.xcprivacy
+[7/836] Write sources
+[10/836] Write swift-version-1977FEB4D2752686.txt
+[11/836] Write sources
+[12/839] Compiling _AtomicsShims.c
+[14/841] Emitting module _NIOBase64
+[15/841] Compiling _NIOBase64 Base64.swift
+[16/843] Compiling _CertificateInternals _TinyArray.swift
+[17/843] Emitting module _CertificateInternals
+[17/843] Write sources
+[18/843] Copying PrivacyInfo.xcprivacy
+[19/843] Write sources
+[22/843] Compiling _NIODataStructures Heap.swift
+[23/843] Compiling _NIODataStructures PriorityQueue.swift
+[24/843] Emitting module _NIODataStructures
+[25/869] Compiling _NIODataStructures _TinyArray.swift
+[26/879] Emitting module SwiftProtobuf
+[27/903] Compiling SwiftASN1 ASN1.swift
+[28/903] Compiling SwiftASN1 BER.swift
+[29/903] Compiling SwiftASN1 ASN1Any.swift
+[30/903] Compiling SwiftASN1 ASN1BitString.swift
+[31/903] Compiling SwiftASN1 ASN1Boolean.swift
+[32/903] Compiling SwiftASN1 ASN1Identifier.swift
+[33/903] Compiling SwiftASN1 ASN1Integer.swift
+[34/903] Compiling SwiftASN1 ASN1Null.swift
+[35/903] Compiling SwiftASN1 ASN1OctetString.swift
+[36/903] Emitting module SwiftASN1
+[37/912] Compiling SwiftASN1 ASN1Strings.swift
+[38/912] Compiling SwiftASN1 ArraySliceBigint.swift
+[39/912] Compiling SwiftASN1 GeneralizedTime.swift
+[40/912] Compiling SwiftASN1 ObjectIdentifier.swift
+[41/912] Compiling SwiftASN1 PEMDocument.swift
+[42/912] Compiling SwiftASN1 TimeUtilities.swift
+[43/912] Compiling SwiftASN1 UTCTime.swift
+[44/912] Compiling SwiftASN1 DER.swift
+[45/912] Compiling SwiftASN1 Errors.swift
+[45/912] Write sources
+[63/919] Compiling Logging MultiplexLogHandler.swift
+[64/919] Compiling Logging StreamLogHandler.swift
+[65/919] Compiling Logging SwiftLogNoOpLogHandler.swift
+[66/919] Compiling Logging Locks.swift
+[67/919] Compiling Logging LogEvent.swift
+[68/919] Compiling Logging LogHandler.swift
+[81/919] Compiling SwiftProtobuf ExtensibleMessage.swift
+[82/919] Compiling SwiftProtobuf ExtensionFieldValueSet.swift
+[83/919] Compiling SwiftProtobuf ExtensionFields.swift
+[84/919] Compiling SwiftProtobuf ExtensionMap.swift
+[85/919] Compiling SwiftProtobuf FieldTag.swift
+[86/919] Compiling SwiftProtobuf FieldTypes.swift
+[93/943] Emitting module Logging
+[94/948] Compiling SwiftProtobuf Google_Protobuf_Any+Extensions.swift
+[95/948] Compiling SwiftProtobuf Google_Protobuf_Any+Registry.swift
+[96/948] Compiling SwiftProtobuf Google_Protobuf_Duration+Extensions.swift
+[97/948] Compiling SwiftProtobuf Google_Protobuf_FieldMask+Extensions.swift
+[98/948] Compiling SwiftProtobuf Google_Protobuf_ListValue+Extensions.swift
+[99/948] Compiling SwiftProtobuf Google_Protobuf_NullValue+Extensions.swift
+[100/948] Compiling SwiftProtobuf Google_Protobuf_Struct+Extensions.swift
+[101/948] Compiling SwiftProtobuf Google_Protobuf_Timestamp+Extensions.swift
+[102/948] Compiling SwiftProtobuf Google_Protobuf_Value+Extensions.swift
+[103/948] Compiling SwiftProtobuf Google_Protobuf_Wrappers+Extensions.swift
+[104/948] Compiling SwiftProtobuf HashVisitor.swift
+[105/948] Compiling SwiftProtobuf Internal.swift
+[106/948] Compiling SwiftProtobuf JSONDecoder.swift
+[107/948] Compiling SwiftProtobuf JSONDecodingError.swift
+[108/948] Compiling SwiftProtobuf JSONDecodingOptions.swift
+[109/948] Compiling SwiftProtobuf JSONEncoder.swift
+[110/948] Compiling SwiftProtobuf JSONEncodingError.swift
+[111/948] Compiling SwiftProtobuf JSONEncodingOptions.swift
+[112/948] Compiling SwiftProtobuf JSONEncodingVisitor.swift
+[113/948] Compiling SwiftProtobuf JSONMapEncodingVisitor.swift
+[114/948] Compiling SwiftProtobuf JSONScanner.swift
+[115/948] Compiling SwiftProtobuf MathUtils.swift
+[116/948] Compiling SwiftProtobuf Message+AnyAdditions.swift
+[117/948] Compiling SwiftProtobuf Message+BinaryAdditions.swift
+[118/971] Compiling Logging Logger+Attributes.swift
+[119/971] Compiling Logging Logger+With.swift
+[120/971] Compiling Logging Logger.swift
+[121/971] Compiling Logging LoggingSystem.swift
+[122/971] Compiling Logging MetadataProvider.swift
+[122/971] Write sources
+[134/971] Compiling CNIOWindows shim.c
+[136/988] Emitting module InternalCollectionsUtilities
+[137/988] Compiling InternalCollectionsUtilities BorrowingIteratorProtocol+Equality.swift
+[138/988] Compiling InternalCollectionsUtilities BorrowingIteratorProtocol+Extras.swift
+[139/988] Compiling InternalCollectionsUtilities Debugging.swift
+[140/988] Compiling InternalCollectionsUtilities Descriptions.swift
+[141/988] Compiling InternalCollectionsUtilities Immortalize.swift
+[142/988] Compiling InternalCollectionsUtilities FixedWidthInteger+roundUpToPowerOfTwo.swift
+[143/988] Compiling InternalCollectionsUtilities Integer rank.swift
+[144/988] Compiling InternalCollectionsUtilities UInt+first and last set bit.swift
+[145/988] Compiling InternalCollectionsUtilities UInt+reversed.swift
+[146/988] Compiling InternalCollectionsUtilities Iterable+CopyContents.swift
+[147/988] Compiling InternalCollectionsUtilities Iterable+Equality.swift
+[148/988] Compiling InternalCollectionsUtilities LifetimeOverride.swift
+[149/988] Compiling InternalCollectionsUtilities MutableRef.swift
+[150/988] Compiling InternalCollectionsUtilities MutableSpan+Extras.swift
+[151/988] Compiling InternalCollectionsUtilities OutputSpan+Extras.swift
+[152/988] Compiling InternalCollectionsUtilities RandomAccessCollection+Offsets.swift
+[153/1003] Compiling SwiftProtobuf Message+BinaryAdditions_Data.swift
+[154/1003] Compiling SwiftProtobuf Message+FieldMask.swift
+[155/1003] Compiling SwiftProtobuf Message+JSONAdditions.swift
+[156/1003] Compiling SwiftProtobuf Message+JSONAdditions_Data.swift
+[157/1003] Compiling SwiftProtobuf Message+JSONArrayAdditions.swift
+[158/1003] Compiling SwiftProtobuf Message+JSONArrayAdditions_Data.swift
+[159/1003] Compiling SwiftProtobuf Message+TextFormatAdditions.swift
+[160/1003] Compiling SwiftProtobuf Message.swift
+[161/1003] Compiling SwiftProtobuf MessageExtension.swift
+[162/1003] Compiling SwiftProtobuf NameMap.swift
+[163/1003] Compiling SwiftProtobuf PathDecoder.swift
+[164/1003] Compiling SwiftProtobuf PathVisitor.swift
+[165/1003] Compiling SwiftProtobuf ProtoNameProviding.swift
+[166/1003] Compiling SwiftProtobuf ProtobufAPIVersionCheck.swift
+[167/1003] Compiling SwiftProtobuf ProtobufMap.swift
+[168/1003] Compiling SwiftProtobuf SelectiveVisitor.swift
+[169/1003] Compiling SwiftProtobuf SimpleExtensionMap.swift
+[170/1003] Compiling SwiftProtobuf StringUtils.swift
+[171/1003] Compiling SwiftProtobuf SwiftProtobufContiguousBytes.swift
+[172/1003] Compiling SwiftProtobuf SwiftProtobufError.swift
+[173/1003] Compiling SwiftProtobuf TextFormatDecoder.swift
+[174/1003] Compiling SwiftProtobuf TextFormatDecodingError.swift
+[175/1003] Compiling SwiftProtobuf TextFormatDecodingOptions.swift
+[176/1003] Compiling SwiftProtobuf TextFormatEncoder.swift
+[177/1003] Compiling InternalCollectionsUtilities Span+Extras.swift
+[178/1003] Compiling InternalCollectionsUtilities Strideable+LimitHelpers.swift
+[179/1003] Compiling InternalCollectionsUtilities String+Padding.swift
+[180/1003] Compiling InternalCollectionsUtilities TemporaryAllocation.swift
+[181/1003] Compiling InternalCollectionsUtilities _UnsafeBitSet+Index.swift
+[182/1003] Compiling InternalCollectionsUtilities _UnsafeBitSet+_Word.swift
+[183/1003] Compiling InternalCollectionsUtilities _UnsafeBitSet.swift
+[184/1003] Compiling InternalCollectionsUtilities UnsafeBufferPointer+Extras.swift
+[185/1003] Compiling InternalCollectionsUtilities UnsafeMutableBufferPointer+Extras.swift
+[186/1003] Compiling InternalCollectionsUtilities UnsafeMutablePointer+Extras.swift
+[187/1003] Compiling InternalCollectionsUtilities UnsafeMutableRawBufferPointer+Extras.swift
+[188/1003] Compiling InternalCollectionsUtilities UnsafePointer+Extras.swift
+[189/1003] Compiling InternalCollectionsUtilities UnsafeRawBufferPointer+Extras.swift
+[190/1003] Compiling InternalCollectionsUtilities _SortedCollection.swift
+[191/1003] Compiling InternalCollectionsUtilities _UniqueCollection.swift
+[192/1029] Emitting module Crypto
+[193/1029] Compiling Crypto AES-GCM.swift
+[194/1029] Compiling Crypto AES-GCM_boring.swift
+[195/1029] Compiling Crypto ChaChaPoly_boring.swift
+[196/1029] Compiling Crypto ChaChaPoly.swift
+[197/1029] Compiling Crypto Cipher.swift
+[198/1029] Compiling Crypto Nonces.swift
+[199/1029] Compiling Crypto ASN1.swift
+[200/1029] Compiling Crypto ASN1Any.swift
+[201/1029] Compiling Crypto ASN1BitString.swift
+[202/1029] Compiling Crypto ASN1Boolean.swift
+[203/1029] Compiling Crypto ASN1Identifier.swift
+[204/1029] Compiling Crypto ASN1Integer.swift
+[205/1029] Compiling Crypto ASN1Null.swift
+[206/1029] Compiling Crypto ASN1OctetString.swift
+[207/1029] Compiling Crypto ASN1Strings.swift
+[208/1029] Compiling Crypto ArraySliceBigint.swift
+[209/1029] Compiling Crypto GeneralizedTime.swift
+[210/1029] Compiling Crypto ObjectIdentifier.swift
+[211/1029] Compiling Crypto ECDSASignature.swift
+[212/1029] Compiling Crypto PEMDocument.swift
+[213/1029] Compiling Crypto PKCS8PrivateKey.swift
+[214/1029] Compiling Crypto SEC1PrivateKey.swift
+[215/1029] Compiling Crypto SubjectPublicKeyInfo.swift
+[216/1029] Compiling Crypto CryptoError_boring.swift
+[217/1029] Compiling Crypto CryptoKitErrors.swift
+[218/1079] Compiling Crypto Digest_boring.swift
+[219/1079] Compiling Crypto Digest.swift
+[220/1079] Compiling Crypto Digests.swift
+[221/1079] Compiling Crypto HashFunctions.swift
+[222/1079] Compiling Crypto HashFunctions_SHA2.swift
+[223/1079] Compiling Crypto HashFunctions_SHA3.swift
+[224/1079] Compiling Crypto Digest_xkcp.swift
+[225/1079] Compiling Crypto HPKE-AEAD.swift
+[226/1079] Compiling Crypto HPKE-Ciphersuite.swift
+[227/1079] Compiling Crypto HPKE-KDF.swift
+[228/1079] Compiling Crypto HPKE-KexKeyDerivation.swift
+[229/1079] Compiling Crypto HPKE-LabeledExtract.swift
+[230/1079] Compiling Crypto HPKE-Utils.swift
+[231/1079] Compiling Crypto DHKEM.swift
+[232/1079] Compiling Crypto HPKE-KEM-Curve25519.swift
+[233/1079] Compiling Crypto HPKE-NIST-EC-KEMs.swift
+[234/1079] Compiling Crypto HPKE-KEM.swift
+[235/1079] Compiling Crypto HPKE-Errors.swift
+[236/1079] Compiling Crypto HPKE.swift
+[237/1079] Compiling Crypto HPKE-Context.swift
+[238/1079] Compiling Crypto HPKE-KeySchedule.swift
+[239/1079] Compiling Crypto HPKE-Modes.swift
+[240/1079] Compiling Crypto Insecure.swift
+[241/1079] Compiling Crypto Insecure_HashFunctions.swift
+[242/1079] Compiling Crypto MLKEM_boring.swift
+[243/1079] Compiling Crypto MLKEM_wrapper.swift
+[244/1079] Compiling Crypto XWing_boring.swift
+[245/1079] Compiling Crypto KEM-Errors.swift
+[246/1079] Compiling Crypto KEM.swift
+[247/1079] Compiling Crypto MLKEM.swift
+[248/1079] Compiling Crypto XWing.swift
+[249/1079] Compiling Crypto ECDH_boring.swift
+[250/1079] Compiling Crypto DH.swift
+[251/1079] Compiling Crypto ECDH.swift
+[252/1079] Compiling Crypto ANSIx963.swift
+[253/1079] Compiling Crypto HKDF.swift
+[254/1079] Compiling Crypto AESWrap.swift
+[255/1079] Compiling Crypto AESWrap_boring.swift
+[256/1079] Compiling Crypto Ed25519_boring.swift
+[257/1079] Compiling Crypto NISTCurvesKeys_boring.swift
+[258/1079] Compiling Crypto X25519Keys_boring.swift
+[259/1079] Compiling Crypto Curve25519.swift
+[260/1079] Compiling Crypto Ed25519Keys.swift
+[261/1079] Compiling Crypto NISTCurvesKeys.swift
+[262/1079] Compiling Crypto X25519Keys.swift
+[263/1079] Compiling Crypto SymmetricKeys.swift
+[264/1079] Compiling Crypto HMAC.swift
+[265/1079] Compiling Crypto MACFunctions.swift
+[266/1079] Compiling Crypto MessageAuthenticationCode.swift
+[267/1079] Compiling Crypto AES.swift
+[268/1103] Compiling Crypto ECDSASignature_boring.swift
+[269/1103] Compiling Crypto ECDSA_boring.swift
+[270/1103] Compiling Crypto EdDSA_boring.swift
+[271/1103] Compiling Crypto MLDSA_boring.swift
+[272/1103] Compiling Crypto MLDSA_wrapper.swift
+[273/1103] Compiling Crypto ECDSA.swift
+[274/1103] Compiling Crypto Ed25519.swift
+[275/1103] Compiling Crypto MLDSA.swift
+[276/1103] Compiling Crypto Signature.swift
+[277/1103] Compiling Crypto ArraySpanHelpers.swift
+[278/1103] Compiling Crypto Backports.swift
+[279/1103] Compiling Crypto CryptoKitErrors_boring.swift
+[280/1103] Compiling Crypto InlineArray+withBytes_boring.swift
+[281/1103] Compiling Crypto Optional+withUnsafeBytes_boring.swift
+[282/1103] Compiling Crypto RNG_boring.swift
+[283/1103] Compiling Crypto SafeCompare_boring.swift
+[284/1103] Compiling Crypto Zeroization_boring.swift
+[285/1103] Compiling Crypto _CryptoModuleAnchor.swift
+[286/1103] Compiling Crypto Data+ArraySpan.swift
+[287/1103] Compiling Crypto PrettyBytes.swift
+[288/1103] Compiling Crypto SafeCompare.swift
+[289/1103] Compiling Crypto SecureBytes.swift
+[290/1103] Compiling Crypto Zeroization.swift
+[291/1103] Compiling Crypto resource_bundle_accessor.swift
+[292/1106] Emitting module SpanPreview
+[293/1106] Compiling SpanPreview InputSpan.swift
+[294/1106] Compiling SpanPreview MutableSpan+InputSpanHelpers.swift
+[295/1107] Compiling SpanPreview OutputSpan+InputSpanHelpers.swift
+[296/1129] Emitting module OrderedCollections
+[297/1129] Compiling OrderedCollections _HashTable+Bucket.swift
+[298/1129] Compiling OrderedCollections _HashTable+BucketIterator.swift
+[299/1129] Compiling OrderedCollections _HashTable+Constants.swift
+[300/1129] Compiling OrderedCollections _HashTable+CustomStringConvertible.swift
+[301/1129] Compiling OrderedCollections _HashTable+Testing.swift
+[302/1129] Compiling OrderedCollections _HashTable+UnsafeHandle.swift
+[303/1129] Compiling OrderedCollections _HashTable.swift
+[304/1129] Compiling OrderedCollections _Hashtable+Header.swift
+[305/1129] Compiling OrderedCollections OrderedDictionary+Codable.swift
+[306/1129] Compiling OrderedCollections OrderedDictionary+CustomReflectable.swift
+[307/1129] Compiling OrderedCollections OrderedDictionary+Deprecations.swift
+[308/1129] Compiling OrderedCollections OrderedDictionary+Descriptions.swift
+[309/1129] Compiling OrderedCollections OrderedDictionary+Elements.SubSequence.swift
+[310/1129] Compiling OrderedCollections OrderedDictionary+Elements.swift
+[311/1129] Compiling OrderedCollections OrderedDictionary+Equatable.swift
+[312/1129] Compiling OrderedCollections OrderedDictionary+ExpressibleByDictionaryLiteral.swift
+[313/1129] Compiling OrderedCollections OrderedDictionary+Hashable.swift
+[314/1129] Compiling OrderedCollections OrderedDictionary+Initializers.swift
+[315/1129] Compiling OrderedCollections OrderedDictionary+Invariants.swift
+[316/1129] Compiling OrderedCollections OrderedDictionary+Move.swift
+[317/1129] Compiling OrderedCollections OrderedDictionary+Partial MutableCollection.swift
+[318/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra intersection.swift
+[319/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isDisjoint.swift
+[320/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isEqualSet.swift
+[321/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isStrictSubset.swift
+[322/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isStrictSuperset.swift
+[323/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isSubset.swift
+[324/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra isSuperset.swift
+[325/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra subtract.swift
+[326/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra subtracting.swift
+[327/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra symmetricDifference.swift
+[328/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra union.swift
+[329/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra+Basics.swift
+[330/1171] Compiling OrderedCollections OrderedSet+RandomAccessCollection.swift
+[331/1171] Compiling OrderedCollections OrderedSet+ReserveCapacity.swift
+[332/1171] Compiling OrderedCollections OrderedSet+Sendable.swift
+[333/1171] Compiling OrderedCollections OrderedSet+SubSequence.swift
+[334/1171] Compiling OrderedCollections OrderedSet+Testing.swift
+[335/1171] Compiling OrderedCollections OrderedSet+UnorderedView.swift
+[336/1171] Compiling OrderedCollections OrderedSet+UnstableInternals.swift
+[337/1171] Compiling OrderedCollections OrderedSet.swift
+[338/1171] Compiling OrderedCollections UnsafeBitset.swift
+[339/1171] Compiling OrderedCollections OrderedDictionary+Partial RangeReplaceableCollection.swift
+[340/1171] Compiling OrderedCollections OrderedDictionary+Sendable.swift
+[341/1171] Compiling OrderedCollections OrderedDictionary+Sequence.swift
+[342/1171] Compiling OrderedCollections OrderedDictionary+Values.swift
+[343/1171] Compiling OrderedCollections OrderedDictionary.swift
+[344/1171] Compiling OrderedCollections OrderedSet+Codable.swift
+[345/1171] Compiling OrderedCollections OrderedSet+CustomReflectable.swift
+[346/1171] Compiling OrderedCollections OrderedSet+Descriptions.swift
+[347/1171] Compiling OrderedCollections OrderedSet+Diffing.swift
+[348/1171] Compiling OrderedCollections OrderedSet+Equatable.swift
+[349/1171] Compiling OrderedCollections OrderedSet+ExpressibleByArrayLiteral.swift
+[350/1171] Compiling OrderedCollections OrderedSet+Hashable.swift
+[351/1171] Compiling OrderedCollections OrderedSet+Initializers.swift
+[352/1171] Compiling OrderedCollections OrderedSet+Insertions.swift
+[353/1171] Compiling OrderedCollections OrderedSet+Invariants.swift
+[354/1171] Compiling OrderedCollections OrderedSet+Move.swift
+[355/1171] Compiling OrderedCollections OrderedSet+Partial MutableCollection.swift
+[356/1171] Compiling OrderedCollections OrderedSet+Partial RangeReplaceableCollection.swift
+[357/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra formIntersection.swift
+[358/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra formSymmetricDifference.swift
+[359/1171] Compiling OrderedCollections OrderedSet+Partial SetAlgebra formUnion.swift
+[383/1197] Compiling DequeModule Deque+Codable.swift
+[384/1197] Compiling DequeModule Deque+Collection.swift
+[385/1197] Compiling DequeModule Deque+CustomReflectable.swift
+[386/1197] Compiling DequeModule Deque+Descriptions.swift
+[387/1197] Compiling DequeModule Deque+Equatable.swift
+[388/1197] Compiling DequeModule Deque+ExpressibleByArrayLiteral.swift
+[389/1197] Compiling DequeModule Deque+Extras.swift
+[390/1197] Compiling DequeModule Deque+Hashable.swift
+[391/1197] Compiling DequeModule Deque+Testing.swift
+[392/1197] Compiling DequeModule Deque._Storage.swift
+[393/1197] Compiling DequeModule Deque._UnsafeHandle.swift
+[394/1197] Compiling DequeModule Deque.swift
+[395/1197] Compiling DequeModule _DequeBuffer.swift
+[396/1197] Compiling DequeModule _DequeBufferHeader.swift
+[397/1197] Compiling DequeModule RigidDeque+Append.swift
+[398/1197] Compiling DequeModule RigidDeque+Consumption.swift
+[399/1197] Compiling DequeModule RigidDeque+ContainerOperations.swift
+[400/1197] Compiling DequeModule RigidDeque+Deprecations.swift
+[401/1197] Compiling DequeModule RigidDeque+Descriptions.swift
+[402/1197] Compiling DequeModule RigidDeque+Equatable.swift
+[403/1197] Compiling DequeModule RigidDeque+Hashable.swift
+[404/1197] Compiling DequeModule RigidDeque+Initializers.swift
+[405/1197] Compiling DequeModule RigidDeque+Insertions.swift
+[406/1220] Compiling ConcurrencyHelpers Lock.swift
+[407/1220] Emitting module ConcurrencyHelpers
+[408/1221] Compiling ConcurrencyHelpers LockedValueBox.swift
+[408/1221] Compiling CNIOWindows WSAStartup.c
+[410/1223] Emitting module DequeModule
+[411/1223] Emitting module UnixSignals
+[412/1224] Compiling UnixSignals UnixSignal.swift
+[413/1224] Compiling UnixSignals UnixSignalsSequence.swift
+[413/1224] Compiling CNIOWASI CNIOWASI.c
+[414/1224] Compiling CNIOPosix event_loop_id.c
+[415/1224] Compiling CNIOOpenBSD shim.c
+[416/1224] Compiling CNIOLinux shim.c
+[417/1224] Compiling CNIOLinux liburing_shims.c
+[418/1224] Compiling CNIOLLHTTP c_nio_llhttp.c
+[419/1224] Compiling CNIOLLHTTP c_nio_http.c
+[420/1224] Compiling CNIOLLHTTP c_nio_api.c
+[421/1224] Compiling CNIOFreeBSD shim.c
+[423/1224] Compiling DequeModule RigidDeque+Iterable.swift
+[424/1224] Compiling DequeModule RigidDeque+Prepend.swift
+[425/1224] Compiling DequeModule RigidDeque+Removals.swift
+[426/1224] Compiling DequeModule RigidDeque+Replacements.swift
+[427/1224] Compiling DequeModule RigidDeque+Testing.swift
+[428/1224] Compiling DequeModule RigidDeque.swift
+[429/1224] Compiling DequeModule UniqueDeque+Append.swift
+[430/1224] Compiling DequeModule UniqueDeque+Consumption.swift
+[431/1224] Compiling DequeModule UniqueDeque+ContainerOperations.swift
+[432/1224] Compiling DequeModule UniqueDeque+Deprecations.swift
+[433/1224] Compiling DequeModule UniqueDeque+Descriptions.swift
+[434/1224] Compiling DequeModule UniqueDeque+Equatable.swift
+[435/1224] Compiling DequeModule UniqueDeque+Hashable.swift
+[436/1224] Compiling DequeModule UniqueDeque+Initializers.swift
+[437/1224] Compiling DequeModule UniqueDeque+Insertions.swift
+[438/1224] Compiling DequeModule UniqueDeque+Iterable.swift
+[439/1224] Compiling DequeModule UniqueDeque+Prepend.swift
+[440/1224] Compiling DequeModule UniqueDeque+Removals.swift
+[441/1224] Compiling DequeModule UniqueDeque+Replacements.swift
+[442/1224] Compiling DequeModule UniqueDeque.swift
+[443/1224] Compiling DequeModule _DequeSlot.swift
+[444/1224] Compiling DequeModule _UnsafeDequeHandle.swift
+[445/1224] Compiling DequeModule _UnsafeDequeSegments.swift
+[445/1224] Compiling CNIODarwin shim.c
+[446/1246] Compiling CNIOBoringSSLShims shims.c
+[447/1246] Compiling fiat_p256_adx_sqr.S
+[448/1246] Compiling fiat_p256_adx_mul.S
+[449/1246] Compiling fiat_curve25519_adx_square.S
+[450/1246] Compiling fiat_curve25519_adx_mul.S
+[451/1246] Compiling tls_record.cc
+[453/1246] Compiling GRPCCore CallOptions.swift
+[454/1246] Compiling GRPCCore ClientContext.swift
+[455/1246] Compiling GRPCCore ClientInterceptor.swift
+[456/1246] Compiling GRPCCore ClientRequest.swift
+[457/1246] Compiling GRPCCore ClientResponse.swift
+[458/1246] Compiling GRPCCore ClientRPCExecutor+HedgingExecutor.swift
+[459/1246] Compiling GRPCCore ClientRPCExecutor+OneShotExecutor.swift
+[460/1246] Compiling GRPCCore ClientRPCExecutor+RetryExecutor.swift
+[461/1246] Compiling GRPCCore ClientRPCExecutor.swift
+[462/1246] Compiling GRPCCore ClientRequest+Convenience.swift
+[463/1246] Compiling GRPCCore ClientResponse+Convenience.swift
+[464/1246] Compiling GRPCCore ClientStreamExecutor.swift
+[465/1246] Compiling GRPCCore RetryDelaySequence.swift
+[466/1246] Compiling GRPCCore ConditionalInterceptor.swift
+[467/1246] Compiling GRPCCore ServerCancellationManager.swift
+[468/1246] Compiling GRPCCore ServerRPCExecutor.swift
+[469/1246] Compiling GRPCCore RPCRouter.swift
+[470/1246] Compiling GRPCCore RegistrableRPCService.swift
+[471/1246] Compiling GRPCCore ServerContext+RPCCancellationHandle.swift
+[472/1246] Compiling GRPCCore ServerContext.swift
+[473/1246] Compiling GRPCCore ServerInterceptor.swift
+[474/1246] Emitting module GRPCCore
+[474/1286] Compiling tls_method.cc
+[475/1286] Compiling tls13_server.cc
+[477/1286] Compiling GRPCCore ServiceDescriptor.swift
+[478/1286] Compiling GRPCCore Status.swift
+[479/1286] Compiling GRPCCore AsyncSequenceOfOne.swift
+[480/1286] Compiling GRPCCore BroadcastAsyncSequence+RPCWriter.swift
+[481/1286] Compiling GRPCCore BroadcastAsyncSequence.swift
+[482/1286] Compiling GRPCCore GRPCAsyncThrowingStream.swift
+[483/1286] Compiling GRPCCore RPCWriter+Map.swift
+[484/1286] Compiling GRPCCore RPCWriter+MessageToRPCResponsePart.swift
+[485/1286] Compiling GRPCCore RPCWriter+Serialize.swift
+[486/1286] Compiling GRPCCore UncheckedAsyncIteratorSequence.swift
+[487/1286] Compiling GRPCCore RPCAsyncSequence.swift
+[488/1286] Compiling GRPCCore RPCWriter+Closable.swift
+[489/1286] Compiling GRPCCore RPCWriter.swift
+[490/1286] Compiling GRPCCore RPCWriterProtocol.swift
+[491/1286] Compiling GRPCCore Timeout.swift
+[492/1286] Compiling GRPCCore ClientTransport.swift
+[493/1286] Compiling GRPCCore RPCParts.swift
+[494/1286] Compiling GRPCCore RPCStream.swift
+[495/1286] Compiling GRPCCore RetryThrottle.swift
+[496/1286] Compiling GRPCCore ServerTransport.swift
+[497/1286] Compiling GRPCCore ServerRequest.swift
+[498/1286] Compiling GRPCCore ServerResponse.swift
+[499/1286] Compiling GRPCCore Coding.swift
+[500/1286] Compiling GRPCCore CompressionAlgorithm.swift
+[501/1286] Compiling GRPCCore GRPCContiguousBytes.swift
+[502/1286] Compiling GRPCCore MethodConfig.swift
+[503/1286] Compiling GRPCCore ServiceConfig.swift
+[504/1286] Compiling GRPCCore GRPCClient.swift
+[505/1286] Compiling GRPCCore GRPCServer.swift
+[506/1286] Compiling GRPCCore Base64.swift
+[507/1286] Compiling GRPCCore UnsafeTransfer.swift
+[508/1286] Compiling GRPCCore Metadata+GRPC.swift
+[509/1286] Compiling GRPCCore MethodConfigs.swift
+[510/1286] Compiling GRPCCore Result+Catching.swift
+[511/1286] Compiling GRPCCore String+Extensions.swift
+[512/1286] Compiling GRPCCore TaskGroup+CancellableTask.swift
+[513/1286] Compiling GRPCCore Metadata.swift
+[514/1286] Compiling GRPCCore MethodDescriptor.swift
+[515/1286] Compiling GRPCCore RPCError.swift
+[516/1286] Compiling GRPCCore RuntimeError.swift
+[516/1286] Compiling tls13_enc.cc
+[517/1293] Compiling tls13_client.cc
+[519/1293] Emitting module GRPCProtobuf
+[520/1293] Compiling GRPCProtobuf Coding.swift
+[521/1293] Compiling GRPCProtobuf ContiguousBytesAdapter.swift
+[522/1293] Compiling GRPCProtobuf ErrorDetails+AnyPacking.swift
+[523/1293] Compiling GRPCProtobuf ErrorDetails+CustomStringConvertible.swift
+[524/1293] Compiling GRPCProtobuf ErrorDetails+Types.swift
+[525/1293] Compiling GRPCProtobuf ErrorDetails.swift
+[525/1298] Compiling tls13_both.cc
+[527/1298] Compiling GRPCProtobuf code.pb.swift
+[528/1298] Compiling GRPCProtobuf error_details.pb.swift
+[529/1298] Compiling GRPCProtobuf status.pb.swift
+[530/1298] Compiling GRPCProtobuf GoogleRPCStatus.swift
+[531/1298] Compiling GRPCProtobuf RPCError+GoogleRPCStatus.swift
+[531/1298] Compiling t1_enc.cc
+[532/1306] Compiling ssl_x509.cc
+[533/1306] Compiling ssl_versions.cc
+[534/1306] Compiling ssl_transcript.cc
+[535/1306] Compiling ssl_stat.cc
+[537/1306] Emitting module JamkitProtocol
+[538/1306] Compiling JamkitProtocol WireLimits.swift
+[539/1306] Compiling JamkitProtocol clock.grpc.swift
+[540/1306] Compiling JamkitProtocol clock.pb.swift
+[541/1306] Compiling JamkitProtocol events.grpc.swift
+[542/1306] Compiling JamkitProtocol events.pb.swift
+[543/1306] Compiling JamkitProtocol library.grpc.swift
+[544/1306] Compiling JamkitProtocol library.pb.swift
+[544/1312] Compiling ssl_session.cc
+[545/1312] Compiling ssl_privkey.cc
+[547/1312] Compiling JamkitProtocol playback.grpc.swift
+[548/1312] Compiling JamkitProtocol playback.pb.swift
+[549/1312] Compiling JamkitProtocol queue.grpc.swift
+[550/1312] Compiling JamkitProtocol queue.pb.swift
+[551/1312] Compiling JamkitProtocol room.grpc.swift
+[552/1312] Compiling JamkitProtocol room.pb.swift
+[552/1312] Compiling ssl_key_share.cc
+[553/1312] Compiling ssl_lib.cc
+[554/1317] Compiling ssl_file.cc
+[556/1317] Compiling JamkitCore AudioProvider.swift
+[557/1317] Compiling JamkitCore ClockWindow.swift
+[558/1317] Compiling JamkitCore DemoPCM.swift
+[559/1317] Compiling JamkitCore ElapsedClock.swift
+[560/1317] Emitting module JamkitCore
+[561/1321] Compiling JamkitCore NotificationTokens.swift
+[562/1321] Compiling JamkitCore PlaybackTimeline.swift
+[563/1321] Compiling JamkitCore RoomEventDecoder.swift
+[564/1321] Compiling JamkitCore RoomReplica.swift
+[564/1321] Compiling ssl_credential.cc
+[565/1321] Compiling ssl_cipher.cc
+[566/1321] Compiling ssl_cert.cc
+[567/1321] Compiling ssl_buffer.cc
+[568/1321] Compiling ssl_asn1.cc
+[569/1321] Compiling ssl_aead_ctx.cc
+[570/1321] Compiling s3_pkt.cc
+[571/1321] Compiling s3_lib.cc
+[572/1321] Compiling s3_both.cc
+[573/1321] Compiling handshake_server.cc
+[574/1321] Compiling handshake_client.cc
+[575/1321] Compiling handshake.cc
+[576/1321] Compiling handoff.cc
+[577/1321] Compiling extensions.cc
+[578/1321] Compiling encrypted_client_hello.cc
+[579/1321] Compiling dtls_record.cc
+[580/1321] Compiling dtls_method.cc
+[581/1321] Compiling d1_srtp.cc
+[582/1321] Compiling d1_pkt.cc
+[583/1321] Compiling d1_lib.cc
+[584/1321] Compiling d1_both.cc
+[585/1321] Compiling md5-x86_64-linux.S
+[586/1321] Compiling md5-x86_64-apple.S
+[587/1321] Compiling md5-586-linux.S
+[588/1321] Compiling md5-586-apple.S
+[589/1321] Compiling bio_ssl.cc
+[590/1321] Compiling chacha20_poly1305_x86_64-linux.S
+[591/1321] Compiling chacha20_poly1305_x86_64-apple.S
+[592/1321] Compiling err_data.cc
+[593/1321] Compiling chacha20_poly1305_armv8-win.S
+[594/1321] Compiling chacha20_poly1305_armv8-linux.S
+[595/1321] Compiling chacha-x86_64-linux.S
+[596/1321] Compiling chacha20_poly1305_armv8-apple.S
+[597/1321] Compiling chacha-x86_64-apple.S
+[598/1321] Compiling chacha-x86-linux.S
+[599/1321] Compiling chacha-x86-apple.S
+[600/1321] Compiling chacha-armv8-win.S
+[601/1321] Compiling chacha-armv8-linux.S
+[602/1321] Compiling chacha-armv4-linux.S
+[603/1321] Compiling chacha-armv8-apple.S
+[604/1321] Compiling aes128gcmsiv-x86_64-linux.S
+[605/1321] Compiling aes128gcmsiv-x86_64-apple.S
+[606/1321] Compiling x86_64-mont5-linux.S
+[607/1321] Compiling x86_64-mont5-apple.S
+[608/1321] Compiling x86_64-mont-linux.S
+[609/1321] Compiling x86_64-mont-apple.S
+[610/1321] Compiling x86-mont-linux.S
+[611/1321] Compiling x86-mont-apple.S
+[612/1321] Compiling vpaes-x86_64-linux.S
+[613/1321] Compiling vpaes-x86_64-apple.S
+[614/1321] Compiling vpaes-x86-linux.S
+[615/1321] Compiling vpaes-x86-apple.S
+[616/1321] Compiling vpaes-armv8-win.S
+[617/1321] Compiling vpaes-armv8-linux.S
+[618/1321] Compiling vpaes-armv8-apple.S
+[619/1321] Compiling vpaes-armv7-linux.S
+[620/1321] Compiling sha512-x86_64-linux.S
+[621/1321] Compiling sha512-x86_64-apple.S
+[622/1321] Compiling sha512-armv8-win.S
+[623/1321] Compiling sha512-armv8-linux.S
+[624/1321] Compiling sha512-armv4-linux.S
+[625/1321] Compiling sha512-armv8-apple.S
+[626/1321] Compiling sha512-586-linux.S
+[627/1321] Compiling sha512-586-apple.S
+[628/1321] Compiling sha256-x86_64-linux.S
+[629/1321] Compiling sha256-x86_64-apple.S
+[630/1321] Compiling sha256-armv8-win.S
+[631/1321] Compiling sha256-armv8-linux.S
+[632/1321] Compiling sha256-armv8-apple.S
+[633/1321] Compiling sha256-armv4-linux.S
+[634/1321] Compiling sha256-586-linux.S
+[635/1321] Compiling sha256-586-apple.S
+[636/1321] Compiling sha1-x86_64-linux.S
+[636/1321] Compiling sha1-x86_64-apple.S
+[638/1321] Compiling sha1-armv8-linux.S
+[638/1321] Compiling sha1-armv8-win.S
+[640/1321] Compiling sha1-armv4-large-linux.S
+[641/1321] Compiling sha1-armv8-apple.S
+[642/1321] Compiling sha1-586-linux.S
+[643/1321] Compiling sha1-586-apple.S
+[644/1321] Compiling rsaz-avx2-linux.S
+[645/1321] Compiling rsaz-avx2-apple.S
+[646/1321] Compiling rdrand-x86_64-linux.S
+[647/1321] Compiling rdrand-x86_64-apple.S
+[648/1321] Compiling p256_beeu-x86_64-asm-linux.S
+[649/1321] Compiling p256_beeu-x86_64-asm-apple.S
+[650/1321] Compiling p256_beeu-armv8-asm-win.S
+[651/1321] Compiling p256_beeu-armv8-asm-linux.S
+[652/1321] Compiling p256_beeu-armv8-asm-apple.S
+[653/1321] Compiling p256-x86_64-asm-linux.S
+[654/1321] Compiling p256-x86_64-asm-apple.S
+[655/1321] Compiling p256-armv8-asm-win.S
+[656/1321] Compiling p256-armv8-asm-linux.S
+[657/1321] Compiling p256-armv8-asm-apple.S
+[658/1321] Compiling ghashv8-armv8-win.S
+[659/1321] Compiling ghashv8-armv8-linux.S
+[660/1321] Compiling ghashv8-armv8-apple.S
+[661/1321] Compiling ghashv8-armv7-linux.S
+[662/1321] Compiling ghash-x86_64-linux.S
+[663/1321] Compiling ghash-x86_64-apple.S
+[664/1321] Compiling ghash-x86-linux.S
+[665/1321] Compiling ghash-x86-apple.S
+[666/1321] Compiling ghash-ssse3-x86_64-linux.S
+[667/1321] Compiling ghash-ssse3-x86_64-apple.S
+[667/1321] Compiling ghash-ssse3-x86-linux.S
+[669/1321] Compiling ghash-ssse3-x86-apple.S
+[670/1321] Compiling ghash-neon-armv8-win.S
+[671/1321] Compiling ghash-neon-armv8-linux.S
+[672/1321] Compiling ghash-neon-armv8-apple.S
+[673/1321] Compiling co-586-linux.S
+[673/1321] Compiling ghash-armv4-linux.S
+[675/1321] Compiling bsaes-armv7-linux.S
+[676/1321] Compiling co-586-apple.S
+[677/1321] Compiling bn-armv8-win.S
+[677/1321] Compiling bn-armv8-linux.S
+[679/1321] Compiling bn-586-linux.S
+[680/1321] Compiling bn-armv8-apple.S
+[681/1321] Compiling armv8-mont-win.S
+[681/1321] Compiling bn-586-apple.S
+[683/1321] Compiling armv8-mont-linux.S
+[684/1321] Compiling armv8-mont-apple.S
+[685/1321] Compiling armv4-mont-linux.S
+[686/1321] Compiling aesv8-gcm-armv8-win.S
+[687/1321] Compiling aesv8-gcm-armv8-linux.S
+[688/1321] Compiling aesv8-armv8-win.S
+[689/1321] Compiling aesv8-gcm-armv8-apple.S
+[690/1321] Compiling aesv8-armv8-linux.S
+[691/1321] Compiling aesv8-armv8-apple.S
+[692/1321] Compiling aesv8-armv7-linux.S
+[693/1321] Compiling aesni-x86_64-linux.S
+[694/1321] Compiling aesni-x86_64-apple.S
+[695/1321] Compiling aesni-x86-linux.S
+[696/1321] Compiling aesni-x86-apple.S
+[697/1321] Compiling aesni-gcm-x86_64-linux.S
+[698/1321] Compiling aesni-gcm-x86_64-apple.S
+[699/1321] Compiling aes-gcm-avx512-x86_64-linux.S
+[700/1321] Compiling aes-gcm-avx512-x86_64-apple.S
+[701/1321] Compiling aes-gcm-avx2-x86_64-linux.S
+[702/1321] Compiling aes-gcm-avx2-x86_64-apple.S
+[703/1321] Compiling xwing.cc
+[704/1321] Compiling x_x509a.cc
+[705/1321] Compiling x_x509.cc
+[706/1321] Compiling x_spki.cc
+[707/1321] Compiling x_sig.cc
+[708/1321] Compiling x_req.cc
+[709/1321] Compiling x_pubkey.cc
+[710/1321] Compiling x_name.cc
+[711/1321] Compiling x_exten.cc
+[712/1321] Compiling x_crl.cc
+[713/1321] Compiling x_attrib.cc
+[714/1321] Compiling x_all.cc
+[715/1321] Compiling x_algor.cc
+[716/1321] Compiling x509spki.cc
+[717/1321] Compiling x509rset.cc
+[718/1321] Compiling x509name.cc
+[719/1321] Compiling x509cset.cc
+[720/1321] Compiling x509_vpm.cc
+[721/1321] Compiling x509_vfy.cc
+[722/1321] Compiling x509_v3.cc
+[723/1321] Compiling x509_txt.cc
+[724/1321] Compiling x509_trs.cc
+[725/1321] Compiling x509_set.cc
+[726/1321] Compiling x509_req.cc
+[727/1321] Compiling x509_obj.cc
+[728/1321] Compiling x509_mtc.cc
+[729/1321] Compiling x509_lu.cc
+[730/1321] Compiling x509_ext.cc
+[731/1321] Compiling x509_def.cc
+[732/1321] Compiling x509_d2.cc
+[733/1321] Compiling x509_cmp.cc
+[734/1321] Compiling x509_att.cc
+[735/1321] Compiling x509.cc
+[736/1321] Compiling v3_utl.cc
+[737/1321] Compiling v3_skey.cc
+[738/1321] Compiling v3_purp.cc
+[739/1321] Compiling v3_prn.cc
+[740/1321] Compiling v3_pmaps.cc
+[741/1321] Compiling v3_pcons.cc
+[742/1321] Compiling v3_ocsp.cc
+[743/1321] Compiling v3_ncons.cc
+[744/1321] Compiling v3_lib.cc
+[745/1321] Compiling v3_int.cc
+[746/1321] Compiling v3_info.cc
+[747/1321] Compiling v3_ia5.cc
+[748/1321] Compiling v3_genn.cc
+[749/1321] Compiling v3_extku.cc
+[750/1321] Compiling v3_enum.cc
+[751/1321] Compiling v3_crld.cc
+[752/1321] Compiling v3_cpols.cc
+[753/1321] Compiling v3_conf.cc
+[754/1321] Compiling v3_bitst.cc
+[755/1321] Compiling v3_bcons.cc
+[756/1321] Compiling v3_alt.cc
+[757/1321] Compiling v3_akeya.cc
+[758/1321] Compiling v3_akey.cc
+[759/1321] Compiling t_x509a.cc
+[760/1321] Compiling t_x509.cc
+[761/1321] Compiling t_req.cc
+[762/1321] Compiling t_crl.cc
+[763/1321] Compiling rsa_pss.cc
+[764/1321] Compiling policy.cc
+[765/1321] Compiling name_print.cc
+[766/1321] Compiling i2d_pr.cc
+[767/1321] Compiling by_file.cc
+[768/1321] Compiling by_dir.cc
+[769/1321] Compiling asn1_gen.cc
+[770/1321] Compiling algorithm.cc
+[771/1321] Compiling a_verify.cc
+[772/1321] Compiling a_sign.cc
+[773/1321] Compiling a_digest.cc
+[774/1321] Compiling voprf.cc
+[775/1321] Compiling trust_token.cc
+[776/1321] Compiling pmbtoken.cc
+[777/1321] Compiling thread_win.cc
+[778/1321] Compiling thread_pthread.cc
+[779/1321] Compiling thread_none.cc
+[780/1321] Compiling thread.cc
+[781/1321] Compiling stack.cc
+[782/1321] Compiling spake2plus.cc
+[783/1321] Compiling slhdsa.cc
+[784/1321] Compiling siphash.cc
+[785/1321] Compiling sha512.cc
+[786/1321] Compiling sha256.cc
+[787/1321] Compiling sha1.cc
+[788/1321] Compiling rsa_print.cc
+[789/1321] Compiling rsa_extra.cc
+[790/1321] Compiling rsa_crypt.cc
+[791/1321] Compiling rsa_asn1.cc
+[792/1321] Compiling refcount.cc
+[793/1321] Compiling rc4.cc
+[794/1321] Compiling windows.cc
+[795/1321] Compiling urandom.cc
+[796/1321] Compiling trusty.cc
+[796/1321] Compiling rand.cc
+[798/1321] Compiling passive.cc
+[799/1321] Compiling ios.cc
+[800/1321] Compiling getentropy.cc
+[801/1321] Compiling forkunsafe.cc
+[802/1321] Compiling fork_detect.cc
+[803/1321] Compiling deterministic.cc
+[804/1321] Compiling pool.cc
+[805/1321] Compiling poly1305_arm_asm.S
+[806/1321] Compiling poly1305_vec.cc
+[807/1321] Compiling poly1305_arm.cc
+[808/1321] Compiling poly1305.cc
+[809/1321] Compiling pkcs8_x509.cc
+[810/1321] Compiling pkcs8.cc
+[811/1321] Compiling p5_pbev2.cc
+[812/1321] Compiling pkcs7_x509.cc
+[813/1321] Compiling pkcs7.cc
+[814/1321] Compiling pem_xaux.cc
+[815/1321] Compiling pem_x509.cc
+[816/1321] Compiling pem_pkey.cc
+[817/1321] Compiling pem_pk8.cc
+[818/1321] Compiling pem_oth.cc
+[819/1321] Compiling pem_lib.cc
+[820/1321] Compiling pem_info.cc
+[821/1321] Compiling pem_all.cc
+[822/1321] Compiling obj_xref.cc
+[823/1321] Compiling mlkem.cc
+[824/1321] Compiling obj.cc
+[825/1321] Compiling mldsa.cc
+[826/1321] Compiling mem.cc
+[827/1321] Compiling md5.cc
+[828/1321] Compiling md4.cc
+[829/1321] Compiling lhash.cc
+[830/1321] Compiling poly_rq_mul.S
+[831/1321] Compiling hrss.cc
+[832/1321] Compiling hpke.cc
+[833/1321] Compiling fips_shared_support.cc
+[834/1321] Compiling fuzzer_mode.cc
+[835/1321] Compiling ex_data.cc
+[836/1321] Compiling sign.cc
+[837/1321] Compiling scrypt.cc
+[838/1321] Compiling print.cc
+[839/1321] Compiling pbkdf.cc
+[840/1321] Compiling bcm.cc
+[841/1321] Compiling p_x25519.cc
+[842/1321] Compiling p_xwing.cc
+[843/1321] Compiling p_mlkem.cc
+[844/1321] Compiling p_rsa.cc
+[845/1321] Compiling p_hkdf.cc
+[846/1321] Compiling p_mldsa.cc
+[847/1321] Compiling p_ed25519.cc
+[848/1321] Compiling p_ec.cc
+[849/1321] Compiling p_dsa.cc
+[850/1321] Compiling p_dh.cc
+[851/1321] Compiling evp_kem.cc
+[852/1321] Compiling evp_ctx.cc
+[853/1321] Compiling evp.cc
+[854/1321] Compiling evp_asn1.cc
+[855/1321] Compiling engine.cc
+[856/1321] Compiling err.cc
+[857/1321] Compiling ecdsa_p1363.cc
+[858/1321] Compiling ecdsa_asn1.cc
+[859/1321] Compiling ecdh.cc
+[860/1321] Compiling hash_to_curve.cc
+[861/1321] Compiling ec_derive.cc
+[862/1321] Compiling ec_asn1.cc
+[863/1321] Compiling dsa_asn1.cc
+[864/1321] Compiling dsa.cc
+[865/1321] Compiling digest_extra.cc
+[866/1321] Compiling params.cc
+[867/1321] Compiling dh_asn1.cc
+[868/1321] Compiling des.cc
+[869/1321] Compiling spake25519.cc
+[870/1321] Compiling curve25519_64_adx.cc
+[871/1321] Compiling x25519-asm-arm.S
+[872/1321] Compiling curve25519.cc
+[873/1321] Compiling crypto.cc
+[874/1321] Compiling cpu_intel.cc
+[875/1321] Compiling cpu_arm_linux.cc
+[876/1321] Compiling cpu_arm_freebsd.cc
+[877/1321] Compiling cpu_aarch64_win.cc
+[878/1321] Compiling cpu_aarch64_sysreg.cc
+[879/1321] Compiling cpu_aarch64_openbsd.cc
+[880/1321] Compiling cpu_aarch64_linux.cc
+[881/1321] Compiling cpu_aarch64_fuchsia.cc
+[882/1321] Compiling cpu_aarch64_apple.cc
+[883/1321] Compiling conf.cc
+[884/1321] Compiling cms.cc
+[885/1321] Compiling tls_cbc.cc
+[886/1321] Compiling get_cipher.cc
+[887/1321] Compiling e_tls.cc
+[888/1321] Compiling e_rc4.cc
+[889/1321] Compiling e_rc2.cc
+[890/1321] Compiling e_null.cc
+[891/1321] Compiling e_des.cc
+[892/1321] Compiling e_chacha20poly1305.cc
+[893/1321] Compiling e_aesgcmsiv.cc
+[894/1321] Compiling e_aeseax.cc
+[895/1321] Compiling derive_key.cc
+[896/1321] Compiling e_aesctrhmac.cc
+[897/1321] Compiling chacha.cc
+[898/1321] Compiling unicode.cc
+[899/1321] Compiling cbs.cc
+[900/1321] Compiling cbb.cc
+[901/1321] Compiling ber.cc
+[902/1321] Compiling asn1_compat.cc
+[903/1321] Compiling buf.cc
+[904/1321] Compiling sqrt.cc
+[905/1321] Compiling exponentiation.cc
+[906/1321] Compiling div.cc
+[907/1321] Compiling convert.cc
+[908/1321] Compiling bn_asn1.cc
+[909/1321] Compiling blake2.cc
+[910/1321] Compiling socket_helper.cc
+[911/1321] Compiling printf.cc
+[912/1321] Compiling socket.cc
+[913/1321] Compiling pair.cc
+[914/1321] Compiling hexdump.cc
+[915/1321] Compiling file.cc
+[916/1321] Compiling fd.cc
+[917/1321] Compiling errno.cc
+[918/1321] Compiling connect.cc
+[919/1321] Compiling bio_mem.cc
+[920/1321] Compiling bio.cc
+[921/1321] Compiling base64.cc
+[922/1321] Compiling tasn_utl.cc
+[923/1321] Compiling tasn_typ.cc
+[924/1321] Compiling tasn_new.cc
+[925/1321] Compiling tasn_fre.cc
+[926/1321] Compiling tasn_enc.cc
+[927/1321] Compiling tasn_dec.cc
+[928/1321] Compiling posix_time.cc
+[929/1321] Compiling f_string.cc
+[930/1321] Compiling f_int.cc
+[931/1321] Compiling asn_pack.cc
+[932/1321] Compiling asn1_par.cc
+[933/1321] Compiling asn1_lib.cc
+[934/1321] Compiling a_utctm.cc
+[935/1321] Compiling a_type.cc
+[935/1321] Compiling a_time.cc
+[937/1321] Compiling a_strnid.cc
+[938/1321] Compiling a_strex.cc
+[939/1321] Compiling a_octet.cc
+[940/1321] Compiling a_object.cc
+[941/1321] Compiling a_mbstr.cc
+[942/1321] Compiling a_int.cc
+[943/1321] Compiling a_i2d_fp.cc
+[944/1321] Compiling a_gentm.cc
+[945/1321] Compiling a_dup.cc
+[946/1321] Compiling a_d2i_fp.cc
+[947/1321] Compiling a_bool.cc
+[948/1321] Compiling a_bitstr.cc
+[949/1321] Compiling aes.cc
+[950/1321] Compiling c-nioatomics.c
+[951/1321] Compiling CGRPCNIOTransportZlib empty.c
+[952/1321] Compiling fiat_p256_adx_sqr.S
+[953/1321] Compiling fiat_p256_adx_mul.S
+[954/1321] Compiling fiat_curve25519_adx_square.S
+[955/1321] Compiling fiat_curve25519_adx_mul.S
+[956/1321] Compiling md5-x86_64-linux.S
+[957/1321] Compiling md5-x86_64-apple.S
+[958/1321] Compiling md5-586-linux.S
+[959/1321] Compiling md5-586-apple.S
+[960/1321] Compiling c-atomics.c
+[961/1321] Compiling chacha20_poly1305_x86_64-linux.S
+[962/1325] Compiling err_data.cc
+[963/1325] Compiling chacha20_poly1305_x86_64-apple.S
+[964/1325] Compiling chacha20_poly1305_armv8-win.S
+[965/1325] Compiling chacha20_poly1305_armv8-linux.S
+[966/1325] Compiling chacha20_poly1305_armv8-apple.S
+[967/1325] Compiling chacha-x86_64-linux.S
+[968/1325] Compiling chacha-x86_64-apple.S
+[969/1325] Compiling chacha-x86-linux.S
+[970/1325] Compiling chacha-x86-apple.S
+[971/1325] Compiling chacha-armv8-win.S
+[972/1325] Compiling chacha-armv8-linux.S
+[973/1325] Compiling chacha-armv8-apple.S
+[974/1325] Compiling chacha-armv4-linux.S
+[975/1325] Compiling aes128gcmsiv-x86_64-linux.S
+[976/1325] Compiling aes128gcmsiv-x86_64-apple.S
+[977/1325] Compiling x86_64-mont5-linux.S
+[979/1325] Compiling NIOConcurrencyHelpers NIOAtomic.swift
+[980/1325] Compiling NIOConcurrencyHelpers NIOLock.swift
+[981/1325] Compiling NIOConcurrencyHelpers NIOLockedValueBox.swift
+[982/1325] Emitting module NIOConcurrencyHelpers
+[982/1325] Compiling x86_64-mont5-apple.S
+[983/1328] Compiling x86_64-mont-linux.S
+[984/1328] Compiling x86_64-mont-apple.S
+[985/1328] Compiling x86-mont-linux.S
+[986/1328] Compiling x86-mont-apple.S
+[987/1328] Compiling vpaes-x86_64-linux.S
+[988/1328] Compiling vpaes-x86_64-apple.S
+[989/1328] Compiling vpaes-x86-linux.S
+[990/1328] Compiling vpaes-x86-apple.S
+[991/1328] Compiling vpaes-armv8-win.S
+[992/1328] Compiling vpaes-armv8-linux.S
+[993/1328] Compiling vpaes-armv8-apple.S
+[994/1328] Compiling vpaes-armv7-linux.S
+[995/1328] Compiling sha512-x86_64-linux.S
+[996/1328] Compiling sha512-x86_64-apple.S
+[997/1328] Compiling sha512-armv8-win.S
+[999/1328] Compiling NIOConcurrencyHelpers NIOThreadPoolWorkAvailable.swift
+[1000/1328] Compiling NIOConcurrencyHelpers atomics.swift
+[1001/1328] Compiling NIOConcurrencyHelpers lock.swift
+[1001/1328] Compiling sha512-armv8-linux.S
+[1002/1328] Compiling sha512-armv4-linux.S
+[1003/1328] Compiling sha512-armv8-apple.S
+[1004/1328] Compiling sha512-586-linux.S
+[1005/1328] Compiling sha512-586-apple.S
+[1006/1328] Compiling sha256-x86_64-linux.S
+[1007/1328] Compiling sha256-x86_64-apple.S
+[1008/1328] Compiling sha256-armv8-linux.S
+[1009/1328] Compiling sha256-armv8-win.S
+[1010/1328] Compiling sha256-armv4-linux.S
+[1011/1328] Compiling sha256-armv8-apple.S
+[1012/1328] Compiling sha256-586-apple.S
+[1013/1328] Compiling sha256-586-linux.S
+[1014/1328] Compiling sha1-x86_64-linux.S
+[1015/1328] Compiling sha1-x86_64-apple.S
+[1016/1328] Compiling sha1-armv8-win.S
+[1017/1328] Compiling sha1-armv8-linux.S
+[1018/1328] Compiling sha1-armv8-apple.S
+[1019/1328] Compiling sha1-armv4-large-linux.S
+[1020/1328] Compiling sha1-586-linux.S
+[1021/1328] Compiling sha1-586-apple.S
+[1022/1328] Compiling rsaz-avx2-linux.S
+[1023/1328] Compiling rsaz-avx2-apple.S
+[1024/1328] Compiling rdrand-x86_64-linux.S
+[1024/1328] Compiling rdrand-x86_64-apple.S
+[1026/1328] Compiling p256_beeu-x86_64-asm-apple.S
+[1027/1328] Compiling p256_beeu-x86_64-asm-linux.S
+[1028/1328] Compiling p256_beeu-armv8-asm-win.S
+[1028/1328] Compiling p256_beeu-armv8-asm-linux.S
+[1030/1328] Compiling p256_beeu-armv8-asm-apple.S
+[1031/1328] Compiling p256-x86_64-asm-linux.S
+[1032/1328] Compiling p256-x86_64-asm-apple.S
+[1033/1328] Compiling p256-armv8-asm-win.S
+[1034/1328] Compiling p256-armv8-asm-linux.S
+[1035/1328] Compiling p256-armv8-asm-apple.S
+[1036/1328] Compiling ghashv8-armv8-win.S
+[1037/1328] Compiling ghashv8-armv8-linux.S
+[1038/1328] Compiling ghashv8-armv8-apple.S
+[1039/1328] Compiling ghashv8-armv7-linux.S
+[1040/1328] Compiling ghash-x86_64-linux.S
+[1041/1328] Compiling ghash-x86_64-apple.S
+[1042/1328] Compiling ghash-x86-linux.S
+[1043/1328] Compiling ghash-x86-apple.S
+[1044/1328] Compiling ghash-ssse3-x86_64-linux.S
+[1045/1328] Compiling ghash-ssse3-x86_64-apple.S
+[1046/1328] Compiling ghash-ssse3-x86-linux.S
+[1047/1328] Compiling ghash-ssse3-x86-apple.S
+[1048/1328] Compiling ghash-neon-armv8-win.S
+[1049/1328] Compiling ghash-neon-armv8-linux.S
+[1050/1328] Compiling ghash-neon-armv8-apple.S
+[1051/1328] Compiling ghash-armv4-linux.S
+[1052/1328] Compiling co-586-linux.S
+[1053/1328] Compiling co-586-apple.S
+[1054/1328] Compiling bsaes-armv7-linux.S
+[1055/1328] Compiling bn-armv8-win.S
+[1056/1328] Compiling bn-armv8-linux.S
+[1057/1328] Compiling bn-armv8-apple.S
+[1058/1328] Compiling bn-586-linux.S
+[1059/1328] Compiling bn-586-apple.S
+[1060/1328] Compiling armv8-mont-win.S
+[1061/1328] Compiling armv8-mont-linux.S
+[1062/1328] Compiling armv8-mont-apple.S
+[1063/1328] Compiling armv4-mont-linux.S
+[1064/1328] Compiling aesv8-gcm-armv8-win.S
+[1065/1328] Compiling aesv8-gcm-armv8-linux.S
+[1066/1328] Compiling aesv8-armv8-win.S
+[1067/1328] Compiling aesv8-gcm-armv8-apple.S
+[1068/1328] Compiling aesv8-armv8-apple.S
+[1069/1328] Compiling aesv8-armv8-linux.S
+[1070/1328] Compiling aesv8-armv7-linux.S
+[1071/1328] Compiling aesni-x86_64-linux.S
+[1072/1328] Compiling aesni-x86_64-apple.S
+[1073/1328] Compiling aesni-x86-linux.S
+[1074/1328] Compiling aesni-x86-apple.S
+[1075/1328] Compiling aesni-gcm-x86_64-linux.S
+[1076/1328] Compiling aes-gcm-avx512-x86_64-linux.S
+[1077/1328] Compiling aesni-gcm-x86_64-apple.S
+[1078/1328] Compiling aes-gcm-avx2-x86_64-linux.S
+[1079/1328] Compiling aes-gcm-avx512-x86_64-apple.S
+[1080/1328] Compiling aes-gcm-avx2-x86_64-apple.S
+[1081/1328] Compiling xwing.cc
+[1082/1328] Compiling x_x509a.cc
+[1083/1328] Compiling x_x509.cc
+[1084/1328] Compiling x_spki.cc
+[1085/1328] Compiling x_sig.cc
+[1086/1328] Compiling x_req.cc
+[1087/1328] Compiling x_pubkey.cc
+[1088/1328] Compiling x_name.cc
+[1089/1328] Compiling x_exten.cc
+[1090/1328] Compiling x_crl.cc
+[1091/1328] Compiling x_attrib.cc
+[1092/1328] Compiling x_algor.cc
+[1093/1328] Compiling x_all.cc
+[1094/1328] Compiling x509rset.cc
+[1095/1328] Compiling x509spki.cc
+[1096/1328] Compiling x509cset.cc
+[1097/1328] Compiling x509name.cc
+[1098/1328] Compiling x509_vpm.cc
+[1099/1328] Compiling x509_vfy.cc
+[1100/1328] Compiling x509_v3.cc
+[1101/1328] Compiling x509_txt.cc
+[1102/1328] Compiling x509_trs.cc
+[1103/1328] Compiling x509_set.cc
+[1104/1328] Compiling x509_obj.cc
+[1105/1328] Compiling x509_req.cc
+[1106/1328] Compiling x509_ext.cc
+[1107/1328] Compiling x509_lu.cc
+[1108/1328] Compiling x509_def.cc
+[1109/1328] Compiling x509_d2.cc
+[1110/1328] Compiling x509_cmp.cc
+[1111/1328] Compiling x509_att.cc
+[1112/1328] Compiling x509.cc
+[1113/1328] Compiling v3_utl.cc
+[1114/1328] Compiling v3_skey.cc
+[1115/1328] Compiling v3_purp.cc
+[1116/1328] Compiling v3_prn.cc
+[1117/1328] Compiling v3_pmaps.cc
+[1118/1328] Compiling v3_pcons.cc
+[1119/1328] Compiling v3_ocsp.cc
+[1120/1328] Compiling v3_ncons.cc
+[1121/1328] Compiling v3_lib.cc
+[1122/1328] Compiling v3_int.cc
+[1123/1328] Compiling v3_info.cc
+[1124/1328] Compiling v3_ia5.cc
+[1125/1328] Compiling v3_genn.cc
+[1126/1328] Compiling v3_extku.cc
+[1127/1328] Compiling v3_enum.cc
+[1128/1328] Compiling v3_crld.cc
+[1129/1328] Compiling v3_cpols.cc
+[1130/1328] Compiling v3_conf.cc
+[1131/1328] Compiling v3_bitst.cc
+[1132/1328] Compiling v3_bcons.cc
+[1133/1328] Compiling v3_alt.cc
+[1134/1328] Compiling v3_akeya.cc
+[1135/1328] Compiling v3_akey.cc
+[1136/1328] Compiling t_x509a.cc
+[1137/1328] Compiling t_x509.cc
+[1138/1328] Compiling t_req.cc
+[1139/1328] Compiling t_crl.cc
+[1140/1328] Compiling rsa_pss.cc
+[1141/1328] Compiling policy.cc
+[1142/1328] Compiling i2d_pr.cc
+[1143/1328] Compiling name_print.cc
+[1144/1328] Compiling by_file.cc
+[1145/1328] Compiling by_dir.cc
+[1146/1328] Compiling asn1_gen.cc
+[1147/1328] Compiling algorithm.cc
+[1148/1328] Compiling a_verify.cc
+[1149/1328] Compiling a_sign.cc
+[1150/1328] Compiling a_digest.cc
+[1151/1328] Compiling voprf.cc
+[1152/1328] Compiling trust_token.cc
+[1153/1328] Compiling pmbtoken.cc
+[1154/1328] Compiling thread_win.cc
+[1155/1328] Compiling thread_pthread.cc
+[1156/1328] Compiling thread_none.cc
+[1157/1328] Compiling thread.cc
+[1158/1328] Compiling stack.cc
+[1159/1328] Compiling spake2plus.cc
+[1160/1328] Compiling slhdsa.cc
+[1161/1328] Compiling siphash.cc
+[1162/1328] Compiling sha512.cc
+[1163/1328] Compiling sha256.cc
+[1164/1328] Compiling sha1.cc
+[1165/1328] Compiling rsa_print.cc
+[1166/1328] Compiling rsa_extra.cc
+[1167/1328] Compiling rsa_crypt.cc
+[1168/1328] Compiling refcount.cc
+[1169/1328] Compiling rsa_asn1.cc
+[1170/1328] Compiling rc4.cc
+[1171/1328] Compiling windows.cc
+[1172/1328] Compiling urandom.cc
+[1173/1328] Compiling trusty.cc
+[1174/1328] Compiling rand.cc
+[1175/1328] Compiling passive.cc
+[1176/1328] Compiling ios.cc
+[1177/1328] Compiling getentropy.cc
+[1178/1328] Compiling forkunsafe.cc
+[1179/1328] Compiling fork_detect.cc
+[1180/1328] Compiling deterministic.cc
+[1181/1328] Compiling pool.cc
+[1182/1328] Compiling poly1305_arm_asm.S
+[1183/1328] Compiling poly1305_vec.cc
+[1184/1328] Compiling poly1305_arm.cc
+[1185/1328] Compiling poly1305.cc
+[1186/1328] Compiling pkcs8_x509.cc
+[1187/1328] Compiling pkcs8.cc
+[1188/1328] Compiling p5_pbev2.cc
+[1189/1328] Compiling pkcs7_x509.cc
+[1190/1328] Compiling pkcs7.cc
+[1191/1328] Compiling pem_xaux.cc
+[1192/1328] Compiling pem_x509.cc
+[1193/1328] Compiling pem_pkey.cc
+[1194/1328] Compiling pem_pk8.cc
+[1195/1328] Compiling pem_oth.cc
+[1196/1328] Compiling pem_lib.cc
+[1197/1328] Compiling pem_info.cc
+[1198/1328] Compiling pem_all.cc
+[1199/1328] Compiling obj_xref.cc
+[1200/1328] Compiling mlkem.cc
+[1201/1328] Compiling obj.cc
+[1202/1328] Compiling mldsa.cc
+[1203/1328] Compiling mem.cc
+[1204/1328] Compiling md5.cc
+[1205/1328] Compiling md4.cc
+[1206/1328] Compiling lhash.cc
+[1207/1328] Compiling kyber.cc
+[1208/1328] Compiling poly_rq_mul.S
+[1209/1328] Compiling hrss.cc
+[1210/1328] Compiling hpke.cc
+[1211/1328] Compiling fips_shared_support.cc
+[1212/1328] Compiling fuzzer_mode.cc
+[1213/1328] Compiling ex_data.cc
+[1214/1328] Compiling sign.cc
+[1215/1328] Compiling scrypt.cc
+[1216/1328] Compiling print.cc
+[1217/1328] Compiling bcm.cc
+[1218/1328] Compiling pbkdf.cc
+[1219/1328] Compiling p_x25519_asn1.cc
+[1220/1328] Compiling p_x25519.cc
+[1221/1328] Compiling p_rsa_asn1.cc
+[1222/1328] Compiling p_rsa.cc
+[1223/1328] Compiling p_hkdf.cc
+[1224/1328] Compiling p_ed25519_asn1.cc
+[1225/1328] Compiling p_ed25519.cc
+[1226/1328] Compiling p_ec_asn1.cc
+[1227/1328] Compiling p_ec.cc
+[1228/1328] Compiling p_dsa_asn1.cc
+[1229/1328] Compiling p_dh_asn1.cc
+[1230/1328] Compiling p_dh.cc
+[1231/1328] Compiling evp_ctx.cc
+[1232/1328] Compiling evp_asn1.cc
+[1233/1328] Compiling evp.cc
+[1234/1328] Compiling err.cc
+[1235/1328] Compiling engine.cc
+[1236/1328] Compiling ecdsa_p1363.cc
+[1237/1328] Compiling ecdsa_asn1.cc
+[1238/1328] Compiling ecdh.cc
+[1239/1328] Compiling hash_to_curve.cc
+[1240/1328] Compiling ec_derive.cc
+[1241/1328] Compiling ec_asn1.cc
+[1242/1328] Compiling dsa_asn1.cc
+[1243/1328] Compiling dsa.cc
+[1244/1328] Compiling digest_extra.cc
+[1245/1328] Compiling params.cc
+[1246/1328] Compiling dh_asn1.cc
+[1247/1328] Compiling des.cc
+[1248/1328] Compiling spake25519.cc
+[1249/1328] Compiling curve25519_64_adx.cc
+[1250/1328] Compiling x25519-asm-arm.S
+[1251/1328] Compiling curve25519.cc
+[1252/1328] Compiling crypto.cc
+[1253/1328] Compiling cpu_intel.cc
+[1254/1328] Compiling cpu_arm_linux.cc
+[1255/1328] Compiling cpu_arm_freebsd.cc
+[1256/1328] Compiling cpu_aarch64_win.cc
+[1257/1328] Compiling cpu_aarch64_sysreg.cc
+[1258/1328] Compiling cpu_aarch64_openbsd.cc
+[1259/1328] Compiling cpu_aarch64_linux.cc
+[1260/1328] Compiling cpu_aarch64_fuchsia.cc
+[1261/1328] Compiling cpu_aarch64_apple.cc
+[1262/1328] Compiling conf.cc
+[1263/1328] Compiling tls_cbc.cc
+[1264/1328] Compiling cms.cc
+[1265/1328] Compiling get_cipher.cc
+[1266/1328] Compiling e_tls.cc
+[1267/1328] Compiling e_rc4.cc
+[1268/1328] Compiling e_rc2.cc
+[1269/1328] Compiling e_null.cc
+[1270/1328] Compiling e_des.cc
+[1271/1328] Compiling e_chacha20poly1305.cc
+[1272/1328] Compiling e_aesgcmsiv.cc
+[1273/1328] Compiling e_aeseax.cc
+[1274/1328] Compiling e_aesctrhmac.cc
+[1275/1328] Compiling derive_key.cc
+[1276/1328] Compiling chacha.cc
+[1277/1328] Compiling unicode.cc
+[1278/1328] Compiling cbs.cc
+[1279/1328] Compiling cbb.cc
+[1280/1328] Compiling ber.cc
+[1281/1328] Compiling buf.cc
+[1282/1328] Compiling asn1_compat.cc
+[1283/1328] Compiling sqrt.cc
+[1284/1328] Compiling exponentiation.cc
+[1285/1328] Compiling div.cc
+[1286/1328] Compiling convert.cc
+[1287/1328] Compiling bn_asn1.cc
+[1288/1328] Compiling blake2.cc
+[1289/1328] Compiling printf.cc
+[1290/1328] Compiling pair.cc
+[1291/1328] Compiling hexdump.cc
+[1292/1328] Compiling file.cc
+[1293/1328] Compiling fd.cc
+[1294/1328] Compiling errno.cc
+[1295/1328] Compiling bio_mem.cc
+[1296/1328] Compiling bio.cc
+[1297/1328] Compiling base64.cc
+[1298/1328] Compiling tasn_utl.cc
+[1299/1328] Compiling tasn_typ.cc
+[1300/1328] Compiling tasn_new.cc
+[1301/1328] Compiling tasn_fre.cc
+[1302/1328] Compiling tasn_enc.cc
+[1303/1328] Compiling tasn_dec.cc
+[1304/1328] Compiling posix_time.cc
+[1305/1328] Compiling f_string.cc
+[1306/1328] Compiling f_int.cc
+[1307/1328] Compiling asn_pack.cc
+[1308/1328] Compiling asn1_par.cc
+[1309/1328] Compiling asn1_lib.cc
+[1310/1328] Compiling a_utctm.cc
+[1311/1328] Compiling a_type.cc
+[1312/1328] Compiling a_time.cc
+[1313/1328] Compiling a_strnid.cc
+[1314/1328] Compiling a_strex.cc
+[1315/1328] Compiling a_octet.cc
+[1316/1328] Compiling a_object.cc
+[1317/1328] Compiling a_mbstr.cc
+[1318/1328] Compiling a_int.cc
+[1319/1328] Compiling a_i2d_fp.cc
+[1320/1328] Compiling a_dup.cc
+[1321/1328] Compiling a_gentm.cc
+[1322/1328] Compiling a_d2i_fp.cc
+[1323/1328] Compiling a_bool.cc
+[1324/1328] Compiling aes.cc
+[1325/1328] Write sources
+[1327/1328] Compiling a_bitstr.cc
+[1329/1360] Compiling AsyncAlgorithms AsyncAdjacentPairsSequence.swift
+[1330/1360] Compiling AsyncAlgorithms AsyncBufferedByteIterator.swift
+[1331/1360] Compiling AsyncAlgorithms AsyncChain2Sequence.swift
+[1332/1360] Compiling AsyncAlgorithms AsyncChain3Sequence.swift
+[1333/1360] Compiling AsyncAlgorithms AsyncChunkedByGroupSequence.swift
+[1334/1360] Compiling AsyncAlgorithms AsyncChunkedOnProjectionSequence.swift
+[1335/1360] Compiling AsyncAlgorithms AsyncChunksOfCountOrSignalSequence.swift
+[1336/1360] Compiling AsyncAlgorithms AsyncChunksOfCountSequence.swift
+[1337/1360] Compiling AsyncAlgorithms AsyncCompactedSequence.swift
+[1338/1360] Compiling AsyncAlgorithms AsyncExclusiveReductionsSequence.swift
+[1339/1360] Emitting module Atomics
+[1340/1369] Emitting module AsyncAlgorithms
+[1351/1369] Compiling Atomics AtomicValue.swift
+[1352/1369] Compiling Atomics AtomicMemoryOrderings.swift
+[1353/1369] Compiling Atomics DoubleWord.swift
+[1354/1369] Compiling Atomics ManagedAtomic.swift
+[1355/1369] Compiling Atomics ManagedAtomicLazyReference.swift
+[1356/1369] Compiling Atomics UnsafeAtomic.swift
+[1357/1369] Compiling Atomics UnsafeAtomicLazyReference.swift
+[1358/1369] Compiling Atomics IntegerOperations.swift
+[1359/1369] Compiling Atomics Unmanaged extensions.swift
+[1360/1369] Compiling AsyncAlgorithms AsyncThrowingInclusiveReductionsSequence.swift
+[1370/1414] Emitting module CryptoBoringWrapper
+[1371/1414] Compiling CryptoBoringWrapper BoringSSLAEAD.swift
+[1372/1414] Compiling CryptoBoringWrapper CryptoKitErrors_boring.swift
+[1373/1414] Compiling CryptoBoringWrapper EllipticCurve.swift
+[1374/1414] Compiling CryptoBoringWrapper EllipticCurvePoint.swift
+[1375/1414] Compiling CryptoBoringWrapper ArbitraryPrecisionInteger.swift
+[1376/1418] Compiling CryptoBoringWrapper Data+Span.swift
+[1377/1418] Compiling CryptoBoringWrapper FiniteFieldArithmeticContext.swift
+[1378/1418] Compiling CryptoBoringWrapper RandomBytes.swift
+[1379/1418] Compiling CryptoBoringWrapper resource_bundle_accessor.swift
+[1380/1418] Compiling AsyncAlgorithms AsyncTimerSequence.swift
+[1381/1418] Compiling AsyncAlgorithms AsyncBufferSequence.swift
+[1382/1418] Compiling AsyncAlgorithms BoundedBufferStateMachine.swift
+[1383/1418] Compiling AsyncAlgorithms BoundedBufferStorage.swift
+[1384/1418] Compiling AsyncAlgorithms UnboundedBufferStateMachine.swift
+[1385/1418] Compiling AsyncAlgorithms UnboundedBufferStorage.swift
+[1386/1418] Compiling AsyncAlgorithms AsyncChannel.swift
+[1387/1418] Compiling AsyncAlgorithms AsyncThrowingChannel.swift
+[1388/1418] Compiling AsyncAlgorithms ChannelStateMachine.swift
+[1389/1418] Compiling AsyncAlgorithms ChannelStorage.swift
+[1390/1418] Compiling AsyncAlgorithms AsyncCombineLatest2Sequence.swift
+[1391/1418] Compiling AsyncAlgorithms AsyncCombineLatest3Sequence.swift
+[1392/1418] Compiling AsyncAlgorithms CombineLatestStateMachine.swift
+[1393/1418] Compiling AsyncAlgorithms CombineLatestStorage.swift
+[1394/1418] Compiling AsyncAlgorithms AsyncDebounceSequence.swift
+[1395/1418] Compiling AsyncAlgorithms DebounceStateMachine.swift
+[1396/1418] Compiling AsyncAlgorithms DebounceStorage.swift
+[1397/1418] Compiling AsyncAlgorithms Dictionary.swift
+[1398/1418] Compiling AsyncAlgorithms AsyncFlatMapLatestSequence.swift
+[1399/1418] Compiling AsyncAlgorithms FlatMapLatestStateMachine.swift
+[1400/1443] Compiling AsyncAlgorithms FlatMapLatestStorage.swift
+[1401/1443] Compiling AsyncAlgorithms Disconnected.swift
+[1402/1443] Compiling AsyncAlgorithms _TinyArray.swift
+[1403/1443] Compiling AsyncAlgorithms AsyncInterspersedSequence.swift
+[1404/1443] Compiling AsyncAlgorithms Locking.swift
+[1405/1443] Compiling AsyncAlgorithms AsyncMerge2Sequence.swift
+[1406/1443] Compiling AsyncAlgorithms AsyncMerge3Sequence.swift
+[1407/1443] Compiling AsyncAlgorithms MergeStateMachine.swift
+[1408/1443] Compiling AsyncAlgorithms MergeStorage.swift
+[1409/1443] Compiling AsyncAlgorithms MultiProducerSingleConsumerAsyncChannel+Internal.swift
+[1410/1443] Compiling AsyncAlgorithms MultiProducerSingleConsumerAsyncChannel.swift
+[1411/1443] Compiling AsyncAlgorithms RangeReplaceableCollection.swift
+[1412/1443] Compiling AsyncAlgorithms Rethrow.swift
+[1413/1443] Compiling AsyncAlgorithms SetAlgebra.swift
+[1414/1443] Compiling AsyncAlgorithms UnsafeTransfer.swift
+[1415/1443] Compiling AsyncAlgorithms AsyncZip2Sequence.swift
+[1416/1443] Compiling AsyncAlgorithms AsyncZip3Sequence.swift
+[1417/1443] Compiling AsyncAlgorithms ZipStateMachine.swift
+[1418/1443] Compiling AsyncAlgorithms ZipStorage.swift
+[1419/1469] Emitting module CryptoExtras
+[1420/1469] Compiling CryptoExtras AES_CBC.swift
+[1421/1469] Compiling CryptoExtras AES_CFB.swift
+[1422/1469] Compiling CryptoExtras AES_CTR.swift
+[1423/1469] Compiling CryptoExtras AES_GCM+Extensions.swift
+[1424/1469] Compiling CryptoExtras AES_GCM_SIV.swift
+[1425/1469] Compiling CryptoExtras Block Function.swift
+[1426/1469] Compiling CryptoExtras AES_CBC_boring.swift
+[1427/1469] Compiling CryptoExtras AES_CFB_boring.swift
+[1428/1469] Compiling CryptoExtras AES_CTR_boring.swift
+[1429/1469] Compiling CryptoExtras AES_GCM_SIV_boring.swift
+[1430/1469] Compiling CryptoExtras AES_GCM_boring.swift
+[1431/1469] Compiling CryptoExtras CMAC.swift
+[1432/1469] Compiling CryptoExtras ARC+API.swift
+[1433/1469] Compiling CryptoExtras ARC.swift
+[1434/1469] Compiling CryptoExtras ARCCredential.swift
+[1435/1469] Compiling CryptoExtras ARCEncoding.swift
+[1436/1469] Compiling CryptoExtras ARCPrecredential.swift
+[1437/1469] Compiling CryptoExtras ARCPresentation.swift
+[1438/1469] Compiling CryptoExtras ARCRequest.swift
+[1439/1469] Compiling CryptoExtras ARCResponse.swift
+[1440/1469] Compiling CryptoExtras ARCServer.swift
+[1441/1469] Compiling CryptoExtras ChaCha20CTR_boring.swift
+[1442/1469] Compiling CryptoExtras ChaCha20CTR.swift
+[1443/1469] Compiling CryptoExtras BoringSSLSHA512256Context.swift
+[1444/1469] Compiling CryptoExtras BoringSSLSHA512256HashFunction.swift
+[1445/1517] Compiling CryptoExtras SHA512256.swift
+[1446/1517] Compiling CryptoExtras SHA512256Digest.swift
+[1447/1517] Compiling CryptoExtras Curve25519+PEM.swift
+[1448/1517] Compiling CryptoExtras ObjectIdentifier.swift
+[1449/1517] Compiling CryptoExtras PKCS8DERRepresentation.swift
+[1450/1517] Compiling CryptoExtras PKCS8PrivateKey.swift
+[1451/1517] Compiling CryptoExtras RFC8410AlgorithmIdentifier.swift
+[1452/1517] Compiling CryptoExtras ECToolbox_boring.swift
+[1453/1517] Compiling CryptoExtras ECToolbox.swift
+[1454/1517] Compiling CryptoExtras HashToField.swift
+[1455/1517] Compiling CryptoExtras KDF.swift
+[1456/1517] Compiling CryptoExtras PBKDF2_boring.swift
+[1457/1517] Compiling CryptoExtras PBKDF2_commoncrypto.swift
+[1458/1517] Compiling CryptoExtras PBKDF2.swift
+[1459/1517] Compiling CryptoExtras Scrypt_boring.swift
+[1460/1517] Compiling CryptoExtras Scrypt.swift
+[1461/1517] Compiling CryptoExtras OPRF.swift
+[1462/1517] Compiling CryptoExtras OPRFClient.swift
+[1463/1517] Compiling CryptoExtras OPRFServer.swift
+[1464/1517] Compiling CryptoExtras VOPRF+API.swift
+[1465/1517] Compiling CryptoExtras VOPRFClient.swift
+[1466/1517] Compiling CryptoExtras VOPRFServer.swift
+[1467/1517] Compiling CryptoExtras BoringSSLPassphraseCallbackManager.swift
+[1468/1517] Compiling CryptoExtras RSA+BlindSigning.swift
+[1469/1517] Compiling CryptoExtras RSA.swift
+[1470/1517] Compiling CryptoExtras RSA_boring.swift
+[1471/1517] Compiling CryptoExtras Reexport.swift
+[1472/1517] Compiling CryptoExtras Zeroization_boring.swift
+[1473/1517] Compiling CryptoExtras BoringSSLHelpers.swift
+[1474/1517] Compiling CryptoExtras CryptoKitErrors_boring.swift
+[1475/1517] Compiling CryptoExtras Data+Extensions.swift
+[1476/1517] Compiling CryptoExtras DigestType.swift
+[1477/1517] Compiling CryptoExtras Error.swift
+[1478/1517] Compiling CryptoExtras I2OSP.swift
+[1479/1517] Compiling CryptoExtras IntegerEncoding.swift
+[1480/1517] Compiling CryptoExtras PEMDocument.swift
+[1481/1517] Compiling CryptoExtras PrettyBytes.swift
+[1482/1517] Compiling CryptoExtras SubjectPublicKeyInfo.swift
+[1483/1517] Compiling CryptoExtras ThreadOps.swift
+[1484/1517] Compiling CryptoExtras ThreadPosix.swift
+[1485/1517] Compiling CryptoExtras ThreadSpecific.swift
+[1486/1517] Compiling CryptoExtras ThreadWindows.swift
+[1487/1517] Compiling CryptoExtras Zeroization.swift
+[1488/1517] Compiling CryptoExtras DLEQ.swift
+[1489/1517] Compiling CryptoExtras Prover.swift
+[1490/1517] Compiling CryptoExtras Verifier.swift
+[1491/1517] Compiling CryptoExtras ZKPToolbox.swift
+[1492/1517] Compiling CryptoExtras resource_bundle_accessor.swift
+[1493/1523] Emitting module ServiceLifecycle
+[1494/1523] Compiling ServiceLifecycle AsyncCancelOnGracefulShutdownSequence.swift
+[1495/1523] Compiling ServiceLifecycle AsyncGracefulShutdownSequence.swift
+[1496/1523] Compiling ServiceLifecycle CancellationWaiter.swift
+[1497/1523] Compiling ServiceLifecycle ClosureService.swift
+[1498/1523] Compiling ServiceLifecycle GracefulShutdown.swift
+[1499/1527] Emitting module NIOCore
+[1505/1527] Compiling ServiceLifecycle Service.swift
+[1506/1527] Compiling ServiceLifecycle ServiceGroup.swift
+[1507/1527] Compiling ServiceLifecycle ServiceGroupConfiguration.swift
+[1508/1527] Compiling ServiceLifecycle ServiceRunnerError.swift
+[1528/1576] Compiling _CryptoExtras Exports.swift
+[1529/1576] Emitting module _CryptoExtras
+[1530/1599] Compiling NIOCore Interfaces.swift
+[1531/1599] Compiling NIOCore Linux.swift
+[1532/1599] Compiling NIOCore MarkedCircularBuffer.swift
+[1533/1599] Compiling NIOCore MulticastChannel.swift
+[1534/1599] Compiling NIOCore NIOAny.swift
+[1535/1599] Compiling NIOCore NIOCloseOnErrorHandler.swift
+[1536/1599] Compiling NIOCore NIOCoreSendableMetatype.swift
+[1537/1599] Compiling NIOCore NIODecodedAsyncSequence.swift
+[1538/1599] Compiling NIOCore NIOLoopBound.swift
+[1539/1599] Compiling NIOCore NIOPooledRecvBufferAllocator.swift
+[1540/1599] Compiling NIOCore NIOScheduledCallback.swift
+[1541/1599] Compiling NIOCore NIOSendable.swift
+[1542/1599] Compiling NIOCore NIOSplitLinesMessageDecoder.swift
+[1543/1599] Compiling NIOCore NIOTransportAccessibleChannelCore.swift
+[1544/1599] Compiling NIOCore RecvByteBufferAllocator.swift
+[1545/1599] Compiling NIOCore SingleStepByteToMessageDecoder.swift
+[1546/1599] Compiling NIOCore SocketAddresses.swift
+[1547/1599] Compiling NIOCore SocketOptionProvider.swift
+[1548/1599] Compiling NIOCore SystemCallHelpers.swift
+[1549/1599] Compiling NIOCore TimeAmount+Duration.swift
+[1550/1599] Compiling NIOCore TypeAssistedChannelHandler.swift
+[1551/1599] Compiling NIOCore UniversalBootstrapSupport.swift
+[1552/1599] Compiling NIOCore Utilities.swift
+[1553/1599] Compiling X509 CSRAttribute.swift
+[1554/1599] Compiling X509 CSRAttributes.swift
+[1555/1599] Compiling X509 CSRVersion.swift
+[1556/1599] Compiling X509 CertificateSigningRequest.swift
+[1557/1599] Compiling X509 CertificationRequestInfo.swift
+[1558/1599] Compiling X509 ExtensionRequest.swift
+[1559/1599] Compiling X509 Certificate.swift
+[1560/1599] Compiling X509 CertificatePrivateKey.swift
+[1561/1599] Compiling X509 CertificatePublicKey.swift
+[1562/1599] Compiling X509 CertificateSerialNumber.swift
+[1563/1599] Compiling X509 CertificateVersion.swift
+[1564/1599] Compiling X509 CMSAttribute.swift
+[1565/1599] Compiling X509 CMSContentInfo.swift
+[1566/1599] Compiling X509 CMSEncapsulatedContentInfo.swift
+[1567/1599] Compiling X509 CMSIssuerAndSerialNumber.swift
+[1568/1599] Compiling X509 CMSOperations.swift
+[1569/1599] Compiling X509 CMSSignature.swift
+[1570/1599] Compiling X509 CMSSignedData.swift
+[1571/1599] Compiling X509 CMSSignerIdentifier.swift
+[1572/1599] Compiling X509 CMSSignerInfo.swift
+[1573/1599] Compiling X509 CMSVersion.swift
+[1574/1599] Compiling X509 Curve25519+DER.swift
+[1575/1599] Emitting module X509
+[1576/1642] Compiling X509 DistinguishedName.swift
+[1577/1642] Compiling X509 CommonName.swift
+[1578/1642] Compiling X509 CountryName.swift
+[1579/1642] Compiling X509 DNBuilder.swift
+[1580/1642] Compiling X509 DomainComponent.swift
+[1581/1642] Compiling X509 EmailAddress.swift
+[1582/1642] Compiling X509 LocalityName.swift
+[1583/1642] Compiling X509 OrganizationName.swift
+[1584/1642] Compiling X509 OrganizationalUnitName.swift
+[1585/1642] Compiling X509 StateOrProvinceName.swift
+[1586/1642] Compiling X509 StreetAddress.swift
+[1587/1642] Compiling X509 Error.swift
+[1588/1642] Compiling X509 AuthorityInformationAccess.swift
+[1589/1642] Compiling X509 AuthorityKeyIdentifier.swift
+[1590/1642] Compiling X509 BasicConstraints.swift
+[1591/1642] Compiling X509 ExtendedKeyUsage.swift
+[1592/1642] Compiling X509 ExtensionIdentifiers.swift
+[1593/1642] Compiling X509 KeyUsage.swift
+[1594/1642] Compiling X509 NameConstraints.swift
+[1595/1642] Compiling X509 SubjectAlternativeName.swift
+[1596/1642] Compiling X509 SubjectKeyIdentifier.swift
+[1597/1642] Compiling X509 Extension.swift
+[1598/1642] Compiling X509 Extensions.swift
+[1599/1642] Compiling X509 ExtensionsBuilder.swift
+[1604/1662] Compiling X509 GeneralName.swift
+[1605/1662] Compiling X509 Lock.swift
+[1606/1662] Compiling X509 LockedValueBox.swift
+[1607/1662] Compiling X509 BasicOCSPResponse.swift
+[1608/1662] Compiling X509 DirectoryString.swift
+[1609/1662] Compiling X509 OCSPCertID.swift
+[1610/1662] Compiling X509 OCSPCertStatus.swift
+[1611/1662] Compiling X509 OCSPExtensionID.swift
+[1612/1662] Compiling X509 OCSPNonce.swift
+[1613/1662] Compiling X509 OCSPPolicy.swift
+[1614/1662] Compiling X509 OCSPRequest.swift
+[1615/1662] Compiling X509 OCSPResponse.swift
+[1616/1662] Compiling X509 OCSPResponseBytes.swift
+[1617/1662] Compiling X509 OCSPResponseData.swift
+[1618/1662] Compiling X509 OCSPResponseStatus.swift
+[1619/1662] Compiling X509 OCSPSignature.swift
+[1620/1662] Compiling X509 OCSPSingleRequest.swift
+[1621/1662] Compiling X509 CustomPrivateKey.swift
+[1622/1662] Compiling X509 Digests.swift
+[1643/1704] Emitting module NIOPosix
+[1644/1704] Compiling NIOPosix BSDSocketAPICommon.swift
+[1645/1704] Compiling NIOPosix BSDSocketAPIPosix.swift
+[1646/1704] Compiling NIOPosix BSDSocketAPIWindows.swift
+[1647/1704] Compiling NIOPosix BaseSocket.swift
+[1648/1704] Compiling NIOPosix BaseSocketChannel+AccessibleTransport.swift
+[1649/1704] Compiling NIOPosix BaseSocketChannel+SocketOptionProvider.swift
+[1650/1704] Compiling NIOPosix BaseSocketChannel.swift
+[1651/1704] Compiling NIOPosix BaseStreamSocketChannel.swift
+[1652/1704] Compiling NIOPosix Bootstrap.swift
+[1653/1704] Compiling NIOPosix ControlMessage.swift
+[1654/1704] Compiling NIOPosix DatagramVectorReadManager.swift
+[1655/1704] Compiling NIOPosix Errors+Any.swift
+[1656/1704] Compiling NIOPosix FileDescriptor.swift
+[1657/1704] Compiling NIOPosix GetaddrinfoResolver.swift
+[1658/1704] Compiling NIOPosix HappyEyeballs.swift
+[1659/1704] Compiling NIOPosix IO.swift
+[1660/1704] Compiling NIOPosix IntegerBitPacking.swift
+[1661/1704] Compiling NIOPosix IntegerTypes.swift
+[1662/1704] Compiling NIOPosix Linux.swift
+[1663/1742] Compiling X509 OCSPSingleResponse.swift
+[1664/1742] Compiling X509 OCSPTBSRequest.swift
+[1665/1742] Compiling X509 OCSPVersion.swift
+[1666/1742] Compiling X509 PKCS8PrivateKey.swift
+[1667/1742] Compiling X509 PromiseAndFuture.swift
+[1668/1742] Compiling X509 RDNAttribute.swift
+[1669/1742] Compiling X509 RandomNumberGenerator+bytes.swift
+[1670/1742] Compiling X509 RelativeDistinguishedName.swift
+[1671/1742] Compiling X509 SEC1PrivateKey.swift
+[1672/1742] Compiling X509 SecKeyWrapper.swift
+[1673/1742] Compiling X509 Signature.swift
+[1674/1742] Compiling X509 SignatureAlgorithm.swift
+[1675/1742] Compiling X509 AllOfPolicies.swift
+[1676/1742] Compiling X509 AnyPolicy.swift
+[1677/1742] Compiling X509 CertificateStore.swift
+[1678/1742] Compiling X509 CustomCertificateStore.swift
+[1679/1742] Compiling X509 OneOfPolicies.swift
+[1680/1742] Compiling X509 PolicyBuilder.swift
+[1681/1742] Compiling X509 BasicConstraintsPolicy.swift
+[1682/1742] Compiling X509 DNSNames.swift
+[1683/1742] Compiling X509 ExpiryPolicy.swift
+[1684/1742] Compiling X509 IPConstraints.swift
+[1685/1742] Compiling X509 NameConstraintsPolicy.swift
+[1686/1742] Compiling X509 RFC5280Policy.swift
+[1687/1742] Compiling X509 URIConstraints.swift
+[1688/1742] Compiling X509 VersionPolicy.swift
+[1689/1742] Compiling X509 ServerIdentityPolicy.swift
+[1690/1742] Compiling X509 TrustRootLoading.swift
+[1691/1742] Compiling X509 UnverifiedChain.swift
+[1692/1742] Compiling X509 ValidatedCertificateChain.swift
+[1693/1742] Compiling X509 VerificationDiagnostic.swift
+[1694/1742] Compiling X509 Verifier.swift
+[1695/1742] Compiling X509 VerifierPolicy.swift
+[1696/1742] Compiling X509 AlgorithmIdentifier.swift
+[1697/1742] Compiling X509 ECDSASignature.swift
+[1698/1742] Compiling X509 RSAPKCS1PublicKey.swift
+[1699/1742] Compiling X509 SubjectPublicKeyInfo.swift
+[1700/1742] Compiling X509 TBSCertificate.swift
+[1701/1742] Compiling X509 Time.swift
+[1702/1742] Compiling X509 TimeCalculations.swift
+[1703/1742] Compiling X509 Validity.swift
+[1704/1742] Compiling X509 X509SendableMetatype.swift
+[1705/1745] Emitting module NIOEmbedded
+[1706/1745] Compiling NIOEmbedded AsyncTestingChannel.swift
+[1707/1745] Compiling NIOEmbedded AsyncTestingEventLoop.swift
+[1708/1746] Compiling NIOEmbedded Embedded.swift
+[1709/1746] Compiling NIOPosix SelectorEpoll.swift
+[1710/1746] Compiling NIOPosix SelectorGeneric.swift
+[1711/1746] Compiling NIOPosix SelectorKqueue.swift
+[1712/1746] Compiling NIOPosix SelectorUring.swift
+[1713/1746] Compiling NIOPosix SelectorWSAPoll.swift
+[1714/1746] Compiling NIOPosix ServerSocket.swift
+[1715/1746] Compiling NIOPosix Socket.swift
+[1716/1746] Compiling NIOPosix SocketChannel.swift
+[1717/1746] Compiling NIOPosix SocketProtocols.swift
+[1718/1746] Compiling NIOPosix StructuredConcurrencyHelpers.swift
+[1719/1746] Compiling NIOPosix System.swift
+[1720/1746] Compiling NIOPosix Thread.swift
+[1721/1746] Compiling NIOPosix ThreadPosix.swift
+[1722/1746] Compiling NIOPosix ThreadWindows.swift
+[1723/1746] Compiling NIOPosix Utilities.swift
+[1724/1746] Compiling NIOPosix VsockAddress.swift
+[1725/1746] Compiling NIOPosix VsockChannelEvents.swift
+[1726/1746] Compiling NIOPosix Windows.swift
+[1727/1746] Compiling NIOPosix resource_bundle_accessor.swift
+[1728/1746] Compiling NIOPosix LinuxCPUSet.swift
+[1729/1746] Compiling NIOPosix LinuxUring.swift
+[1730/1746] Compiling NIOPosix MultiThreadedEventLoopGroup.swift
+[1731/1746] Compiling NIOPosix NIOPosixSendableMetatype.swift
+[1732/1746] Compiling NIOPosix NIORandomizedDNSResolver.swift
+[1733/1746] Compiling NIOPosix NIOThreadPool.swift
+[1734/1746] Compiling NIOPosix NonBlockingFileIO.swift
+[1735/1746] Compiling NIOPosix PendingDatagramWritesManager.swift
+[1736/1746] Compiling NIOPosix PendingWritesManager.swift
+[1737/1746] Compiling NIOPosix PipeChannel.swift
+[1738/1746] Compiling NIOPosix PipePair.swift
+[1739/1746] Compiling NIOPosix Pool.swift
+[1740/1746] Compiling NIOPosix PosixSingletons+ConcurrencyTakeOver.swift
+[1741/1746] Compiling NIOPosix PosixSingletons.swift
+[1742/1746] Compiling NIOPosix RawSocketBootstrap.swift
+[1743/1746] Compiling NIOPosix Resolver.swift
+[1744/1746] Compiling NIOPosix Selectable.swift
+[1745/1746] Compiling NIOPosix SelectableChannel.swift
+[1746/1746] Compiling NIOPosix SelectableEventLoop.swift
+[1747/1748] Compiling NIO Exports.swift
+[1748/1748] Emitting module NIO
+[1749/1762] Emitting module NIOTLS
+[1750/1762] Compiling NIOHTTP1 ByteCollectionUtils.swift
+[1751/1762] Compiling NIOHTTP1 HTTPDecoder.swift
+[1752/1762] Compiling NIOHTTP1 HTTPEncoder.swift
+[1753/1764] Compiling NIOTLS SNIHandler.swift
+[1754/1764] Compiling NIOTLS TLSEvents.swift
+[1755/1782] Emitting module NIOHTTP1
+[1756/1782] Compiling NIOSSL AndroidCABundle.swift
+[1757/1782] Compiling NIOSSL ByteBufferBIO.swift
+[1758/1782] Compiling NIOSSL CustomPrivateKey.swift
+[1759/1782] Compiling NIOSSL FreeBSDCABundle.swift
+[1760/1782] Compiling NIOSSL IdentityVerification.swift
+[1761/1782] Compiling NIOSSL LinuxCABundle.swift
+[1762/1782] Compiling NIOSSL NIOSSLClientHandler.swift
+[1763/1782] Compiling NIOSSL NIOSSLHandler+Configuration.swift
+[1764/1782] Compiling NIOSSL NIOSSLHandler.swift
+[1765/1791] Compiling NIOHTTP1 HTTPServerUpgradeHandler.swift
+[1766/1791] Compiling NIOHTTP1 HTTPTypedPipelineSetup.swift
+[1767/1791] Compiling NIOHTTP1 HTTPTypes.swift
+[1768/1791] Compiling NIOHTTP1 NIOHTTPClientUpgradeHandler.swift
+[1769/1791] Compiling NIOHTTP1 NIOHTTPObjectAggregator.swift
+[1770/1791] Compiling NIOHTTP1 NIOTypedHTTPClientUpgradeHandler.swift
+[1771/1791] Compiling NIOHTTP1 NIOTypedHTTPClientUpgraderStateMachine.swift
+[1772/1791] Compiling NIOHTTP1 NIOTypedHTTPServerUpgradeHandler.swift
+[1773/1791] Compiling NIOHTTP1 NIOTypedHTTPServerUpgraderStateMachine.swift
+[1774/1798] Emitting module NIOSSL
+[1775/1798] Compiling NIOHPACK DynamicHeaderTable.swift
+[1776/1798] Compiling NIOHPACK HPACKDecoder.swift
+[1777/1798] Compiling NIOHPACK HPACKEncoder.swift
+[1778/1798] Compiling NIOHPACK HPACKErrors.swift
+[1779/1798] Compiling NIOHPACK HPACKHeader.swift
+[1780/1798] Compiling NIOHPACK HeaderTables.swift
+[1798/1815] Emitting module NIOHPACK
+[1799/1820] Compiling NIOHPACK HuffmanCoding.swift
+[1800/1820] Compiling NIOHPACK HuffmanTables.swift
+[1801/1820] Compiling NIOHPACK IndexedHeaderTable.swift
+[1802/1820] Compiling NIOHPACK IntegerCoding.swift
+[1803/1820] Compiling NIOHPACK StaticHeaderTable.swift
+[1804/1831] Emitting module NIOExtras
+[1805/1831] Compiling NIOExtras DebugInboundEventsHandler.swift
+[1806/1831] Compiling NIOExtras DebugOutboundEventsHandler.swift
+[1807/1831] Compiling NIOExtras FixedLengthFrameDecoder.swift
+[1808/1831] Compiling NIOExtras HTTP1ProxyConnectHandler.swift
+[1809/1831] Compiling NIOExtras JSONRPCFraming+ContentLengthHeader.swift
+[1810/1831] Compiling NIOExtras JSONRPCFraming.swift
+[1811/1831] Compiling NIOExtras LengthFieldBasedFrameDecoder.swift
+[1812/1831] Compiling NIOExtras LengthFieldPrepender.swift
+[1813/1831] Compiling NIOExtras LineBasedFrameDecoder.swift
+[1814/1831] Compiling NIOExtras MarkedCircularBuffer+PopFirstCheckMarked.swift
+[1815/1840] Compiling NIOExtras RequestResponseWithIDHandler.swift
+[1816/1840] Compiling NIOExtras WritePCAPHandler.swift
+[1817/1840] Compiling NIOSSL SSLInit.swift
+[1818/1840] Compiling NIOSSL SSLPKCS12Bundle.swift
+[1819/1840] Compiling NIOSSL SSLPrivateKey.swift
+[1820/1840] Compiling NIOSSL SSLPublicKey.swift
+[1821/1840] Compiling NIOSSL SecurityFrameworkCertificateVerification.swift
+[1822/1840] Compiling NIOSSL String+unsafeUninitializedCapacity.swift
+[1823/1840] Compiling NIOSSL SubjectAlternativeName.swift
+[1824/1840] Compiling NIOSSL NIOSSLSecureBytes.swift
+[1825/1840] Compiling NIOSSL RNG.swift
+[1826/1840] Compiling NIOSSL SafeCompare.swift
+[1827/1840] Compiling NIOSSL Zeroization.swift
+[1828/1840] Compiling NIOSSL TLSConfiguration.swift
+[1829/1840] Compiling NIOSSL UniversalBootstrapSupport.swift
+[1830/1840] Compiling NIOSSL UnsafeKeyAndChainTarget.swift
+[1831/1840] Compiling NIOSSL resource_bundle_accessor.swift
+[1832/1865] Compiling NIOHTTP2 SendingDataState.swift
+[1833/1865] Compiling NIOHTTP2 SendingGoawayState.swift
+[1834/1865] Compiling NIOHTTP2 SendingHeadersState.swift
+[1835/1865] Compiling NIOHTTP2 SendingPushPromiseState.swift
+[1836/1865] Compiling NIOHTTP2 SendingRstStreamState.swift
+[1837/1865] Compiling NIOHTTP2 SendingWindowUpdateState.swift
+[1838/1865] Compiling NIOHTTP2 HTTP2SettingsState.swift
+[1839/1865] Compiling NIOHTTP2 HasExtendedConnectSettings.swift
+[1840/1865] Compiling NIOHTTP2 HasFlowControlWindows.swift
+[1841/1867] Compiling NIOCertificateReloading CertificateReloader.swift
+[1842/1867] Emitting module NIOCertificateReloading
+[1843/1868] Compiling NIOCertificateReloading TimedCertificateReloader.swift
+[1844/1868] Emitting module NIOHTTP2
+[1845/1868] Compiling NIOHTTP2 ConnectionStateMachine.swift
+[1846/1868] Compiling NIOHTTP2 ConnectionStreamsState.swift
+[1847/1868] Compiling NIOHTTP2 MayReceiveFrames.swift
+[1848/1868] Compiling NIOHTTP2 ReceivingDataState.swift
+[1849/1868] Compiling NIOHTTP2 ReceivingGoAwayState.swift
+[1850/1868] Compiling NIOHTTP2 ReceivingHeadersState.swift
+[1851/1868] Compiling NIOHTTP2 ReceivingPushPromiseState.swift
+[1852/1868] Compiling NIOHTTP2 ReceivingRstStreamState.swift
+[1853/1868] Compiling NIOHTTP2 ReceivingWindowUpdateState.swift
+[1854/1868] Compiling NIOHTTP2 MaySendFrames.swift
+[1864/1868] Compiling NIOHTTP2 HasLocalSettings.swift
+[1865/1868] Compiling NIOHTTP2 HasRemoteSettings.swift
+[1866/1868] Compiling NIOHTTP2 LocallyQuiescingState.swift
+[1867/1868] Compiling NIOHTTP2 QuiescingState.swift
+[1868/1868] Compiling NIOHTTP2 RemotelyQuiescingState.swift
+[1869/1914] Compiling NIOHTTP2 HTTP2PipelineHelpers.swift
+[1870/1914] Compiling NIOHTTP2 HTTP2Settings.swift
+[1871/1914] Compiling NIOHTTP2 HTTP2Stream.swift
+[1872/1914] Compiling NIOHTTP2 HTTP2StreamChannel+OutboundStreamMultiplexer.swift
+[1873/1914] Compiling NIOHTTP2 HTTP2StreamChannel.swift
+[1874/1914] Compiling NIOHTTP2 HTTP2StreamDelegate.swift
+[1875/1914] Compiling NIOHTTP2 HTTP2StreamID.swift
+[1876/1914] Compiling NIOHTTP2 HTTP2StreamMultiplexer.swift
+[1877/1914] Compiling NIOHTTP2 HTTP2ToHTTP1Codec.swift
+[1878/1914] Compiling NIOHTTP2 HTTP2UserEvents.swift
+[1879/1914] Compiling NIOHTTP2 InboundEventBuffer.swift
+[1880/1914] Compiling NIOHTTP2 InboundWindowManager.swift
+[1881/1914] Compiling NIOHTTP2 MultiplexerAbstractChannel.swift
+[1882/1914] Compiling NIOHTTP2 NIOHTTP2FrameDelegate.swift
+[1883/1914] Compiling NIOHTTP2 NIOHTTP2ServerConnectionManagementHandler+StateMachine.swift
+[1884/1914] Compiling NIOHTTP2 NIOHTTP2ServerConnectionManagementHandler.swift
+[1885/1914] Compiling NIOHTTP2 StreamChannelFlowController.swift
+[1886/1914] Compiling NIOHTTP2 StreamChannelList.swift
+[1887/1914] Compiling NIOHTTP2 StreamMap.swift
+[1888/1914] Compiling NIOHTTP2 StreamStateMachine.swift
+[1889/1914] Compiling NIOHTTP2 Timer.swift
+[1890/1914] Compiling NIOHTTP2 UnsafeTransfer.swift
+[1891/1914] Compiling NIOHTTP2 WatermarkedFlowController.swift
+[1892/1914] Compiling NIOHTTP2 SendAndReceiveGoawayState.swift
+[1893/1914] Compiling NIOHTTP2 StateMachineResult.swift
+[1894/1914] Compiling NIOHTTP2 ContentLengthVerifier.swift
+[1895/1914] Compiling NIOHTTP2 DOSHeuristics.swift
+[1896/1914] Compiling NIOHTTP2 Error+Any.swift
+[1897/1914] Compiling NIOHTTP2 ConcurrentStreamBuffer.swift
+[1898/1914] Compiling NIOHTTP2 ControlFrameBuffer.swift
+[1899/1914] Compiling NIOHTTP2 OutboundFlowControlBuffer.swift
+[1900/1914] Compiling NIOHTTP2 OutboundFrameBuffer.swift
+[1901/1914] Compiling NIOHTTP2 GlitchesMonitor.swift
+[1902/1914] Compiling NIOHTTP2 HPACKHeaders+Validation.swift
+[1903/1914] Compiling NIOHTTP2 HTTP2ChannelHandler+InboundStreamMultiplexer.swift
+[1904/1914] Compiling NIOHTTP2 HTTP2ChannelHandler+InlineStreamMultiplexer.swift
+[1905/1914] Compiling NIOHTTP2 HTTP2ChannelHandler.swift
+[1906/1914] Compiling NIOHTTP2 HTTP2CommonInboundStreamMultiplexer.swift
+[1907/1914] Compiling NIOHTTP2 HTTP2ConnectionStateChange.swift
+[1908/1914] Compiling NIOHTTP2 HTTP2Error.swift
+[1909/1914] Compiling NIOHTTP2 HTTP2ErrorCode.swift
+[1910/1914] Compiling NIOHTTP2 HTTP2FlowControlWindow.swift
+[1911/1914] Compiling NIOHTTP2 HTTP2Frame.swift
+[1912/1914] Compiling NIOHTTP2 HTTP2FrameEncoder.swift
+[1913/1914] Compiling NIOHTTP2 HTTP2FrameParser.swift
+[1914/1914] Compiling NIOHTTP2 HTTP2PingData.swift
+[1915/1938] Compiling GRPCNIOTransportCore Backoff.swift
+[1916/1938] Compiling GRPCNIOTransportCore ClientConnectionHandler.swift
+[1917/1938] Compiling GRPCNIOTransportCore Connection.swift
+[1918/1938] Compiling GRPCNIOTransportCore ConnectionFactory.swift
+[1919/1938] Compiling GRPCNIOTransportCore ConnectivityState.swift
+[1920/1938] Compiling GRPCNIOTransportCore GRPCChannel.swift
+[1921/1938] Compiling GRPCNIOTransportCore LoadBalancer.swift
+[1922/1938] Compiling GRPCNIOTransportCore LoadBalancerEvent.swift
+[1923/1938] Compiling GRPCNIOTransportCore PickFirstLoadBalancer.swift
+[1924/1938] Compiling GRPCNIOTransportCore RoundRobinLoadBalancer.swift
+[1925/1938] Compiling GRPCNIOTransportCore Subchannel.swift
+[1926/1938] Compiling GRPCNIOTransportCore RequestQueue.swift
+[1927/1938] Compiling GRPCNIOTransportCore GRPCClientStreamHandler.swift
+[1928/1938] Compiling GRPCNIOTransportCore HTTP2ClientTransport.swift
+[1929/1938] Compiling GRPCNIOTransportCore DNSResolver.swift
+[1930/1938] Compiling GRPCNIOTransportCore NameResolver+DNS.swift
+[1931/1938] Compiling GRPCNIOTransportCore NameResolver+IPv4.swift
+[1932/1938] Compiling GRPCNIOTransportCore NameResolver+IPv6.swift
+[1933/1938] Compiling GRPCNIOTransportCore NameResolver+UDS.swift
+[1934/1938] Compiling GRPCNIOTransportCore NameResolver+VSOCK.swift
+[1935/1938] Compiling GRPCNIOTransportCore NameResolver.swift
+[1936/1938] Compiling GRPCNIOTransportCore NameResolverRegistry.swift
+[1937/1938] Compiling GRPCNIOTransportCore SocketAddress.swift
+[1938/1938] Emitting module GRPCNIOTransportCore
+[1939/1984] Compiling GRPCNIOTransportCore NIOChannelPipeline+GRPC.swift
+[1940/1984] Compiling GRPCNIOTransportCore NIOHTTP2Handler+RateLimits.swift
+[1941/1984] Compiling GRPCNIOTransportCore NIOSocketAddress+GRPCSocketAddress.swift
+[1942/1984] Compiling GRPCNIOTransportCore PercentEncoding.swift
+[1943/1984] Compiling GRPCNIOTransportCore ProcessUniqueID.swift
+[1944/1984] Compiling GRPCNIOTransportCore Result+Catching.swift
+[1945/1984] Compiling GRPCNIOTransportCore Timer.swift
+[1946/1984] Compiling GRPCNIOTransportCore ListeningServerTransport.swift
+[1947/1984] Compiling GRPCNIOTransportCore OneOrManyQueue.swift
+[1948/1984] Compiling GRPCNIOTransportCore RateLimit.swift
+[1949/1984] Compiling GRPCNIOTransportCore GRPCServerFlushNotificationHandler.swift
+[1950/1984] Compiling GRPCNIOTransportCore ServerConnection.swift
+[1951/1984] Compiling GRPCNIOTransportCore ServerConnectionManagementHandler+StateMachine.swift
+[1952/1984] Compiling GRPCNIOTransportCore ServerConnectionManagementHandler.swift
+[1953/1984] Compiling GRPCNIOTransportCore ConnectionConfigurator.swift
+[1954/1984] Compiling GRPCNIOTransportCore CustomTransport.swift
+[1955/1984] Compiling GRPCNIOTransportCore GRPCServerStreamHandler.swift
+[1956/1984] Compiling GRPCNIOTransportCore HTTP2ServerTransport.swift
+[1957/1984] Compiling GRPCNIOTransportCore ListenerConfigurator.swift
+[1958/1984] Compiling GRPCNIOTransportCore ListenerFactory.swift
+[1959/1984] Compiling GRPCNIOTransportCore TLSConfig+Internal.swift
+[1960/1984] Compiling GRPCNIOTransportCore TLSConfig.swift
+[1961/1984] Compiling GRPCNIOTransportCore UnixDomainSocketCredentials.swift
+[1962/1984] Compiling GRPCNIOTransportCore WrappedChannel+Config.swift
+[1963/1984] Compiling GRPCNIOTransportCore WrappedChannel+State.swift
+[1964/1984] Compiling GRPCNIOTransportCore WrappedChannel.swift
+[1965/1984] Compiling GRPCNIOTransportCore CompressionAlgorithm.swift
+[1966/1984] Compiling GRPCNIOTransportCore Zlib.swift
+[1967/1984] Compiling GRPCNIOTransportCore GRPCMessageDecoder.swift
+[1968/1984] Compiling GRPCNIOTransportCore GRPCMessageFramer.swift
+[1969/1984] Compiling GRPCNIOTransportCore GRPCNIOTransportBytes.swift
+[1970/1984] Compiling GRPCNIOTransportCore GRPCStreamStateMachine.swift
+[1971/1984] Compiling GRPCNIOTransportCore Base64.swift
+[1972/1984] Compiling GRPCNIOTransportCore CallOptions+MethodConfig.swift
+[1973/1984] Compiling GRPCNIOTransportCore Channel+AddressInfo.swift
+[1974/1984] Compiling GRPCNIOTransportCore ConstantAsyncSequence.swift
+[1975/1984] Compiling GRPCNIOTransportCore ContentType.swift
+[1976/1984] Compiling GRPCNIOTransportCore DebugOnly.swift
+[1977/1984] Compiling GRPCNIOTransportCore DiscardingTaskGroup+CancellableHandle.swift
+[1978/1984] Compiling GRPCNIOTransportCore EventLoopFuture+ChannelInitializer.swift
+[1979/1984] Compiling GRPCNIOTransportCore FlushCoalescingHandler.swift
+[1980/1984] Compiling GRPCNIOTransportCore GRPCStatusMessageMarshaller.swift
+[1981/1984] Compiling GRPCNIOTransportCore IPv6ScopeID.swift
+[1982/1984] Compiling GRPCNIOTransportCore MethodConfigs.swift
+[1983/1984] Compiling GRPCNIOTransportCore MethodDescriptor+IsKnown.swift
+[1984/1984] Compiling GRPCNIOTransportCore NIOChannel+WaitForActive.swift
+[1985/1990] Emitting module GRPCNIOTransportHTTP2Posix
+[1986/1994] Compiling GRPCNIOTransportHTTP2Posix NIOClientBootstrap+SocketAddress.swift
+[1987/1994] Compiling GRPCNIOTransportHTTP2Posix NIOSSL+GRPC.swift
+[1988/1994] Compiling GRPCNIOTransportHTTP2Posix SwallowFcntlFailedErrorHandler.swift
+[1989/1994] Compiling GRPCNIOTransportHTTP2Posix ValidatedCertificateChain.swift
+[1990/1994] Compiling GRPCNIOTransportHTTP2Posix Channel+UnixDomainSocketCredentials.swift
+[1991/1994] Compiling GRPCNIOTransportHTTP2Posix Config+TLS.swift
+[1992/1994] Compiling GRPCNIOTransportHTTP2Posix Exports.swift
+[1993/1994] Compiling GRPCNIOTransportHTTP2Posix HTTP2ClientTransport+Posix.swift
+[1994/1994] Compiling GRPCNIOTransportHTTP2Posix HTTP2ServerTransport+Posix.swift
+[1995/1999] Compiling JamkitNetwork AccessTokens.swift
+[1996/1999] Compiling JamkitNetwork BoundedProtobuf.swift
+[1997/1999] Compiling JamkitNetwork JamRPCClient.swift
+[1998/1999] Compiling JamkitNetwork RoomPlaybackController.swift
+[1999/1999] Emitting module JamkitNetwork
+[2000/2002] Compiling JamkitNetwork RoomPlaybackEnvironment.swift
+[2001/2002] Compiling JamkitNetwork RoomSession.swift
+[2002/2002] Compiling JamkitNetwork ServerEndpoint.swift
+Build of target: 'JamkitNetwork' complete! (257.05s)
