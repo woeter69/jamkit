@@ -16,6 +16,9 @@ struct JamkitApp: App {
         #endif
     }
     var body: some Scene {
+        #if DEBUG && os(macOS)
+            let _ = traceSceneConstruction()
+        #endif
         #if os(macOS)
             Window("Jamkit", id: "main") { root.frame(minWidth: 700, minHeight: 560) }
                 .defaultSize(width: 940, height: 760)
@@ -24,6 +27,13 @@ struct JamkitApp: App {
             WindowGroup { root }
         #endif
     }
+    #if DEBUG && os(macOS)
+        private func traceSceneConstruction() {
+            if ProcessInfo.processInfo.arguments.contains("--render") {
+                FileHandle.standardError.write(Data("Jamkit render: constructing scenes\n".utf8))
+            }
+        }
+    #endif
     @ViewBuilder private var root: some View {
         #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--ui-testing") {

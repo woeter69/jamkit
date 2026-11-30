@@ -78,12 +78,12 @@ final class JamkitUITests: XCTestCase {
     @MainActor func testExplicitAudioRestartRecoversTheSelection() throws {
         let app = launch(reset: true)
         app.buttons["home.play"].tap()
-        XCTAssertTrue(app.buttons["audio.restart"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.audio.restart"].waitForExistence(timeout: 5))
         capture(app, "audio-restart")
         app.buttons["mini.open"].tap()
         XCTAssertTrue(app.sliders["now.seek"].waitForExistence(timeout: 5))
         capture(app, "now-playing-restart")
-        app.buttons["audio.restart"].tap()
+        app.buttons["now.audio.restart"].tap()
         let pause = app.buttons["now.play"]
         XCTAssertTrue(pause.waitForExistence(timeout: 5))
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == 'Pause'"), object: pause)

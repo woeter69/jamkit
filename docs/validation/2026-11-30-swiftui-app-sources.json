@@ -85,7 +85,7 @@
   },
   {
     "path": "apple/Apps/Jamkit.xcodeproj/project.pbxproj",
-    "sha256": "fe849e6452e28099d64cc79f2a55cdc137e5dbf6a3b99d6fd88f4391db4acab9"
+    "sha256": "6db48cbe6001897d5fa47ed794020bd75df78b4652c320f05a3eddc3d2af5ea8"
   },
   {
     "path": "apple/Apps/Jamkit.xcodeproj/xcshareddata/xcschemes/Jamkit-iOS.xcscheme",
@@ -97,11 +97,11 @@
   },
   {
     "path": "apple/Apps/JamkitApp.swift",
-    "sha256": "9d5e010c570dccb158665ea793355f827b519efa5840ab8aebcac51edfe37cf6"
+    "sha256": "153498d16ebaceea7c8b28803a90e66d3643b58ce856f461208335e29ba18370"
   },
   {
     "path": "apple/Apps/UITests/JamkitUITests.swift",
-    "sha256": "3afc4923518db980ab7d4cfe889b061d2358ff42a77180b61cff0ff1e3267b43"
+    "sha256": "07220b35c37aa7292b1cacc4cc5e8f97c21ac143d23184dab393181e1860deec"
   },
   {
     "path": "apple/Package.resolved",
@@ -125,7 +125,7 @@
   },
   {
     "path": "apple/Sources/JamkitUI/JamkitRootView.swift",
-    "sha256": "fc50e6719b5d50ccf4e75270cab32068a7375ca07fba925501c150801e563195"
+    "sha256": "ad8146eaf28ad94ee08efab5d5566054d07bce98dc129ad11363fea21389c15c"
   },
   {
     "path": "apple/Sources/JamkitUI/Resources/Colors.xcassets/Accent.colorset/Contents.json",

@@ -90,7 +90,7 @@
             case .home:
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
-                        PlayerNotice(player: player)
+                        PlayerNotice(player: player, restartID: "home.audio.restart")
                         VStack(alignment: .leading, spacing: 16) {
                             DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit)
                                 .frame(maxWidth: 260).frame(maxWidth: .infinity)
@@ -228,13 +228,14 @@
 
     @MainActor private struct PlayerNotice: View {
         let player: LocalDemoPlayer
+        let restartID: String
         var body: some View {
             if player.phase == .restartRequired {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Audio needs to restart", systemImage: "speaker.slash").font(.headline)
                     Text("The audio system changed. Restart audio to continue this demo.")
                     Button("Restart audio") { player.restartAudio() }.buttonStyle(.bordered).accessibilityIdentifier(
-                        "audio.restart")
+                        restartID)
                 }.accessibilityElement(children: .contain)
             } else if let problem = player.problem {
                 VStack(alignment: .leading, spacing: 8) {
@@ -264,7 +265,7 @@
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
-                        PlayerNotice(player: player)
+                        PlayerNotice(player: player, restartID: "now.audio.restart")
                         DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(maxWidth: 340)
                             .frame(maxWidth: .infinity)
                         VStack(alignment: .leading, spacing: 5) {

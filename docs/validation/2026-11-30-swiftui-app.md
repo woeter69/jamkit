@@ -1,5 +1,17 @@
 # SwiftUI local application stage — 2026-11-30
 
+## Current verification scope
+
+| Scope | Evidence | Remaining gate |
+| --- | --- | --- |
+| Portable logic | 129 passing cases; zero failures/errors/skips | Native UI behavior is separate |
+| Apple SDK libraries | 159 macOS cases at `fbb2e6d`, zero failures/errors/skips; [XML](2026-11-30-swiftui-app-macos-controls-tests.xml) | Current UI/startup edits need fresh Apple checks |
+| iPhone 16 Pro, iOS 18.5 | Two of three interaction cases passed at `fbb2e6d`: foreground recovery, play/seek/pause/close/next, saved library and search; [summary](2026-11-30-swiftui-app-controls-iphone-summary.json) | Restart query found duplicate Home/Now Playing identifiers; latest edit scopes them separately |
+| Native captures | [Home with accessible tabs](2026-11-30-swiftui-app-controls-home.png), [full-screen player](2026-11-30-swiftui-app-controls-now-playing.png), [search empty state](2026-11-30-swiftui-app-controls-search-empty.png), [modal recovery](2026-11-30-swiftui-app-controls-now-restart.png) inspected | macOS, iPad, enlarged/dark text and newest-runtime checks remain open |
+| Physical audio, room UI, sign-in and MusicKit | Not established by these software UI checks | Still unfinished |
+
+## Stage history
+
 The source now includes the observable local player owner, native resource reopening, SwiftUI navigation/player/search/library, a debug-only silent UI harness, and shared Xcode application schemes for iOS and macOS. [ADR 0033](../adr/0033-swiftui-local-application.md) defines the stage and remaining product scope.
 
 Local portable verification: **127 XCTest cases passed**, zero failures/errors/skips. Eleven local-player tests cover silent launch, explicit playback, serialized replacement, cancellation, seeking, reset/reopening, stale callbacks, native cleanup joining, repeat/selection, bounded saved IDs, retry position and run cancellation. [Log](2026-11-30-swiftui-app-linux-tests.txt), [XML](2026-11-30-swiftui-app-linux-tests.xml) and [strict format output](2026-11-30-swiftui-app-format.txt) retain that evidence. Apple-only UI/resource code is excluded from Linux; this pass does not prove application compilation or appearance.
@@ -27,3 +39,5 @@ The next application run requests all three interaction cases on normal iPhone, 
 At `fbb2e6d`, the macOS application reaches its initializer but still does not emit the root-view capture trace. The retained [startup log](2026-11-30-swiftui-app-macos-startup.txt), [process sample](2026-11-30-swiftui-app-macos-startup-sample.txt) and [built metadata](2026-11-30-swiftui-app-macos-startup-info.json) identify an idle AppKit main event loop; the sampled stack is not blocked inside the renderer. Disabling the debug-dylib layout was therefore insufficient. This is consistent with a launch/lifecycle issue; it does not prove a renderer fault.
 
 The next macOS validation uses the normal LaunchServices `open -n -W` path with output redirection and a bounded launcher, rather than spawning the executable directly. This follows Apple's [application-launch guidance](https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/CommandLInePrimer/CommandLine.html). The helper samples/stops only newly launched matching processes owned by the current user, rechecks their identity, rejects old or non-PNG output, and joins the launcher. Seven [portable unit checks](2026-11-30-macos-launch-services-unit-tests.txt) pass using mocked processes and synthetic bytes; they establish helper behavior, not native rendering. Dedicated macOS and iOS workflows now report platform outcomes independently. Application source is unchanged from `fbb2e6d`; native launch/capture verification remains open.
+
+The LaunchServices attempt at `0342f95` also reached initialization and then remained in an idle AppKit loop without the root-view trace. The next controlled startup change removes the explicit `NSPrincipalClass=NSApplication` override, letting SwiftUI manage its startup class, and traces scene construction. This correction is pending native verification. The normal iPhone captures and control/search test results above are from `fbb2e6d`; the failed restart case is a duplicate-identifier query, not a passing recovery check. Home and Now Playing now use distinct restart identifiers.
