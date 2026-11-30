@@ -33,19 +33,29 @@ jobs:
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-macOS -configuration Debug -destination 'platform=macOS' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-app-build.txt"
       - name: Render macOS light, dark and enlarged text
+        timeout-minutes: 3
         run: |
           app="$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app"
           codesign --force --deep --sign - "$app"
-          open -W "$app" --args --ui-testing --render "$RUNNER_TEMP/jamkit-macos-light.png"
-          open -W "$app" --args --ui-testing --dark --render "$RUNNER_TEMP/jamkit-macos-dark.png"
-          open -W "$app" --args --ui-testing --dark --large-text --render "$RUNNER_TEMP/jamkit-macos-large.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-light.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-dark.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-large.png"
+          python3 - <<'PYTHON'
+          import os,subprocess
+          from pathlib import Path
+          app=Path(os.environ['GITHUB_WORKSPACE'])/'.tooling/apple-apps/Build/Products/Debug/Jamkit.app/Contents/MacOS/Jamkit'
+          for name,flags in [('light',[]),('dark',['--dark']),('large',['--dark','--large-text'])]:
+              output=Path(os.environ['RUNNER_TEMP'])/('jamkit-macos-'+name+'.png')
+              # Own the executable directly: a stalled LaunchServices wait must
+              # not hold all subsequent platform checks for the job deadline.
+              with output.with_suffix('.txt').open('w') as log:
+                  subprocess.run([str(app),'--ui-testing','--render',str(output),*flags],timeout=30,check=True,stdout=log,stderr=subprocess.STDOUT)
+              assert output.is_file() and output.stat().st_size>0,output
+          PYTHON
       - name: Build iOS application and UI runner
+        id: ios-build
+        if: ${{ !cancelled() }}
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-app-build.txt"
       - name: Select installed iPhone and iPad simulators
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
           python3 - <<'PY'
           import json,os
@@ -57,6 +67,8 @@ jobs:
                   output.write(key+'='+device['udid']+'\n')
           PY
       - name: Run iPhone interaction tests
+        id: iphone-tests
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-tests.txt"
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-iphone.xcresult" > "$RUNNER_TEMP/jamkit-iphone-summary.json"
@@ -66,6 +78,7 @@ jobs:
           assert r['passedTests'] >= 3 and r['failedTests']==0 and r['skippedTests']==0,r
           PY
       - name: Capture dark enlarged iPhone and iPad
+        if: ${{ !cancelled() && steps.iphone-tests.outcome == 'success' }}
         run: |
           xcrun simctl ui "$JAMKIT_IPHONE" appearance dark
           xcrun simctl ui "$JAMKIT_IPHONE" content_size accessibility-extra-extra-large

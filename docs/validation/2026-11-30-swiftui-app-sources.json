@@ -29,7 +29,7 @@
   },
   {
     "path": "apple/Apps/JamkitApp.swift",
-    "sha256": "f17a42128bcefd94232b68754b185602c89e594866efcde5e68668ee563b138b"
+    "sha256": "4e9efa42f13602524079d84927f199488c34b0555db6a1b4fd9059ffb628272f"
   },
   {
     "path": "apple/Apps/Jamkit.xcodeproj/project.pbxproj",
@@ -49,7 +49,7 @@
   },
   {
     "path": ".github/workflows/apple-app.yml",
-    "sha256": "9b3455dba5e71495097a2265fd7c962eae0a67ded9bf3012125c39b65a0a99bd"
+    "sha256": "c64cfb6c4167ed921ef9d13b670544998b47fa00a032658ccef015dfaaa61340"
   },
   {
     "path": ".github/workflows/swift.yml",
