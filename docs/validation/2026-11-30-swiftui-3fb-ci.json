@@ -1,0 +1,40 @@
+{
+  "phone": {
+    "run": {
+      "id": 46363847997,
+      "head_sha": "3fb2f6e887ca92d20d0f8f38adb815fa6e695e11",
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/46363847997",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T06:04:55Z",
+      "updated_at": "2026-11-30T06:24:54Z"
+    },
+    "artifacts": [
+      {
+        "id": 15352781175,
+        "name": "apple-application-validation",
+        "size_in_bytes": 3346474,
+        "digest": "sha256:0c1f4601073c5baa1fd9f9fae0f394819126f348ba76ce6476729def19f432b8"
+      }
+    ]
+  },
+  "mac": {
+    "run": {
+      "id": 46363848058,
+      "head_sha": "3fb2f6e887ca92d20d0f8f38adb815fa6e695e11",
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/46363848058",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T06:04:56Z",
+      "updated_at": "2026-11-30T06:12:36Z"
+    },
+    "artifacts": [
+      {
+        "id": 15351756949,
+        "name": "apple-macos-application-validation",
+        "size_in_bytes": 224208,
+        "digest": "sha256:445c8a8bb3e75ca0e4987e6f87c85d645b237368800457985e5cdeed324625f9"
+      }
+    ]
+  }
+}

@@ -4,10 +4,42 @@ import SwiftUI
 
 #if os(macOS)
     import AppKit
+
+    @MainActor private final class JamkitMacDelegate: NSObject, NSApplicationDelegate {
+        func applicationDidFinishLaunching(_ notification: Notification) {
+            #if DEBUG
+                trace("finished launch before activation")
+            #endif
+            let app = NSApplication.shared
+            _ = app.setActivationPolicy(.regular)
+            app.activate(ignoringOtherApps: true)
+            #if DEBUG
+                trace("requested foreground activation")
+            #endif
+        }
+        func applicationDidBecomeActive(_ notification: Notification) {
+            #if DEBUG
+                trace("became active")
+            #endif
+        }
+        #if DEBUG
+            private func trace(_ stage: String) {
+                guard ProcessInfo.processInfo.arguments.contains("--render") else { return }
+                let app = NSApplication.shared
+                let visible = app.windows.filter(\.isVisible).count
+                let message =
+                    "Jamkit render: \(stage); policy \(app.activationPolicy().rawValue); windows \(app.windows.count); visible \(visible)\n"
+                FileHandle.standardError.write(Data(message.utf8))
+            }
+        #endif
+    }
 #endif
 
 @main
 struct JamkitApp: App {
+    #if os(macOS)
+        @NSApplicationDelegateAdaptor(JamkitMacDelegate.self) private var appDelegate
+    #endif
     init() {
         #if DEBUG && os(macOS)
             if ProcessInfo.processInfo.arguments.contains("--render") {
@@ -17,7 +49,7 @@ struct JamkitApp: App {
     }
     var body: some Scene {
         #if DEBUG && os(macOS)
-            let _ = traceSceneConstruction()
+            let _ = traceConstruction("constructing scenes")
         #endif
         #if os(macOS)
             Window("Jamkit", id: "main") { root.frame(minWidth: 700, minHeight: 560) }
@@ -28,13 +60,16 @@ struct JamkitApp: App {
         #endif
     }
     #if DEBUG && os(macOS)
-        private func traceSceneConstruction() {
+        private func traceConstruction(_ stage: String) {
             if ProcessInfo.processInfo.arguments.contains("--render") {
-                FileHandle.standardError.write(Data("Jamkit render: constructing scenes\n".utf8))
+                FileHandle.standardError.write(Data("Jamkit render: \(stage)\n".utf8))
             }
         }
     #endif
     @ViewBuilder private var root: some View {
+        #if DEBUG && os(macOS)
+            let _ = traceConstruction("constructing root view")
+        #endif
         #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--ui-testing") {
                 JamkitRootView(

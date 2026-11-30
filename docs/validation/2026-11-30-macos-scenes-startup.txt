@@ -1,0 +1,2 @@
+Jamkit render: application initialized
+Jamkit render: constructing scenes

@@ -1,0 +1,71 @@
+{
+  "foundation": {
+    "run": {
+      "id": 46360195548,
+      "head_sha": "fbb2e6d920a094d1bdc365bc47043a9d62517bb5",
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/46360195548",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:31:46Z",
+      "updated_at": "2026-11-30T05:37:55Z"
+    },
+    "artifacts": [
+      {
+        "id": 15350211854,
+        "name": "swift-foundation-tests",
+        "size_in_bytes": 4346,
+        "digest": "sha256:4031639422990ce7506d2dcaad2fd3c8c21f43d1fb7e3010dff6fd0e56723c10"
+      }
+    ]
+  },
+  "sdk": {
+    "run": {
+      "id": 46360195680,
+      "head_sha": "fbb2e6d920a094d1bdc365bc47043a9d62517bb5",
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/46360195680",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:31:46Z",
+      "updated_at": "2026-11-30T05:41:59Z"
+    },
+    "artifacts": [
+      {
+        "id": 15350675775,
+        "name": "apple-sdk-validation",
+        "size_in_bytes": 37666,
+        "digest": "sha256:a7886fe384eeecb130c52d3bff22a2f19895fb5928577295eaa752482635610a"
+      },
+      {
+        "id": 15350023151,
+        "name": "ios-library-validation",
+        "size_in_bytes": 20792,
+        "digest": "sha256:52ead688ba5d5eb6760724812ffa9784725896a2eaf74238ffb8a0a3e54ce1f3"
+      }
+    ]
+  },
+  "application": {
+    "run": {
+      "id": 46360195609,
+      "head_sha": "fbb2e6d920a094d1bdc365bc47043a9d62517bb5",
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/46360195609",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T05:31:46Z",
+      "updated_at": "2026-11-30T05:50:17Z"
+    },
+    "artifacts": [
+      {
+        "id": 15351230985,
+        "name": "apple-application-validation",
+        "size_in_bytes": 9782157,
+        "digest": "sha256:2a00043d83c237e36ee6ab8210929a7b1e438a7daafb7317bc33d2a944dddb53"
+      },
+      {
+        "id": 15349699591,
+        "name": "apple-macos-application-validation",
+        "size_in_bytes": 223364,
+        "digest": "sha256:89ae22f38a9b93ebed568fec2571f52632103d6712e60a5a73d32a8fbcd3b699"
+      }
+    ]
+  }
+}

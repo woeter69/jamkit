@@ -29,6 +29,7 @@ jobs:
           xcrun swift --version
           xcrun simctl list devices available --json > "$RUNNER_TEMP/jamkit-simulators.json"
           xcrun xcresulttool help export attachments
+          xcrun simctl help bootstatus
       - name: Build iOS application and UI runner
         id: ios-build
         run: |
@@ -71,19 +72,25 @@ jobs:
           r=json.load(open(os.environ['RUNNER_TEMP']+'/jamkit-iphone-summary.json'))
           assert r['passedTests'] >= 3 and r['failedTests']==0 and r['skippedTests']==0,r
           PY
-      - name: Run dark enlarged iPhone and iPad interaction tests
-        if: ${{ !cancelled() && steps.iphone-tests.outcome == 'success' }}
+      - name: Run dark enlarged iPhone interaction tests
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl bootstatus "$JAMKIT_IPHONE" -b
           xcrun simctl ui "$JAMKIT_IPHONE" appearance dark
           xcrun simctl ui "$JAMKIT_IPHONE" content_size accessibility-extra-extra-large
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
+      - name: Run iPad interaction tests
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
+        run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
       - name: Run interaction tests on the newest installed iOS runtime
-        if: ${{ !cancelled() && steps.iphone-tests.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE_LATEST" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-latest.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-latest-tests.txt"
       - name: Export simulator screenshots
         if: always()
+        env:
+          IOS_BUILD_SUCCEEDED: ${{ steps.ios-build.outcome == 'success' }}
         run: |
           for name in iphone iphone-large ipad iphone-latest; do
             if test -d "$RUNNER_TEMP/jamkit-$name.xcresult"; then
@@ -96,6 +103,10 @@ jobs:
           from pathlib import Path
           for name,minimum in [('iphone',3),('iphone-large',3),('ipad',3),('iphone-latest',3)]:
               path=Path(os.environ['RUNNER_TEMP'])/('jamkit-'+name+'-summary.json')
+              if not path.exists():
+                  if os.environ['IOS_BUILD_SUCCEEDED']=='true':
+                      raise RuntimeError('Missing requested UI summary: '+name)
+                  continue
               if path.exists():
                   r=json.loads(path.read_text())
                   assert r['passedTests']>=minimum and r['failedTests']==0 and r['skippedTests']==0,r
