@@ -37,6 +37,7 @@
         @State private var nowPlaying = false
         @State private var query = ""
         @Environment(\.scenePhase) private var scenePhase
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         public init(player: LocalDemoPlayer? = nil) {
             _player = State(initialValue: player ?? JamkitPlayerFactory.native())
         }
@@ -92,8 +93,10 @@
                     VStack(alignment: .leading, spacing: 28) {
                         PlayerNotice(player: player, restartID: "home.audio.restart")
                         VStack(alignment: .leading, spacing: 16) {
-                            DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit)
-                                .frame(maxWidth: 260).frame(maxWidth: .infinity)
+                            if !dynamicTypeSize.isAccessibilitySize {
+                                DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit)
+                                    .frame(maxWidth: 260).frame(maxWidth: .infinity)
+                            }
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(player.selected.title).font(.title2.bold())
                                 Text("Jamkit · Original demo").foregroundStyle(.secondary)
@@ -139,7 +142,14 @@
                     } else {
                         List(matches, id: \.id) { trackRow($0) }
                     }
-                }.searchable(text: $query, prompt: "Search original demos")
+                }
+                #if os(iOS)
+                    .searchable(
+                        text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: "Search original demos")
+                #else
+                    .searchable(text: $query, prompt: "Search original demos")
+                #endif
             case .library:
                 let saved = player.tracks.filter { player.savedIDs.contains($0.id) }
                 if saved.isEmpty {
@@ -199,8 +209,9 @@
                         HStack(spacing: 10) {
                             DemoArtwork(trackID: player.selectedID).frame(width: 44, height: 44)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(player.selected.title).font(.headline).lineLimit(2)
-                                Text(player.phase.accessibleTitle).font(.caption).foregroundStyle(.secondary)
+                                Text(player.selected.title).font(.headline).lineLimit(1)
+                                Text(player.phase.accessibleTitle).font(.caption).foregroundStyle(.secondary).lineLimit(
+                                    1)
                             }
                             Spacer(minLength: 0)
                         }.contentShape(Rectangle())
@@ -266,8 +277,12 @@
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
                         PlayerNotice(player: player, restartID: "now.audio.restart")
-                        DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(maxWidth: 340)
+                        if !dynamicTypeSize.isAccessibilitySize {
+                            DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(
+                                maxWidth: 340
+                            )
                             .frame(maxWidth: .infinity)
+                        }
                         VStack(alignment: .leading, spacing: 5) {
                             Text(player.selected.title).font(.title.bold())
                             Text("Jamkit · Original demo").foregroundStyle(.secondary)

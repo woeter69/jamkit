@@ -14,6 +14,18 @@ final class JamkitUITests: XCTestCase {
         image.lifetime = .keepAlways
         add(image)
     }
+    @MainActor private func revealInScrollView(_ element: XCUIElement, in app: XCUIApplication) {
+        XCTAssertTrue(element.waitForExistence(timeout: 5))
+        for _ in 0..<6 {
+            if element.isHittable { break }
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable, "Control must be reachable before tapping")
+    }
+    @MainActor private func tapInScrollView(_ element: XCUIElement, in app: XCUIApplication) {
+        revealInScrollView(element, in: app)
+        element.tap()
+    }
     @MainActor private func selectDestination(_ name: String, in app: XCUIApplication) {
         let tabs = app.tabBars.buttons.matching(identifier: name).allElementsBoundByIndex
         let buttons = app.buttons.matching(identifier: name).allElementsBoundByIndex
@@ -36,7 +48,7 @@ final class JamkitUITests: XCTestCase {
             predicate: NSPredicate(format: "enabled == true"), object: app.buttons["home.play"])
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
         capture(app, "home-foreground")
-        app.buttons["home.play"].tap()
+        tapInScrollView(app.buttons["home.play"], in: app)
         XCTAssertTrue(app.buttons["mini.play"].waitForExistence(timeout: 5))
         let playing = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "label == 'Pause'"), object: app.buttons["mini.play"])
@@ -47,11 +59,12 @@ final class JamkitUITests: XCTestCase {
         app.buttons["mini.open"].tap()
         XCTAssertTrue(app.sliders["now.seek"].waitForExistence(timeout: 5))
         capture(app, "now-playing")
+        revealInScrollView(app.sliders["now.seek"], in: app)
         app.sliders["now.seek"].adjust(toNormalizedSliderPosition: 0.5)
         let position = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value BEGINSWITH '0:1'"), object: app.sliders["now.seek"])
         XCTAssertEqual(XCTWaiter.wait(for: [position], timeout: 5), .completed)
-        app.buttons["now.play"].tap()
+        tapInScrollView(app.buttons["now.play"], in: app)
         XCTAssertEqual(app.buttons["now.play"].label, "Play")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["mini.open"].waitForExistence(timeout: 5))
@@ -62,7 +75,7 @@ final class JamkitUITests: XCTestCase {
     }
     @MainActor func testSearchAndSavedLibrary() throws {
         let app = launch()
-        app.buttons["Save Copper lines"].firstMatch.tap()
+        tapInScrollView(app.buttons["Save Copper lines"].firstMatch, in: app)
         selectDestination("Library", in: app)
         XCTAssertTrue(app.buttons["Play Copper lines"].waitForExistence(timeout: 5))
         selectDestination("Search", in: app)
@@ -77,13 +90,13 @@ final class JamkitUITests: XCTestCase {
     }
     @MainActor func testExplicitAudioRestartRecoversTheSelection() throws {
         let app = launch(reset: true)
-        app.buttons["home.play"].tap()
+        tapInScrollView(app.buttons["home.play"], in: app)
         XCTAssertTrue(app.buttons["home.audio.restart"].waitForExistence(timeout: 5))
         capture(app, "audio-restart")
         app.buttons["mini.open"].tap()
         XCTAssertTrue(app.sliders["now.seek"].waitForExistence(timeout: 5))
         capture(app, "now-playing-restart")
-        app.buttons["now.audio.restart"].tap()
+        tapInScrollView(app.buttons["now.audio.restart"], in: app)
         let pause = app.buttons["now.play"]
         XCTAssertTrue(pause.waitForExistence(timeout: 5))
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == 'Pause'"), object: pause)

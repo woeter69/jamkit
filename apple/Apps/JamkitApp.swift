@@ -4,8 +4,10 @@ import SwiftUI
 
 #if os(macOS)
     import AppKit
+    import Combine
 
-    @MainActor private final class JamkitMacDelegate: NSObject, NSApplicationDelegate {
+    @MainActor private final class JamkitMacDelegate: NSObject, NSApplicationDelegate, ObservableObject {
+        @Published private(set) var didLaunch = false
         func applicationDidFinishLaunching(_ notification: Notification) {
             #if DEBUG
                 trace("finished launch before activation")
@@ -13,6 +15,7 @@ import SwiftUI
             let app = NSApplication.shared
             _ = app.setActivationPolicy(.regular)
             app.activate(ignoringOtherApps: true)
+            didLaunch = true
             #if DEBUG
                 trace("requested foreground activation")
             #endif
@@ -39,6 +42,7 @@ import SwiftUI
 struct JamkitApp: App {
     #if os(macOS)
         @NSApplicationDelegateAdaptor(JamkitMacDelegate.self) private var appDelegate
+        @Environment(\.openWindow) private var openWindow
     #endif
     init() {
         #if DEBUG && os(macOS)
@@ -55,6 +59,14 @@ struct JamkitApp: App {
             Window("Jamkit", id: "main") { root.frame(minWidth: 700, minHeight: 560) }
                 .defaultSize(width: 940, height: 760)
                 .defaultLaunchBehavior(.presented)
+                .onChange(of: appDelegate.didLaunch, initial: true) {
+                    if appDelegate.didLaunch {
+                        #if DEBUG
+                            traceConstruction("requesting main window")
+                        #endif
+                        openWindow(id: "main")
+                    }
+                }
         #else
             WindowGroup { root }
         #endif
