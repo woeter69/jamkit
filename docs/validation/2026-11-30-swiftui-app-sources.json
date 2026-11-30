@@ -1,7 +1,11 @@
 [
   {
     "path": ".github/workflows/apple-app.yml",
-    "sha256": "b36951bb9b372de1b693a87c0624bafd519594d91c6362165389d25d079804ba"
+    "sha256": "31c3423d1cd79ab12308657ac4898385b3f6046b73f417d9d9281df545b7aeb4"
+  },
+  {
+    "path": ".github/workflows/apple-macos-app.yml",
+    "sha256": "eac10393c1cf25c121dc41c406b58558a742da6bbf81846c2c9adfef2b58011b"
   },
   {
     "path": ".github/workflows/apple.yml",
@@ -146,5 +150,13 @@
   {
     "path": "apple/Tests/JamkitCoreTests/LocalDemoPlayerTests.swift",
     "sha256": "e98f084cae17928fda9e02b767c9ad19f70d96be36aaebe833c09db71039a779"
+  },
+  {
+    "path": "scripts/capture-macos-app.py",
+    "sha256": "fc9e227714aa05d0d80a67a39b72bc65efc4bc1a519dbe561e7c9952830fdc70"
+  },
+  {
+    "path": "scripts/tests/test_capture_macos_app.py",
+    "sha256": "ed05b88b4994d416ea991e9d1cbd3e75dd8305887e4f97c7b1a024b2e7fa2d07"
   }
 ]

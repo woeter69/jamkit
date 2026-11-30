@@ -1,4 +1,4 @@
-name: Apple application
+name: Apple iOS application
 
 on:
   push:
@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  native-app:
+  ios-app:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -29,54 +29,8 @@ jobs:
           xcrun swift --version
           xcrun simctl list devices available --json > "$RUNNER_TEMP/jamkit-simulators.json"
           xcrun xcresulttool help export attachments
-      - name: Build native macOS application
-        run: |
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-macOS -configuration Debug -destination 'platform=macOS' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-app-build.txt"
-      - name: Inspect macOS application metadata
-        run: |
-          plutil -convert json -o "$RUNNER_TEMP/jamkit-macos-app-info.json" "$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app/Contents/Info.plist"
-      - name: Render macOS light, dark and enlarged text
-        timeout-minutes: 3
-        run: |
-          app="$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app"
-          codesign --force --deep --sign - "$app"
-          python3 - <<'PYTHON'
-          import os,subprocess
-          from pathlib import Path
-          app=Path(os.environ['GITHUB_WORKSPACE'])/'.tooling/apple-apps/Build/Products/Debug/Jamkit.app/Contents/MacOS/Jamkit'
-          for name,flags in [('light',[]),('dark',['--dark']),('large',['--dark','--large-text'])]:
-              output=Path(os.environ['RUNNER_TEMP'])/('jamkit-macos-'+name+'.png')
-              # Own the executable directly: a stalled LaunchServices wait must
-              # not hold all subsequent platform checks for the job deadline.
-              with output.with_suffix('.txt').open('w') as log:
-                  command=[str(app),'--ui-testing','--render',str(output),*flags]
-                  with subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT) as process:
-                      try:
-                          status=process.wait(timeout=30)
-                      except subprocess.TimeoutExpired:
-                          try:
-                              subprocess.run(['/usr/bin/sample',str(process.pid),'2','1','-file',str(output.with_suffix('.sample.txt'))],timeout=10,check=False,stdout=log,stderr=subprocess.STDOUT)
-                          finally:
-                              process.kill()
-                              process.wait(timeout=5)
-                          raise
-                      if status:
-                          raise subprocess.CalledProcessError(status,command)
-              assert output.is_file() and output.stat().st_size>0,output
-          PYTHON
-      - name: Retain macOS capture diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: apple-macos-application-validation
-          if-no-files-found: error
-          path: |
-            ${{ runner.temp }}/jamkit-macos-*.txt
-            ${{ runner.temp }}/jamkit-macos-*.png
-            ${{ runner.temp }}/jamkit-macos-*.json
       - name: Build iOS application and UI runner
         id: ios-build
-        if: ${{ !cancelled() }}
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-app-build.txt"
       - name: Check the built iOS scene ownership policy
@@ -155,5 +109,4 @@ jobs:
           path: |
             ${{ runner.temp }}/jamkit-*.txt
             ${{ runner.temp }}/jamkit-*.json
-            ${{ runner.temp }}/jamkit-macos-*.png
             ${{ runner.temp }}/jamkit-*-captures/**
