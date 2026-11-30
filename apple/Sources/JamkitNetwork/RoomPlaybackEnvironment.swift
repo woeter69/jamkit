@@ -82,6 +82,7 @@ public final class RoomPlaybackEnvironment {
         case .audioRestartRequired:
             restartRequired = true
             audioAvailable = true
+            requiresResume = true
         }
         scheduleRecovery()
     }

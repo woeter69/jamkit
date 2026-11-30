@@ -1,0 +1,46 @@
+{
+  "first": {
+    "head_sha": "61ec6c1802c4a3516f8e3f1ac373bfe89d290bff",
+    "macos_run_id": 46303115621,
+    "url": "https://github.com/woeter69/jamkit/actions/runs/46303115621",
+    "conclusion": "success",
+    "counts": {
+      "tests": 146,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": {
+      "id": 15327112774,
+      "name": "apple-sdk-validation",
+      "digest": "sha256:5f0092c097edc3d691aaac35fd1662100ac93901cb05f1186985fb73097add0d"
+    },
+    "reports": {
+      "first-macos-tests.xml": {
+        "path": "docs/validation/2026-11-30-apple-environment-first-macos-tests.xml",
+        "sha256": "04958807532d17db4f8f16adb56b6198be8038bd90b34bd796cab6ce235ef46c"
+      },
+      "first-macos-tests.txt": {
+        "path": "docs/validation/2026-11-30-apple-environment-first-macos-tests.txt",
+        "sha256": "9440ddbd5d92eefcd242a7d61307ec7baf1f823e8a3e3b1b3cead140c6abdba4"
+      }
+    },
+    "macos_release_targets": [
+      "JamkitNetwork",
+      "JamkitAudio",
+      "JamkitApple"
+    ],
+    "ios_triple": "arm64-apple-ios18.0-simulator",
+    "ios_targets": [
+      "JamkitNetwork",
+      "JamkitAudio",
+      "JamkitApple"
+    ],
+    "ios_artifact": {
+      "id": 15326389709,
+      "name": "ios-library-validation",
+      "digest": "sha256:a5842855c01ac8034b3521eab9f07bd4a7fe70124d12c2cd17f4e7d8dca64357"
+    },
+    "scope": "Passed before the explicit post-reset resume/unscoped AVAudioSession observer correction."
+  }
+}

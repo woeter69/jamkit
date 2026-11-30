@@ -17,7 +17,7 @@
   },
   {
     "path": "apple/Sources/JamkitNetwork/RoomPlaybackEnvironment.swift",
-    "sha256": "f2793b13daf4cf0957e3ccc6057965105f2cd136f21651a967dcb51a2950155b"
+    "sha256": "c1f9d30c544d31b55da986ece951a0b822641322423db3ef20c41348f2093819"
   },
   {
     "path": "apple/Sources/JamkitAudio/AppleDemoAudioProvider.swift",
@@ -29,7 +29,7 @@
   },
   {
     "path": "apple/Sources/JamkitAudio/AppleAudioEnvironmentMonitor.swift",
-    "sha256": "9b086661569b8e0ce39069d2ba414f633729a6b2221b44f48740e9d14834ee10"
+    "sha256": "8e7891f239a8fecc5b3761146cad3ea770ad334265f2fce6472784838a903e54"
   },
   {
     "path": "apple/Sources/JamkitApple/AppleRoomPlaybackEnvironment.swift",
@@ -41,11 +41,11 @@
   },
   {
     "path": "apple/Tests/JamkitNetworkTests/RoomPlaybackEnvironmentTests.swift",
-    "sha256": "aece32fa13bc98fc9e2a47a8b92c79acb9a50f5490feb7bce3be1748402fd11a"
+    "sha256": "2a0159dfa13a7f3b3c66e1faa5759a8454a275b67f5e9f5ba95b19231a4e7caa"
   },
   {
     "path": "apple/Tests/JamkitNetworkTests/AppleRoomPlaybackEnvironmentTests.swift",
-    "sha256": "58031d2aa5b764c0099c09e6cb1449486ec7b0eba54369686dd256f6b9e51cf2"
+    "sha256": "946bbde662e019742d12e28dbc1685d33fce81f2456d1cd00fde87b8bade7a64"
   },
   {
     "path": "apple/Tests/JamkitAudioTests/AppleAudioEnvironmentMonitorTests.swift",

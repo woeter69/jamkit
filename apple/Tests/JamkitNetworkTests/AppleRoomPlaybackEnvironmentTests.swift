@@ -77,6 +77,7 @@
             XCTAssertNotNil(rig.provider.pending)
             rig.audioCenter.post(name: .AVAudioEngineConfigurationChange, object: rig.engine)
             try await waitForPlayback { rig.environment.state.blockers.contains(.audioRestartRequired) }
+            XCTAssertTrue(rig.environment.state.blockers.contains(.localResumeRequired))
             XCTAssertNil(rig.provider.pending)
             XCTAssertFalse(rig.environment.resume())
             XCTAssertEqual(rig.provider.arms.count, 1)

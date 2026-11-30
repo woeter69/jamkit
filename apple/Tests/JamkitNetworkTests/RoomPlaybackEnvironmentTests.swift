@@ -147,6 +147,11 @@ final class RoomPlaybackEnvironmentTests: XCTestCase {
         XCTAssertTrue(rig.environment.state.canResume)
     }
     func testLostAndResetAudioServicesRequireReplacingTheAudioOwner() async throws {
+        let directReset = try make()
+        try await recover(directReset)
+        directReset.environment.receive(.audioRestartRequired)
+        XCTAssertTrue(directReset.environment.state.blockers.contains(.localResumeRequired))
+        XCTAssertFalse(directReset.environment.resume())
         let rig = try make()
         try await recover(rig)
         rig.environment.receive(.audioServicesLost)

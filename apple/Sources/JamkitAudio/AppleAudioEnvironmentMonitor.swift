@@ -98,15 +98,16 @@
             self.mailbox = mailbox
             observe(.AVAudioEngineConfigurationChange, object: engineObject) { _ in .engine }
             #if os(iOS)
-                let session = AVAudioSession.sharedInstance()
-                observe(AVAudioSession.interruptionNotification, object: session) { notification in
+                // AVAudioSession is process-wide. Accept unscoped system
+                // notifications too; only engine notifications use identity.
+                observe(AVAudioSession.interruptionNotification, object: nil) { notification in
                     let raw = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? NSNumber)?.uintValue
                     switch raw.flatMap(AVAudioSession.InterruptionType.init(rawValue:)) {
                     case .ended?: return .interruption(false)
                     default: return .interruption(true)  // Unknown/malformed input remains stopped.
                     }
                 }
-                observe(AVAudioSession.routeChangeNotification, object: session) { notification in
+                observe(AVAudioSession.routeChangeNotification, object: nil) { notification in
                     let raw = (notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? NSNumber)?.uintValue
                     switch raw.flatMap(AVAudioSession.RouteChangeReason.init(rawValue:)) {
                     case .categoryChange?: return nil  // The provider owns its fixed playback category.
@@ -114,12 +115,12 @@
                     default: return .route(requiresResume: true)
                     }
                 }
-                observe(AVAudioSession.mediaServicesWereLostNotification, object: session) { _ in .servicesLost }
-                observe(AVAudioSession.mediaServicesWereResetNotification, object: session) { _ in .servicesReset }
+                observe(AVAudioSession.mediaServicesWereLostNotification, object: nil) { _ in .servicesLost }
+                observe(AVAudioSession.mediaServicesWereResetNotification, object: nil) { _ in .servicesReset }
             #endif
         }
         private func observe(
-            _ name: Notification.Name, object: AnyObject,
+            _ name: Notification.Name, object: AnyObject?,
             decode: @escaping @Sendable (Notification) -> AudioEnvironmentSignal?
         ) {
             guard let mailbox else { return }
