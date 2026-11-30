@@ -1,0 +1,176 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/8] Write sources
+[6/8] Write swift-version-362B742098586E4F.txt
+[8/10] Compiling JamkitCore LocalDemoPlayer.swift
+/home/hy/code/projects/jamkit/apple/Sources/JamkitCore/LocalDemoPlayer.swift:167:62: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+150 |         phase = .preparing
+151 |         problem = nil
+152 |         operation = Task {
+    |                          |- note: 'self' implicitly strongly captured here
+    |                          `- note: add 'self' as a capture list item to silence
+153 |             await prior?.value
+154 |             do {
+    :
+165 |                     let source = UUID()
+166 |                     self.resourceID = source
+167 |                     self.resource = try self.factory { [weak self] event in
+    |                                                              |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                              `- note: explicitly assign the capture list item to silence
+168 |                         guard let self, self.resourceID == source, !self.closed else { return }
+169 |                         self.receive(event)
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[9/10] Emitting module JamkitCore
+[11/20] Compiling JamkitUI JamkitRootView.swift
+[12/20] Emitting module JamkitUI
+[14/21] Emitting module JamkitCoreTests
+[15/21] Compiling JamkitCoreTests LocalDemoPlayerTests.swift
+[16/24] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[17/25] Write sources
+[18/25] Wrapping AST for JamkitCoreTests for debugging
+[20/28] Compiling JamkitPackageDiscoveredTests JamkitAudioTests.swift
+[21/28] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[22/28] Emitting module JamkitPackageDiscoveredTests
+[23/30] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[24/30] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[25/31] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageTests.derived/runner.swift
+[26/31] Write sources
+[27/31] Wrapping AST for JamkitPackageDiscoveredTests for debugging
+[29/33] Compiling JamkitPackageTests runner.swift
+[30/33] Emitting module JamkitPackageTests
+[31/33] Write Objects.LinkFileList
+[32/33] Linking JamkitPackageTests.xctest
+Build complete! (6.04s)
+[1/128] Testing JamkitCoreTests.ClockWindowTests/testAsymmetricDelayAndServerProcessing
+[2/128] Testing JamkitCoreTests.ClockWindowTests/testExtremeOffsetsAndCheckedConversions
+[3/128] Testing JamkitCoreTests.ClockWindowTests/testFreshnessExactBoundaryAndObservationAge
+[4/128] Testing JamkitCoreTests.ClockWindowTests/testFasterHalfAndSixteenSampleLimit
+[5/128] Testing JamkitCoreTests.ClockWindowTests/testInvalidExchangesAndBackwardClock
+[6/128] Testing JamkitCoreTests.ClockWindowTests/testIdentityEchoAndDuplicateMatching
+[7/128] Testing JamkitCoreTests.ClockWindowTests/testKnownOffsetRoundTripAgingAndConversion
+[8/128] Testing JamkitCoreTests.ClockWindowTests/testJitterAndOldestSelectedSampleBoundUncertainty
+[9/128] Testing JamkitCoreTests.ClockWindowTests/testMalformedMatchedReplyConsumesPending
+[10/128] Testing JamkitCoreTests.ClockWindowTests/testProbeTimeoutBoundaryAndLateReply
+[11/128] Testing JamkitCoreTests.DemoPCMTests/testCancellationIsCheckedBeforeAndDuringSynthesis
+[12/128] Testing JamkitCoreTests.ClockWindowTests/testResetPreservesIDsAndDropsOldSamplesAndReply
+[13/128] Testing JamkitCoreTests.DemoPCMTests/testElapsedFrameConversionHandlesSignedRangeWithoutOverflow
+[14/128] Testing JamkitCoreTests.DemoPCMTests/testCatalogMatchesTheOriginalAndroidSelections
+[15/128] Testing JamkitCoreTests.DemoPCMTests/testKnownSamplesMatchIndependentFormulaWithinOneLeastSignificantBit
+[16/128] Testing JamkitCoreTests.DemoPCMTests/testEveryTrackHasBoundedOriginalPCMAndFadedEndpoints
+[17/128] Testing JamkitCoreTests.DemoPCMTests/testMaximumDurationIsBounded
+[18/128] Testing JamkitCoreTests.DemoPCMTests/testMalformedSelectionsAreRejectedBeforeAllocation
+[19/128] Testing JamkitCoreTests.DemoPCMTests/testSearchAndUnknownTracks
+[20/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testConcurrentCloseWaitsForNativeResourceCleanup
+[21/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testInactivityAndUnavailableServicesCannotStartPlayback
+[22/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testExplicitRetryReplacesFailedAudioAndKeepsItsObservedPosition
+[23/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testLaunchIsSilentAndAnExplicitPlayPreparesTheSelection
+[24/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testPauseDuringPreparationNeverStartsOutput
+[25/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testResetNeedsAnExplicitReopenAndDiscardsOldSourceCallbacks
+[26/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testRepeatAndNextPreserveSelectionAndPlaybackIntent
+[27/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testSavedDemosIgnoreUnknownIDsAndPersistOnlyCatalogSelections
+[28/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testRunCancellationClosesTheOwnedResource
+[29/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testSeekCannotReachInactiveUnavailableResetOrFailedAudio
+[30/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testSeekDuringPreparationIsAppliedAtStartAndPausedSeekDoesNotPlay
+[31/128] Testing JamkitCoreTests.LocalDemoPlayerTests/testSelectionCancelsAndJoinsPreparationBeforeReplacement
+[32/128] Testing JamkitCoreTests.PlaybackTimelineTests/testBeforeScheduleAndPausedDoNotProgress
+[33/128] Testing JamkitCoreTests.PlaybackTimelineTests/testPlayingUsesReferenceAndResumedPositionAndClampsAtEnd
+[34/128] Testing JamkitCoreTests.PlaybackTimelineTests/testInvalidPositionDurationAndTimestampAreRejected
+[35/128] Testing JamkitCoreTests.ProtocolInteropTests/testGeneratedServiceDescriptorsMatchWireMethods
+[36/128] Testing JamkitCoreTests.PlaybackTimelineTests/testSharedElapsedClockHasOneRetainedOrigin
+[37/128] Testing JamkitCoreTests.ProtocolInteropTests/testGoSnapshotRecoveryAndUnsignedValues
+[38/128] Testing JamkitCoreTests.ProtocolInteropTests/testGoClientIdentityAndLibraryMessages
+[39/128] Testing JamkitCoreTests.RoomReplicaTests/testDecoderBoundsAndMalformedWire
+[40/128] Testing JamkitCoreTests.ProtocolInteropTests/testSwiftCommandsSurviveGoDecoding
+[41/128] Testing JamkitCoreTests.RoomReplicaTests/testMalformedPlaybackDoesNotChangeReplica
+[42/128] Testing JamkitCoreTests.RoomReplicaTests/testInvalidSnapshotIsTransactional
+[43/128] Testing JamkitCoreTests.RoomReplicaTests/testOldGenerationCannotReplacePlayback
+[44/128] Testing JamkitCoreTests.RoomReplicaTests/testPreparationSchedulePlaybackAndEnd
+[45/128] Testing JamkitCoreTests.RoomReplicaTests/testPrivateRepliesDoNotAdvanceSharedState
+[46/128] Testing JamkitCoreTests.RoomReplicaTests/testPresenceQueueHostAndPermissions
+[47/128] Testing JamkitCoreTests.RoomReplicaTests/testRejectsMismatchedSnapshotEnvelopes
+[48/128] Testing JamkitCoreTests.RoomReplicaTests/testRejectsSharedEventsAndConfirmationsBeforeRecovery
+[49/128] Testing JamkitCoreTests.RoomReplicaTests/testScheduleGenerationMustMatchItsState
+[50/128] Testing JamkitCoreTests.RoomReplicaTests/testRequiresSnapshotAndBoundaryBeforeCommands
+[51/128] Testing JamkitCoreTests.RoomReplicaTests/testUnsignedCountersAndMaximumCursor
+[52/128] Testing JamkitCoreTests.RoomReplicaTests/testSharedSequenceAndVersionValidation
+[53/128] Testing JamkitNetworkTests.AccessTokensTests/testTokenFormatAndRedaction
+[54/128] Testing JamkitNetworkTests.ConfigurationTests/testCodecsRejectOversizedMessages
+[55/128] Testing JamkitNetworkTests.ConfigurationTests/testEndpointValidation
+[56/128] Testing JamkitNetworkTests.ConfigurationTests/testMemoryTokenReplacementAndClearing
+[57/128] Testing JamkitNetworkTests.ConfigurationTests/testTimeoutConfigurationRejectsUnboundedValues
+[58/128] Testing JamkitNetworkTests.ConfigurationTests/testTLSVersionVerificationAndCertificateValidation
+[59/128] Testing JamkitNetworkTests.NetworkInteropTests/testDNSHostnameWorksWithSelectedCA
+[60/128] Testing JamkitNetworkTests.NetworkInteropTests/testCallerCancellationStopsLiveStream
+[61/128] Testing JamkitNetworkTests.NetworkInteropTests/testScopeExitStopsRetainedClientAndRejectsCertificateBundles
+[62/128] Testing JamkitNetworkTests.NetworkInteropTests/testGoIdentityRoomStreamConfirmationAndCredentialRotation
+[63/128] Testing JamkitNetworkTests.NetworkInteropTests/testSelectedCertificateStillChecksPeerHostname
+[64/128] Testing JamkitNetworkTests.NetworkInteropTests/testSystemRootsRejectSelfSignedFixture
+[65/128] Testing JamkitNetworkTests.NetworkInteropTests/testTokenSourceFailureIsRedacted
+[66/128] Testing JamkitNetworkTests.NetworkInteropTests/testTLS12IsRejected
+[67/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testBackwardsClockAndExcessiveScheduleLeadFailWithoutOutput
+[68/128] Testing JamkitNetworkTests.NetworkInteropTests/testUnaryDeadlineAndMessageBounds
+[69/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testCorrectionsRequireCurrentEpochVersionFreshnessAndCooldown
+[70/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testCloseBeforeRunAndCancellationJoinPreparationAndFinishObservers
+[71/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testEndCloseAndSingleUseNeverSendPlayCommands
+[72/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testDriftUsesObservationTimeAndRejectsOldFutureAndDuplicateFrames
+[73/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testExplicitResumeRetriesFailedLocalReadinessAfterCalibration
+[74/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testLateSnapshotCatchesUpFromResumedPosition
+[75/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testNetworkBarrierPausesBeforeSuspendedResetAndWaitsForPublishedRevision
+[76/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testNewGenerationCancelsAndJoinsSlowPreparation
+[77/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testObservationCapturedDuringProviderReadIsNotFutureDated
+[78/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testOverlappingInvalidationsWaitForAllResetsAndBackgroundPreventsOutput
+[79/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testPauseAndDisconnectCancelArmedStart
+[80/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testReadinessWaitsForPreparationAndFiveFreshSamples
+[81/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testRejectedOverlappingResetsDoNotPreventNextRecoveredClockRevision
+[82/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testPreparationTimeoutAndSignalQueueFailureAreExplicit
+[83/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testScheduleReceivedDuringPreparationIsNotLost
+[84/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testScheduleWaitsForClockFreshThroughItsDeadline
+[85/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testScheduleMapsDeadlineAndPlayingTransitionDoesNotRearm
+[86/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testUncertainClockWaitsUntilQualityImproves
+[87/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testUnsupportedTrackDurationCapabilityAndFailedPreparationCannotReady
+[88/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testAnOldSuspendedResetCannotReleaseANewerRouteHold
+[89/128] Testing JamkitNetworkTests.RoomPlaybackControllerTests/testStaleClockPausesAndFreshClockCatchesUpWithoutPreparingAgain
+[90/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testExhaustedClockRevisionCannotReleaseAnEnvironmentHoldUsingOldSamples
+[91/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testCloseJoinsTheResetAndCannotReleaseOutputAfterCancellation
+[92/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testInactivePreparationIsCanceledAndForegroundRecoveryJoinsIt
+[93/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testExplicitResumeCanRetryWhenTheLegacyInterruptionEndIsMissing
+[94/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testLostAndResetAudioServicesRequireReplacingTheAudioOwner
+[95/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testInterruptionEndNeverAutomaticallyRestartsOutput
+[96/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testNetworkBurstsKeepOneResetInFlightAndOnePendingRecovery
+[97/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testStartupNeedsAnInitialPathAndFiveNewClockSamples
+[98/128] Testing JamkitNetworkTests.RoomPlaybackEnvironmentTests/testRouteChangeCancelsAnArmedStartBeforeReturningAndRequiresLocalResume
+[99/128] Testing JamkitNetworkTests.RoomSessionClockTests/testBackwardClockBetweenPollsInvalidatesTimingBeforeAnotherEvent
+[100/128] Testing JamkitNetworkTests.RoomSessionClockTests/testBackwardClockCannotSendAnUntrackedMutation
+[101/128] Testing JamkitNetworkTests.RoomSessionClockTests/testFreshnessExpiresWhileRoomRemainsReadyAndPeriodicProbeContinues
+[102/128] Testing JamkitNetworkTests.RoomSessionClockTests/testMalformedMatchedReplyFailsRecoveryAndClearsTiming
+[103/128] Testing JamkitNetworkTests.RoomSessionClockTests/testManagedCalibrationDoesNotDependOnConsumingUpdates
+[104/128] Testing JamkitNetworkTests.RoomSessionClockTests/testManagedProbesCannotBeBypassedAndSamplingCanBeDisabled
+[105/128] Testing JamkitNetworkTests.RoomSessionClockTests/testReconnectDiscardsSamplesAndRetainsProbeCounter
+[106/128] Testing JamkitNetworkTests.RoomSessionClockTests/testResamplingClearsClockAndDoesNotReuseProbeIDs
+[107/128] Testing JamkitNetworkTests.RoomSessionClockTests/testSamplingQueuePressureParksWithoutClaimingProtocolFailure
+[108/128] Testing JamkitNetworkTests.RoomSessionClockTests/testUnknownAndDuplicateRepliesLeaveCurrentProbePending
+[109/128] Testing JamkitNetworkTests.RoomSessionGoTests/testManagedClockCalibrationAndResamplingWithRealGoTLS
+[110/128] Testing JamkitNetworkTests.RoomSessionGoTests/testTwoSessionsRecoverLostRealVoteWithoutReplayingIt
+[111/128] Testing JamkitNetworkTests.RoomSessionTests/testAcceptedCommandWaitsForSharedCatchup
+[112/128] Testing JamkitNetworkTests.RoomSessionTests/testAutomaticBudgetDoesNotResetAfterReadyAndRejectsStaleCallbacks
+[113/128] Testing JamkitNetworkTests.RoomPlaybackGoTests/testRealGoReadinessScheduleDriftPauseAndResampling
+[114/128] Testing JamkitNetworkTests.RoomSessionTests/testBlockedOutgoingIsBoundedAndHeartbeatEndsAttempt
+[115/128] Testing JamkitNetworkTests.RoomSessionTests/testCloseBeforeRunAndCancellationWhileParked
+[116/128] Testing JamkitNetworkTests.RoomSessionTests/testConfigurationAndRetryDelayBounds
+[117/128] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotBecomeARejectionDuringCatchup
+[118/128] Testing JamkitNetworkTests.RoomSessionTests/testKnownConfirmationRejectsRegressedRecovery
+[119/128] Testing JamkitNetworkTests.RoomSessionTests/testConfirmationCannotRegressWhileWaitingForCatchup
+[120/128] Testing JamkitNetworkTests.RoomSessionTests/testObserversAreBoundedAndKeepLatestState
+[121/128] Testing JamkitNetworkTests.RoomSessionTests/testLostReplyManualRetryPreservesUncertaintyAndDoesNotReplay
+[122/128] Testing JamkitNetworkTests.RoomSessionTests/testOwnedProtocolFailureRecoversEvenIfTransportWrapsIt
+[123/128] Testing JamkitNetworkTests.RoomSessionTests/testPayloadSizeIsCheckedAfterAddingEpochFields
+[124/128] Testing JamkitNetworkTests.RoomSessionTests/testRecoveryBoundaryBlocksCommandsAndRunIsSingleUse
+[125/128] Testing JamkitNetworkTests.RoomSessionTests/testRecoverySilenceCommandAndBackwardClockTimeouts
+[126/128] Testing JamkitNetworkTests.RoomSessionTests/testRejectionSignalsAndInvalidCommands
+[127/128] Testing JamkitNetworkTests.RoomSessionTests/testTerminalStatusesNeverRetry
+[128/128] Testing JamkitNetworkTests.StandaloneServerTests/testRealServerWithGeneratedDevelopmentCA
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Validated 128 XCTest cases without failures, errors or skips

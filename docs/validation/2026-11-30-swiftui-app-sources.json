@@ -1,11 +1,115 @@
 [
   {
-    "path": "apple/Package.swift",
-    "sha256": "53aa18f351c695c90df2e34f1769398aa0d82d095fd19808b837c777d28811d1"
+    "path": ".github/workflows/apple-app.yml",
+    "sha256": "b36951bb9b372de1b693a87c0624bafd519594d91c6362165389d25d079804ba"
+  },
+  {
+    "path": ".github/workflows/apple.yml",
+    "sha256": "4c7839a45b871dd47ae0c97eb3e8ec5f68ad9bac23d691aed0f60c38a22074b2"
+  },
+  {
+    "path": ".github/workflows/swift.yml",
+    "sha256": "12237d44b12b149b292c7893ce200f2418f20e535a40fe5206a9c909d5a5ed40"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "sha256": "22d9c1e92fd0c42da253c09d0835e9ac3ab8f56515e0c52c125c8c2b9a0c1cce"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+    "sha256": "c1e73037b4ca0fdcc6a81ad7da9192abcb2796179bd5a35f229c55aba078c11f"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "sha256": "852920cb36e95beb53771138a4b8195a16fcce1cc31250632f246081cc638f9a"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/Contents.json",
+    "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/Contents.json",
+    "sha256": "8273042cbafb1727aacfb1e776e6da026ae0ece7d47f9907e2213c77c723a13d"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-128-1.png",
+    "sha256": "fcffea3f6a3a7dcd882843d91e7389137c67bff46b1e5953e722935b008edc1c"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-128-2.png",
+    "sha256": "bdf9df1909792d9ca4f5d0ae3555540e88ed1857b2e164a52fe9f4c215ccfc76"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-16-1.png",
+    "sha256": "d6386694ae1e189861d6853d0205027ffa51b8d233f10b5303a8ce2c4b9f45b6"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-16-2.png",
+    "sha256": "410f450b6c67eb16e29eb28881fc56000ddf3cf3af008ae21074bf5961db760a"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-256-1.png",
+    "sha256": "bdf9df1909792d9ca4f5d0ae3555540e88ed1857b2e164a52fe9f4c215ccfc76"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-256-2.png",
+    "sha256": "4f7c28c7c384053e4fad1a6533ad71b78b2ef7008f5112e5d60aa4886b0e57c6"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-32-1.png",
+    "sha256": "410f450b6c67eb16e29eb28881fc56000ddf3cf3af008ae21074bf5961db760a"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-32-2.png",
+    "sha256": "75505cba56220ab9095a89580afd4828d6ec2e757875486cb33674c5c414610d"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-512-1.png",
+    "sha256": "4f7c28c7c384053e4fad1a6533ad71b78b2ef7008f5112e5d60aa4886b0e57c6"
+  },
+  {
+    "path": "apple/Apps/Assets.xcassets/MacAppIcon.appiconset/icon-512-2.png",
+    "sha256": "c1e73037b4ca0fdcc6a81ad7da9192abcb2796179bd5a35f229c55aba078c11f"
+  },
+  {
+    "path": "apple/Apps/Jamkit-iOS-Info.plist",
+    "sha256": "1645c1a11454250f651a03081f04b68c630cb2ccec8c5e4c449e7c1bb3f7440e"
+  },
+  {
+    "path": "apple/Apps/Jamkit.entitlements",
+    "sha256": "80e0c6c1d70b219ec106bb30f9970fe957e645c9246c12173d89e07587fe0d4c"
+  },
+  {
+    "path": "apple/Apps/Jamkit.xcodeproj/project.pbxproj",
+    "sha256": "fe849e6452e28099d64cc79f2a55cdc137e5dbf6a3b99d6fd88f4391db4acab9"
+  },
+  {
+    "path": "apple/Apps/Jamkit.xcodeproj/xcshareddata/xcschemes/Jamkit-iOS.xcscheme",
+    "sha256": "aac11ac4bcbc1e4235308d1d81573dc048b48856358cc43e2a3a08ba6589fbbd"
+  },
+  {
+    "path": "apple/Apps/Jamkit.xcodeproj/xcshareddata/xcschemes/Jamkit-macOS.xcscheme",
+    "sha256": "9570ebbb27dd03ab5c3eca8634247646c2c43b372d9ec83fd66e2c6580b9a9b8"
+  },
+  {
+    "path": "apple/Apps/JamkitApp.swift",
+    "sha256": "9d5e010c570dccb158665ea793355f827b519efa5840ab8aebcac51edfe37cf6"
+  },
+  {
+    "path": "apple/Apps/UITests/JamkitUITests.swift",
+    "sha256": "3afc4923518db980ab7d4cfe889b061d2358ff42a77180b61cff0ff1e3267b43"
   },
   {
     "path": "apple/Package.resolved",
     "sha256": "cdc8a8e660c969a37c961bde1d5ef2aa12e415df1fed9d929a40006a16b0e535"
+  },
+  {
+    "path": "apple/Package.swift",
+    "sha256": "53aa18f351c695c90df2e34f1769398aa0d82d095fd19808b837c777d28811d1"
+  },
+  {
+    "path": "apple/Sources/JamkitApple/AppleLocalAudioResource.swift",
+    "sha256": "47daf24e5e00f31a906573035dc0c438282886007b5e35118cf90f4246df944e"
   },
   {
     "path": "apple/Sources/JamkitCore/AudioProvider.swift",
@@ -13,46 +117,34 @@
   },
   {
     "path": "apple/Sources/JamkitCore/LocalDemoPlayer.swift",
-    "sha256": "fcfa7cbd2cd1a49ea4d41143224222cc420fc0f315b0c4db87ebb8b386446011"
-  },
-  {
-    "path": "apple/Sources/JamkitApple/AppleLocalAudioResource.swift",
-    "sha256": "47daf24e5e00f31a906573035dc0c438282886007b5e35118cf90f4246df944e"
+    "sha256": "dc08d03c3bb721a98bf9661a6bd09f83fc860307fbbf4c2c76a6708e41d44a19"
   },
   {
     "path": "apple/Sources/JamkitUI/JamkitRootView.swift",
-    "sha256": "30579beb150ad007c9f7e3dfc817e56638873b08469a692a844bc31d4d579ee5"
+    "sha256": "fc50e6719b5d50ccf4e75270cab32068a7375ca07fba925501c150801e563195"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/Resources/Colors.xcassets/Accent.colorset/Contents.json",
+    "sha256": "22d9c1e92fd0c42da253c09d0835e9ac3ab8f56515e0c52c125c8c2b9a0c1cce"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/Resources/Colors.xcassets/AccentInk.colorset/Contents.json",
+    "sha256": "8be7017d26b07c15aee00c9131e744f724a534c50e80f435c85b846e6873426d"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/Resources/Colors.xcassets/Contents.json",
+    "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
+  },
+  {
+    "path": "apple/Sources/JamkitUI/Resources/PrivacyInfo.xcprivacy",
+    "sha256": "b20184a87e6392f293d241c8888b0bab1774d7cce2586165e87f8e070948a32a"
   },
   {
     "path": "apple/Sources/JamkitUI/UITestPlayer.swift",
     "sha256": "c34377e25953442b2ba6701b04b7c545b882ee6a29f6fcc368d4dcebccb6484c"
   },
   {
-    "path": "apple/Apps/JamkitApp.swift",
-    "sha256": "4e9efa42f13602524079d84927f199488c34b0555db6a1b4fd9059ffb628272f"
-  },
-  {
-    "path": "apple/Apps/Jamkit.xcodeproj/project.pbxproj",
-    "sha256": "9b15fdf3681c71926a49879c8da40bb1c5656666011da7eda0d7cc2ab0ff4eac"
-  },
-  {
-    "path": "apple/Apps/UITests/JamkitUITests.swift",
-    "sha256": "47d78bb2ce4e57b0877510b868e9d7a536f292fdd329c810d98f7de9972b99d8"
-  },
-  {
     "path": "apple/Tests/JamkitCoreTests/LocalDemoPlayerTests.swift",
-    "sha256": "1a740615a3bf29fa2263c784bfa91b2b835444bac00ae0fe1263e36c9f584660"
-  },
-  {
-    "path": ".github/workflows/apple.yml",
-    "sha256": "4172a70b7363c90e075dc11d70bc39fa5bb815ef1514c3ea410efd81e0436d06"
-  },
-  {
-    "path": ".github/workflows/apple-app.yml",
-    "sha256": "c64cfb6c4167ed921ef9d13b670544998b47fa00a032658ccef015dfaaa61340"
-  },
-  {
-    "path": ".github/workflows/swift.yml",
-    "sha256": "5de1cf1b05e051ad52b32cc1df016968612ac5dbf067bf72e48e05b8bade840c"
+    "sha256": "e98f084cae17928fda9e02b767c9ad19f70d96be36aaebe833c09db71039a779"
   }
 ]

@@ -8,10 +8,18 @@ import SwiftUI
 
 @main
 struct JamkitApp: App {
+    init() {
+        #if DEBUG && os(macOS)
+            if ProcessInfo.processInfo.arguments.contains("--render") {
+                FileHandle.standardError.write(Data("Jamkit render: application initialized\n".utf8))
+            }
+        #endif
+    }
     var body: some Scene {
         #if os(macOS)
             Window("Jamkit", id: "main") { root.frame(minWidth: 700, minHeight: 560) }
                 .defaultSize(width: 940, height: 760)
+                .defaultLaunchBehavior(.presented)
         #else
             WindowGroup { root }
         #endif

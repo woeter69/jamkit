@@ -1,0 +1,38 @@
+[1/1] Compiling plugin generate-grpc-code-from-protos
+[2/2] Compiling plugin GRPCProtobufGenerator
+[3/3] Compiling plugin SwiftProtobufPlugin
+Building for debugging...
+[3/6] Write sources
+[4/6] Write swift-version-362B742098586E4F.txt
+[6/8] Emitting module JamkitCoreTests
+[7/8] Compiling JamkitCoreTests LocalDemoPlayerTests.swift
+[8/16] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageDiscoveredTests.derived/all-discovered-tests.swift
+[9/17] Write sources
+[10/17] Wrapping AST for JamkitCoreTests for debugging
+[12/20] Compiling JamkitPackageDiscoveredTests JamkitAudioTests.swift
+[13/20] Compiling JamkitPackageDiscoveredTests JamkitCoreTests.swift
+[14/20] Emitting module JamkitPackageDiscoveredTests
+[15/22] Compiling JamkitPackageDiscoveredTests JamkitNetworkTests.swift
+[16/22] Compiling JamkitPackageDiscoveredTests all-discovered-tests.swift
+[17/23] /home/hy/code/projects/jamkit/apple/.build/x86_64-unknown-linux-gnu/debug/JamkitPackageTests.derived/runner.swift
+[18/23] Write sources
+[19/23] Wrapping AST for JamkitPackageDiscoveredTests for debugging
+[21/25] Compiling JamkitPackageTests runner.swift
+[22/25] Emitting module JamkitPackageTests
+[23/25] Write Objects.LinkFileList
+[24/25] Linking JamkitPackageTests.xctest
+Build complete! (5.30s)
+[1/1] Testing JamkitCoreTests.LocalDemoPlayerTests/testSilentForegroundRecoveryPublishesControlAvailability
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+Test Suite 'Selected tests' started at 2026-11-30 10:46:50.081
+Test Suite 'LocalDemoPlayerTests' started at 2026-11-30 10:46:50.082
+Test Case 'LocalDemoPlayerTests.testSilentForegroundRecoveryPublishesControlAvailability' started at 2026-11-30 10:46:50.082
+/home/hy/code/projects/jamkit/apple/Tests/JamkitCoreTests/LocalDemoPlayerTests.swift:133: error: LocalDemoPlayerTests.testSilentForegroundRecoveryPublishesControlAvailability : XCTAssertTrue failed - 
+Test Case 'LocalDemoPlayerTests.testSilentForegroundRecoveryPublishesControlAvailability' failed (0.001 seconds)
+Test Suite 'LocalDemoPlayerTests' failed at 2026-11-30 10:46:50.083
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Selected tests' failed at 2026-11-30 10:46:50.083
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.001 (0.001) seconds
+
+Note: Some test targets reported failures:
+  - JamkitPackageTests (XCTest)

@@ -43,8 +43,14 @@
         public var body: some View {
             shell
                 .tint(Color("Accent", bundle: .module))
-                .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
-                .sheet(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #if os(macOS)
+                    .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
+                #endif
+                #if os(macOS)
+                    .sheet(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #else
+                    .fullScreenCover(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #endif
                 .task { await player.run() }
                 .onChange(of: scenePhase) { _, value in
                     #if os(iOS)
@@ -71,6 +77,7 @@
                 TabView(selection: $destination) {
                     ForEach(Destination.allCases) { item in
                         NavigationStack { screen(item).navigationTitle(item.rawValue) }
+                            .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
                             .tabItem { Label(item.rawValue, systemImage: item.symbol) }.tag(item)
                     }
                 }
@@ -198,6 +205,7 @@
                             Spacer(minLength: 0)
                         }.contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityLabel("Now Playing, \(player.selected.title)")
+                        .accessibilityValue(player.phase.accessibleTitle)
                         .accessibilityIdentifier("mini.open")
                     Button(action: togglePlayback) {
                         Image(systemName: player.wantsPlayback ? "pause.fill" : "play.fill").frame(
@@ -249,12 +257,14 @@
     @MainActor private struct NowPlayingView: View {
         @Bindable var player: LocalDemoPlayer
         @Environment(\.dismiss) private var dismiss
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         @State private var seekValue = 0.0
         @State private var seeking = false
         var body: some View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
+                        PlayerNotice(player: player)
                         DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(maxWidth: 340)
                             .frame(maxWidth: .infinity)
                         VStack(alignment: .leading, spacing: 5) {
@@ -276,8 +286,12 @@
                                 } else {
                                     player.seek(to: Int64(seekValue * 1000))
                                 }
-                            }.disabled(player.phase == .preparing || player.phase == .restartRequired)
-                                .accessibilityLabel("Playback position").accessibilityIdentifier("now.seek")
+                            }.disabled(!player.canPlay || player.phase == .preparing || player.phase == .failed)
+                                .accessibilityLabel("Playback position")
+                                .accessibilityValue(
+                                    "\(Self.time(player.positionMillis)) of \(Self.time(player.selected.durationMillis))"
+                                )
+                                .accessibilityIdentifier("now.seek")
                             HStack {
                                 Text(Self.time(player.positionMillis))
                                 Spacer()
@@ -307,10 +321,10 @@
                             }.accessibilityLabel("Next demo")
                             Spacer(minLength: 0)
                         }.buttonStyle(.borderless)
-                        HStack {
+                        playbackOptionsLayout {
                             Toggle(isOn: $player.shuffle) { Label("Shuffle", systemImage: "shuffle") }.toggleStyle(
                                 .button)
-                            Spacer()
+                            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                             Menu {
                                 Picker("Repeat", selection: $player.repeatMode) {
                                     Text("Off").tag(DemoRepeatMode.off)
@@ -324,7 +338,6 @@
                                     systemImage: player.repeatMode == .one ? "repeat.1" : "repeat")
                             }
                         }.controlSize(.large)
-                        PlayerNotice(player: player)
                     }.padding(24).frame(maxWidth: 540).frame(maxWidth: .infinity)
                 }
                 .navigationTitle("Now Playing")
@@ -334,6 +347,11 @@
             #if os(macOS)
                 .frame(minWidth: 420, minHeight: 620)
             #endif
+        }
+        private var playbackOptionsLayout: AnyLayout {
+            dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                : AnyLayout(HStackLayout())
         }
         private static func time(_ millis: Int64) -> String {
             String(format: "%d:%02d", Int(millis / 60_000), Int(millis / 1000 % 60))

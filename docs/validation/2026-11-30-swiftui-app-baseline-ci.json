@@ -1,0 +1,19 @@
+{
+  "run": {
+    "id": 46357162098,
+    "head_sha": "e818dcaa9aa60bdea0a11f6abe1ea94090bccfc5",
+    "html_url": "https://github.com/woeter69/jamkit/actions/runs/46357162098",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T05:04:19Z",
+    "updated_at": "2026-11-30T05:20:01Z"
+  },
+  "artifacts": [
+    {
+      "id": 15349990727,
+      "name": "apple-application-validation",
+      "size_in_bytes": 3165258,
+      "digest": "sha256:c573113d145ecef547123da26aad897a1d914047b114e3569be4d1862bb985ee"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ jobs:
       - name: Test Swift libraries with the macOS SDK
         run: |
           ./scripts/test-swift.sh --xunit-output "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 2>&1 | tee "$RUNNER_TEMP/jamkit-apple-tests.txt"
-          swift scripts/check-swift-tests.swift "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 157
+          swift scripts/check-swift-tests.swift "$GITHUB_WORKSPACE/apple/.build/swift-tests-macos.xml" 159
       - name: Diagnose native integration crash
         if: failure()
         timeout-minutes: 3

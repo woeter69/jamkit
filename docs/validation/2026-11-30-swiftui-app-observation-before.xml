@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="1" failures="1" time="0.009590516">
+<testcase classname="JamkitCoreTests.LocalDemoPlayerTests" name="testSilentForegroundRecoveryPublishesControlAvailability" time="0.009590516">
+<failure message="failure"></failure>
+</testcase>
+</testsuite>
+</testsuites>

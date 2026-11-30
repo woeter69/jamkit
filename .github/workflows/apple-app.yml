@@ -32,6 +32,9 @@ jobs:
       - name: Build native macOS application
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-macOS -configuration Debug -destination 'platform=macOS' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-app-build.txt"
+      - name: Inspect macOS application metadata
+        run: |
+          plutil -convert json -o "$RUNNER_TEMP/jamkit-macos-app-info.json" "$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app/Contents/Info.plist"
       - name: Render macOS light, dark and enlarged text
         timeout-minutes: 3
         run: |
@@ -46,14 +49,48 @@ jobs:
               # Own the executable directly: a stalled LaunchServices wait must
               # not hold all subsequent platform checks for the job deadline.
               with output.with_suffix('.txt').open('w') as log:
-                  subprocess.run([str(app),'--ui-testing','--render',str(output),*flags],timeout=30,check=True,stdout=log,stderr=subprocess.STDOUT)
+                  command=[str(app),'--ui-testing','--render',str(output),*flags]
+                  with subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT) as process:
+                      try:
+                          status=process.wait(timeout=30)
+                      except subprocess.TimeoutExpired:
+                          try:
+                              subprocess.run(['/usr/bin/sample',str(process.pid),'2','1','-file',str(output.with_suffix('.sample.txt'))],timeout=10,check=False,stdout=log,stderr=subprocess.STDOUT)
+                          finally:
+                              process.kill()
+                              process.wait(timeout=5)
+                          raise
+                      if status:
+                          raise subprocess.CalledProcessError(status,command)
               assert output.is_file() and output.stat().st_size>0,output
           PYTHON
+      - name: Retain macOS capture diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-macos-application-validation
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/jamkit-macos-*.txt
+            ${{ runner.temp }}/jamkit-macos-*.png
+            ${{ runner.temp }}/jamkit-macos-*.json
       - name: Build iOS application and UI runner
         id: ios-build
         if: ${{ !cancelled() }}
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-app-build.txt"
+      - name: Check the built iOS scene ownership policy
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
+        run: |
+          python3 - <<'PYTHON'
+          import json,os,plistlib
+          from pathlib import Path
+          info=Path(os.environ['GITHUB_WORKSPACE'])/'.tooling/apple-apps/Build/Products/Debug-iphonesimulator/Jamkit.app/Info.plist'
+          data=plistlib.loads(info.read_bytes())
+          (Path(os.environ['RUNNER_TEMP'])/'jamkit-ios-app-info.json').write_text(json.dumps(data,indent=2,default=str))
+          assert data['CFBundlePackageType']=='APPL',data
+          assert data['UIApplicationSceneManifest']['UIApplicationSupportsMultipleScenes'] is False,data
+          PYTHON
       - name: Select installed iPhone and iPad simulators
         if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
@@ -65,6 +102,9 @@ jobs:
               for kind,key in [('iPhone','JAMKIT_IPHONE'),('iPad','JAMKIT_IPAD')]:
                   device=next(x for x in available if kind in x['name'])
                   output.write(key+'='+device['udid']+'\n')
+              runtimes={runtime:[x for x in devices if x.get('isAvailable') and 'iPhone' in x['name']] for runtime,devices in data['devices'].items() if '.iOS-' in runtime}
+              newest=max((r for r in runtimes if runtimes[r]),key=lambda r:tuple(int(x) for x in r.split('.iOS-')[1].split('-')))
+              output.write('JAMKIT_IPHONE_LATEST='+runtimes[newest][0]['udid']+'\n')
           PY
       - name: Run iPhone interaction tests
         id: iphone-tests
@@ -77,21 +117,35 @@ jobs:
           r=json.load(open(os.environ['RUNNER_TEMP']+'/jamkit-iphone-summary.json'))
           assert r['passedTests'] >= 3 and r['failedTests']==0 and r['skippedTests']==0,r
           PY
-      - name: Capture dark enlarged iPhone and iPad
+      - name: Run dark enlarged iPhone and iPad interaction tests
         if: ${{ !cancelled() && steps.iphone-tests.outcome == 'success' }}
         run: |
           xcrun simctl ui "$JAMKIT_IPHONE" appearance dark
           xcrun simctl ui "$JAMKIT_IPHONE" content_size accessibility-extra-extra-large
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -only-testing:JamkitUITests/JamkitUITests/testLocalPlayerControlsAndNowPlaying -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -only-testing:JamkitUITests/JamkitUITests/testLocalPlayerControlsAndNowPlaying -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
+      - name: Run interaction tests on the newest installed iOS runtime
+        if: ${{ !cancelled() && steps.iphone-tests.outcome == 'success' }}
+        run: |
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE_LATEST" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-latest.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-latest-tests.txt"
       - name: Export simulator screenshots
         if: always()
         run: |
-          for name in iphone iphone-large ipad; do
+          for name in iphone iphone-large ipad iphone-latest; do
             if test -d "$RUNNER_TEMP/jamkit-$name.xcresult"; then
               xcrun xcresulttool export attachments --path "$RUNNER_TEMP/jamkit-$name.xcresult" --output-path "$RUNNER_TEMP/jamkit-$name-captures"
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-$name.xcresult" > "$RUNNER_TEMP/jamkit-$name-summary.json"
             fi
           done
+          python3 - <<'PYTHON'
+          import json,os
+          from pathlib import Path
+          for name,minimum in [('iphone',3),('iphone-large',3),('ipad',3),('iphone-latest',3)]:
+              path=Path(os.environ['RUNNER_TEMP'])/('jamkit-'+name+'-summary.json')
+              if path.exists():
+                  r=json.loads(path.read_text())
+                  assert r['passedTests']>=minimum and r['failedTests']==0 and r['skippedTests']==0,r
+          PYTHON
       - name: Retain application evidence
         if: always()
         uses: actions/upload-artifact@v4
