@@ -30,6 +30,13 @@ import SwiftUI
             withExtendedLifetime(delegate) { app.run() }
         }
         func applicationDidFinishLaunching(_ notification: Notification) {
+            #if DEBUG
+                let arguments = ProcessInfo.processInfo.arguments
+                if arguments.contains("--ui-testing") && arguments.contains("--render") {
+                    NSApplication.shared.appearance = NSAppearance(
+                        named: arguments.contains("--dark") ? .darkAqua : .aqua)
+                }
+            #endif
             installMenu()
             let controller = NSHostingController(
                 rootView: JamkitApplicationView(player: player).frame(minWidth: 700, minHeight: 560))
@@ -42,10 +49,7 @@ import SwiftUI
             window.setFrameAutosaveName("JamkitMainWindow")
             window.delegate = self
             #if DEBUG
-                let arguments = ProcessInfo.processInfo.arguments
-                if arguments.contains("--ui-testing") && arguments.contains("--render") {
-                    window.appearance = NSAppearance(named: arguments.contains("--dark") ? .darkAqua : .aqua)
-                }
+                if let appearance = NSApplication.shared.appearance { window.appearance = appearance }
             #endif
             self.window = window
             showMainWindow()
@@ -168,12 +172,14 @@ import SwiftUI
                         throw CocoaError(.fileWriteUnknown)
                     }
                     FileHandle.standardError.write(Data("Jamkit render: laying out native window\n".utf8))
-                    view.layoutSubtreeIfNeeded()
+                    view.effectiveAppearance.performAsCurrentDrawingAppearance { view.layoutSubtreeIfNeeded() }
                     guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
                         throw CocoaError(.fileWriteUnknown)
                     }
                     FileHandle.standardError.write(Data("Jamkit render: capturing native window\n".utf8))
-                    view.cacheDisplay(in: view.bounds, to: bitmap)
+                    view.effectiveAppearance.performAsCurrentDrawingAppearance {
+                        view.cacheDisplay(in: view.bounds, to: bitmap)
+                    }
                     guard let data = bitmap.representation(using: .png, properties: [:]) else {
                         throw CocoaError(.fileWriteUnknown)
                     }

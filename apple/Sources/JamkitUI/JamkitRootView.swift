@@ -72,7 +72,7 @@
                     .navigationTitle("Jamkit")
                     .navigationSplitViewColumnWidth(min: 160, ideal: 190)
                 } detail: {
-                    NavigationStack { content.navigationTitle(destination.rawValue) }
+                    NavigationStack { content.navigationTitle(destination.rawValue).background(.background) }
                 }
             #else
                 TabView(selection: $destination) {
