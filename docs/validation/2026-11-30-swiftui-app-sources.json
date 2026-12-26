@@ -97,7 +97,7 @@
   },
   {
     "path": "apple/Apps/JamkitApp.swift",
-    "sha256": "f7eb2830bc4b31e82b91c63183307c27680d3598e67437d0a85c0eebbff86614"
+    "sha256": "3360e7a4dfbae290a1cb9931011ae95b747dbaf603b85e8ecc335ec1d7f50003"
   },
   {
     "path": "apple/Apps/UITests/JamkitUITests.swift",
@@ -125,7 +125,7 @@
   },
   {
     "path": "apple/Sources/JamkitUI/JamkitRootView.swift",
-    "sha256": "e0522e99d733f8d4ac9de7f11abe299ca15981ac26923499a23b89e3d8c4a95b"
+    "sha256": "64a806ea2212620b797a50c608b3ce445d7a55095e19c099269fc8cd98f712aa"
   },
   {
     "path": "apple/Sources/JamkitUI/Resources/Colors.xcassets/Accent.colorset/Contents.json",
@@ -153,10 +153,10 @@
   },
   {
     "path": "scripts/capture-macos-app.py",
-    "sha256": "fc9e227714aa05d0d80a67a39b72bc65efc4bc1a519dbe561e7c9952830fdc70"
+    "sha256": "42e040edbe105a217fdbd8c1678af34e1d0cb49f667b9a91fa7c0d5f2401d270"
   },
   {
     "path": "scripts/tests/test_capture_macos_app.py",
-    "sha256": "ed05b88b4994d416ea991e9d1cbd3e75dd8305887e4f97c7b1a024b2e7fa2d07"
+    "sha256": "b1ee2e33a30bca9bef750b8d177a5e130cce9b121e38848aa8f04a05b2afb219"
   }
 ]

@@ -1,6 +1,6 @@
 # ADR 0034: AppKit ownership of the macOS application window
 
-Status: Implemented locally; native validation pending.
+Status: Accepted and verified on macOS CI (`63e8f73`); physical audio and interactive desktop checks remain separate.
 
 ## Context
 
@@ -14,7 +14,7 @@ The debug capture continues to inspect the real native window. The production wi
 
 ## Consequences
 
-Window creation and single-player ownership are explicit and no longer depend on the previously unobserved SwiftUI scene callback. SwiftUI continues to own navigation and controls inside the hosting controller. Native compilation, launch/capture, close/reopen and quit behavior require fresh evidence. This decision establishes no physical audio or MusicKit result.
+Window creation and single-player ownership are explicit and no longer depend on the previously unobserved SwiftUI scene callback. SwiftUI continues to own navigation and controls inside the hosting controller. Debug capture termination schedules `NSApplication.shared.terminate(nil)` on `RunLoop.main` so the `@MainActor` capture task exits `DispatchQueue.main` before AppKit enters its modal termination loop, allowing `applicationShouldTerminate(_:)` to await `player.close()` and reply cleanly. Native compilation, light/dark/enlarged launch captures, and joined quit cleanup passed on macOS CI at `63e8f73` ([validation record](../validation/2026-11-30-swiftui-app.md)). Physical audio, manual close/reopen ergonomics, and MusicKit remain separate work.
 
 ## Sources
 

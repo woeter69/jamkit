@@ -1,0 +1,6 @@
+Jamkit render: created main AppKit window
+Jamkit render: waiting for native window
+Jamkit render: laying out native window
+Jamkit render: capturing native window
+Jamkit render: capture saved
+Jamkit render: player closed

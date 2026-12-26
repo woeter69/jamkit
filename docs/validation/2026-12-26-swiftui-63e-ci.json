@@ -1,0 +1,85 @@
+{
+  "head_sha": "63e8f7358975d340d40bb39dea83f3d453fc7664",
+  "runs": {
+    "foundation": {
+      "id": 51938332359,
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/51938332359",
+      "status": "completed",
+      "conclusion": "success",
+      "tests": 129,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sdk": {
+      "id": 51938332270,
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/51938332270",
+      "status": "completed",
+      "conclusion": "success",
+      "macos_tests": 159,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "macos_release_targets": [
+        "JamkitNetwork",
+        "JamkitAudio",
+        "JamkitApple",
+        "JamkitUI"
+      ],
+      "ios_simulator_targets": [
+        "JamkitNetwork",
+        "JamkitAudio",
+        "JamkitApple",
+        "JamkitUI"
+      ]
+    },
+    "macos_application": {
+      "id": 51938332185,
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/51938332185",
+      "status": "completed",
+      "conclusion": "success",
+      "capture_unit_tests": 8,
+      "captures": [
+        "light",
+        "dark",
+        "large"
+      ]
+    },
+    "ios_application": {
+      "id": 51938332247,
+      "html_url": "https://github.com/woeter69/jamkit/actions/runs/51938332247",
+      "status": "completed",
+      "conclusion": "success",
+      "variants": {
+        "iphone_18_5": {
+          "device": "iPhone 16 Pro",
+          "os": "18.5",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "iphone_18_5_dark_large": {
+          "device": "iPhone 16 Pro",
+          "os": "18.5",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipad_18_5": {
+          "device": "iPad Pro 11-inch (M4)",
+          "os": "18.5",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "iphone_26_2": {
+          "device": "iPhone 17 Pro",
+          "os": "26.2",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  }
+}
