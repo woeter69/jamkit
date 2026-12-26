@@ -1,6 +1,6 @@
 # Swift client foundation
 
-This Swift package provides generated shared contracts and ordered room-state validation for the future native Apple apps. It currently has five libraries:
+This Swift package provides generated shared contracts and ordered room-state validation for native Apple clients. It currently has six libraries:
 
 - `JamkitProtocol`: SwiftProtobuf messages and gRPC Swift 2 client declarations for the root schemas, plus the shared 64 KiB message bound.
 - `JamkitNetwork`: a scoped TLS 1.3 POSIX transport, per-call memory credentials, bounded protobuf codecs and typed room/library RPC wrappers, plus an actor-owned room session with bounded retry, command outcomes, managed clock sampling and a demo playback controller.
@@ -8,7 +8,9 @@ This Swift package provides generated shared contracts and ordered room-state va
 - `JamkitAudio`: an Apple-only original demo-audio provider using AVAudioEngine, with portable PCM generation in core. See the [audio stage record](../docs/validation/2026-11-29-apple-audio.md) for completed SDK/render checks.
 - `JamkitApple`: native application/audio/default-network event ownership around the room playback controller. See the [environment stage record](../docs/validation/2026-11-30-apple-environment.md) for verified checks and remaining platform gates.
 
-The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. There is no SwiftUI application target, native Apple networking adapter, Keychain adapter or MusicKit implementation yet. Native demo audio still needs application/lifecycle integration and device validation.
+- `JamkitUI`: native SwiftUI local demo navigation, a persistent player, full-screen iOS Now Playing, search and saved demos. `JamkitCore.LocalDemoPlayer` serializes local audio ownership and reopening. See the [application stage](../docs/validation/2026-11-30-swiftui-app.md) for verification scope.
+
+The package declares iOS 18 and macOS 15 minimums to match gRPC Swift 2. Deployment declarations are separate from platform validation; the [publication record](../docs/validation/2026-11-29-publish.md) tracks verified CI results. The [Xcode project](Apps/README.md) supplies iOS and macOS local application targets. Its compilation, simulator interaction and capture checks are tracked separately in the [application stage](../docs/validation/2026-11-30-swiftui-app.md). Native room UI, an Apple networking adapter, Keychain and MusicKit remain unfinished. Device audio output and lifecycle transitions remain unverified.
 
 ## Generate and test
 

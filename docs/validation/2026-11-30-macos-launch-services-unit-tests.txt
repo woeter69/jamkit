@@ -1,0 +1,12 @@
+test_an_old_capture_cannot_stand_in_for_a_missing_new_capture (test_capture_macos_app.CaptureTests.test_an_old_capture_cannot_stand_in_for_a_missing_new_capture) ... ok
+test_launches_the_bundle_through_launchservices_and_retains_png (test_capture_macos_app.CaptureTests.test_launches_the_bundle_through_launchservices_and_retains_png) ... ok
+test_non_png_output_is_rejected (test_capture_macos_app.CaptureTests.test_non_png_output_is_rejected) ... ok
+test_preexisting_application_instances_are_never_stopped (test_capture_macos_app.CaptureTests.test_preexisting_application_instances_are_never_stopped) ... ok
+test_process_match_is_anchored_to_the_exact_executable (test_capture_macos_app.CaptureTests.test_process_match_is_anchored_to_the_exact_executable) ... ok
+test_sampling_only_kills_a_pid_still_matching_the_app (test_capture_macos_app.CaptureTests.test_sampling_only_kills_a_pid_still_matching_the_app) ... ok
+test_timeout_samples_the_app_then_joins_the_launcher (test_capture_macos_app.CaptureTests.test_timeout_samples_the_app_then_joins_the_launcher) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

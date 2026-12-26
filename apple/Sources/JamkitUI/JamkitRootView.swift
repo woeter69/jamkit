@@ -37,14 +37,21 @@
         @State private var nowPlaying = false
         @State private var query = ""
         @Environment(\.scenePhase) private var scenePhase
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         public init(player: LocalDemoPlayer? = nil) {
             _player = State(initialValue: player ?? JamkitPlayerFactory.native())
         }
         public var body: some View {
             shell
                 .tint(Color("Accent", bundle: .module))
-                .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
-                .sheet(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #if os(macOS)
+                    .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
+                #endif
+                #if os(macOS)
+                    .sheet(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #else
+                    .fullScreenCover(isPresented: $nowPlaying) { NowPlayingView(player: player) }
+                #endif
                 .task { await player.run() }
                 .onChange(of: scenePhase) { _, value in
                     #if os(iOS)
@@ -65,12 +72,13 @@
                     .navigationTitle("Jamkit")
                     .navigationSplitViewColumnWidth(min: 160, ideal: 190)
                 } detail: {
-                    NavigationStack { content.navigationTitle(destination.rawValue) }
+                    NavigationStack { content.navigationTitle(destination.rawValue).background(.background) }
                 }
             #else
                 TabView(selection: $destination) {
                     ForEach(Destination.allCases) { item in
                         NavigationStack { screen(item).navigationTitle(item.rawValue) }
+                            .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
                             .tabItem { Label(item.rawValue, systemImage: item.symbol) }.tag(item)
                     }
                 }
@@ -83,10 +91,12 @@
             case .home:
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
-                        PlayerNotice(player: player)
+                        PlayerNotice(player: player, restartID: "home.audio.restart")
                         VStack(alignment: .leading, spacing: 16) {
-                            DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit)
-                                .frame(maxWidth: 260).frame(maxWidth: .infinity)
+                            if !dynamicTypeSize.isAccessibilitySize {
+                                DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit)
+                                    .frame(maxWidth: 260).frame(maxWidth: .infinity)
+                            }
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(player.selected.title).font(.title2.bold())
                                 Text("Jamkit · Original demo").foregroundStyle(.secondary)
@@ -132,7 +142,14 @@
                     } else {
                         List(matches, id: \.id) { trackRow($0) }
                     }
-                }.searchable(text: $query, prompt: "Search original demos")
+                }
+                #if os(iOS)
+                    .searchable(
+                        text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: "Search original demos")
+                #else
+                    .searchable(text: $query, prompt: "Search original demos")
+                #endif
             case .library:
                 let saved = player.tracks.filter { player.savedIDs.contains($0.id) }
                 if saved.isEmpty {
@@ -192,12 +209,14 @@
                         HStack(spacing: 10) {
                             DemoArtwork(trackID: player.selectedID).frame(width: 44, height: 44)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(player.selected.title).font(.headline).lineLimit(2)
-                                Text(player.phase.accessibleTitle).font(.caption).foregroundStyle(.secondary)
+                                Text(player.selected.title).font(.headline).lineLimit(1)
+                                Text(player.phase.accessibleTitle).font(.caption).foregroundStyle(.secondary).lineLimit(
+                                    1)
                             }
                             Spacer(minLength: 0)
                         }.contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityLabel("Now Playing, \(player.selected.title)")
+                        .accessibilityValue(player.phase.accessibleTitle)
                         .accessibilityIdentifier("mini.open")
                     Button(action: togglePlayback) {
                         Image(systemName: player.wantsPlayback ? "pause.fill" : "play.fill").frame(
@@ -220,13 +239,14 @@
 
     @MainActor private struct PlayerNotice: View {
         let player: LocalDemoPlayer
+        let restartID: String
         var body: some View {
             if player.phase == .restartRequired {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Audio needs to restart", systemImage: "speaker.slash").font(.headline)
                     Text("The audio system changed. Restart audio to continue this demo.")
                     Button("Restart audio") { player.restartAudio() }.buttonStyle(.bordered).accessibilityIdentifier(
-                        "audio.restart")
+                        restartID)
                 }.accessibilityElement(children: .contain)
             } else if let problem = player.problem {
                 VStack(alignment: .leading, spacing: 8) {
@@ -249,14 +269,20 @@
     @MainActor private struct NowPlayingView: View {
         @Bindable var player: LocalDemoPlayer
         @Environment(\.dismiss) private var dismiss
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         @State private var seekValue = 0.0
         @State private var seeking = false
         var body: some View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
-                        DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(maxWidth: 340)
+                        PlayerNotice(player: player, restartID: "now.audio.restart")
+                        if !dynamicTypeSize.isAccessibilitySize {
+                            DemoArtwork(trackID: player.selectedID).aspectRatio(1, contentMode: .fit).frame(
+                                maxWidth: 340
+                            )
                             .frame(maxWidth: .infinity)
+                        }
                         VStack(alignment: .leading, spacing: 5) {
                             Text(player.selected.title).font(.title.bold())
                             Text("Jamkit · Original demo").foregroundStyle(.secondary)
@@ -276,8 +302,12 @@
                                 } else {
                                     player.seek(to: Int64(seekValue * 1000))
                                 }
-                            }.disabled(player.phase == .preparing || player.phase == .restartRequired)
-                                .accessibilityLabel("Playback position").accessibilityIdentifier("now.seek")
+                            }.disabled(!player.canPlay || player.phase == .preparing || player.phase == .failed)
+                                .accessibilityLabel("Playback position")
+                                .accessibilityValue(
+                                    "\(Self.time(player.positionMillis)) of \(Self.time(player.selected.durationMillis))"
+                                )
+                                .accessibilityIdentifier("now.seek")
                             HStack {
                                 Text(Self.time(player.positionMillis))
                                 Spacer()
@@ -307,10 +337,10 @@
                             }.accessibilityLabel("Next demo")
                             Spacer(minLength: 0)
                         }.buttonStyle(.borderless)
-                        HStack {
+                        playbackOptionsLayout {
                             Toggle(isOn: $player.shuffle) { Label("Shuffle", systemImage: "shuffle") }.toggleStyle(
                                 .button)
-                            Spacer()
+                            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                             Menu {
                                 Picker("Repeat", selection: $player.repeatMode) {
                                     Text("Off").tag(DemoRepeatMode.off)
@@ -324,7 +354,6 @@
                                     systemImage: player.repeatMode == .one ? "repeat.1" : "repeat")
                             }
                         }.controlSize(.large)
-                        PlayerNotice(player: player)
                     }.padding(24).frame(maxWidth: 540).frame(maxWidth: .infinity)
                 }
                 .navigationTitle("Now Playing")
@@ -334,6 +363,11 @@
             #if os(macOS)
                 .frame(minWidth: 420, minHeight: 620)
             #endif
+        }
+        private var playbackOptionsLayout: AnyLayout {
+            dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                : AnyLayout(HStackLayout())
         }
         private static func time(_ millis: Int64) -> String {
             String(format: "%d:%02d", Int(millis / 60_000), Int(millis / 1000 % 60))

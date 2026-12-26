@@ -1,0 +1,138 @@
+ios-app	Run iPad interaction tests	﻿2026-11-30T07:35:41.6175310Z ##[group]Run xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.6182980Z ^[[36;1mxcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"^[[0m
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7313190Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7315540Z env:
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7317620Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7319560Z   JAMKIT_IPHONE: 0C95D7BB-B55C-4EE0-ACB9-8616BB736183
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7320780Z   JAMKIT_IPAD: 9370DCC5-8B8E-4FE3-9468-AECEED752C4C
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7321830Z   JAMKIT_IPHONE_LATEST: 40A21894-B2EA-46E8-86C3-96B6C28B749F
+ios-app	Run iPad interaction tests	2026-11-30T07:35:41.7323320Z ##[endgroup]
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4788680Z Command line invocation:
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4792270Z     /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=9370DCC5-8B8E-4FE3-9468-AECEED752C4C" -derivedDataPath /Users/runner/work/jamkit/jamkit/.tooling/apple-apps -resultBundlePath /Users/runner/work/_temp/jamkit-ipad.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4823040Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4823300Z Build settings from command line:
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4823800Z     CODE_SIGNING_ALLOWED = NO
+ios-app	Run iPad interaction tests	2026-11-30T07:35:48.4823960Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:35:50.6064580Z Resolve Package Graph
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0541240Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0579680Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0806720Z Resolved source packages:
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0810050Z   swift-certificates: https://github.com/apple/swift-certificates.git @ 1.21.2
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0812210Z   swift-algorithms: https://github.com/apple/swift-algorithms.git @ 1.2.1
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0813890Z   swift-nio-http2: https://github.com/apple/swift-nio-http2.git @ 1.46.1
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0815580Z   swift-nio-extras: https://github.com/apple/swift-nio-extras.git @ 1.35.3
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0817520Z   swift-nio: https://github.com/apple/swift-nio.git @ 2.105.2
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0818370Z   swift-http-types: https://github.com/apple/swift-http-types.git @ 1.8.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0818930Z   swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.5
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0819650Z   swift-service-lifecycle: https://github.com/swift-server/swift-service-lifecycle.git @ 2.13.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0820400Z   swift-collections: https://github.com/apple/swift-collections.git @ 1.7.6
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0821450Z   grpc-swift-nio-transport: https://github.com/grpc/grpc-swift-nio-transport.git @ 2.13.3
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0822610Z   swift-crypto: https://github.com/apple/swift-crypto.git @ 5.2.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0823160Z   swift-numerics: https://github.com/apple/swift-numerics.git @ 1.1.1
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0823820Z   grpc-swift-2: https://github.com/grpc/grpc-swift-2.git @ 2.4.4
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0824460Z   grpc-swift-protobuf: https://github.com/grpc/grpc-swift-protobuf.git @ 2.5.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0825500Z   swift-log: https://github.com/apple/swift-log.git @ 1.17.2
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0826040Z   swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0826840Z   swift-nio-transport-services: https://github.com/apple/swift-nio-transport-services.git @ 1.28.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0827760Z   swift-system: https://github.com/apple/swift-system.git @ 1.9.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0828640Z   swift-nio-ssl: https://github.com/apple/swift-nio-ssl.git @ 2.37.8
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0844400Z   Jamkit: /Users/runner/work/jamkit/jamkit/apple @ local
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0848660Z   swift-http-structured-headers: https://github.com/apple/swift-http-structured-headers.git @ 1.7.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0853220Z   swift-async-algorithms: https://github.com/apple/swift-async-algorithms.git @ 1.1.7
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0859210Z   SwiftProtobuf: https://github.com/apple/swift-protobuf.git @ 1.41.0
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.0859860Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.1260730Z Writing result bundle at path:
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.1261840Z 	/Users/runner/work/_temp/jamkit-ipad.xcresult
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.1262400Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.2623560Z --- xcodebuild: WARNING: Using the first of multiple matching destinations:
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.2625740Z { platform:iOS Simulator, arch:arm64, id:9370DCC5-8B8E-4FE3-9468-AECEED752C4C, OS:18.5, name:iPad Pro 11-inch (M4) }
+ios-app	Run iPad interaction tests	2026-11-30T07:36:17.2626600Z { platform:iOS Simulator, arch:x86_64, id:9370DCC5-8B8E-4FE3-9468-AECEED752C4C, OS:18.5, name:iPad Pro 11-inch (M4) }
+ios-app	Run iPad interaction tests	2026-11-30T07:44:40.9700360Z 2026-11-30 07:44:39.936405+0000 JamkitUITests-Runner[50209:136679] [Default] Running tests...
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.0145060Z 2026-11-30 07:47:23.011 xcodebuild[35986:100052] [MT] IDETestOperationsObserverDebug: 659.025 elapsed -- Testing started completed.
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.0153620Z 2026-11-30 07:47:23.011 xcodebuild[35986:100052] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.0156670Z 2026-11-30 07:47:23.011 xcodebuild[35986:100052] [MT] IDETestOperationsObserverDebug: 659.026 sec, +659.026 sec -- end
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4788320Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4790430Z Test session results, code coverage, and logs:
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4800250Z 	/Users/runner/work/_temp/jamkit-ipad.xcresult
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4848790Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4849450Z Testing failed:
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4850940Z 	JamkitUITests-Runner (50209) encountered an error (Early unexpected exit, operation never finished bootstrapping - no restart will be attempted. (Underlying Error: Test crashed with signal kill before establishing connection.))
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4852610Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4853030Z ** TEST EXECUTE FAILED **
+ios-app	Run iPad interaction tests	2026-11-30T07:47:23.4871610Z 
+ios-app	Run iPad interaction tests	2026-11-30T07:47:32.9092220Z Testing started
+ios-app	Run iPad interaction tests	2026-11-30T07:47:32.9526340Z ##[error]Process completed with exit code 65.
+ios-app	Export simulator screenshots	﻿2026-11-30T07:55:33.7357080Z ##[group]Run for name in iphone iphone-large ipad iphone-latest; do
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7357940Z ^[[36;1mfor name in iphone iphone-large ipad iphone-latest; do^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7358300Z ^[[36;1m  if test -d "$RUNNER_TEMP/jamkit-$name.xcresult"; then^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7358880Z ^[[36;1m    xcrun xcresulttool export attachments --path "$RUNNER_TEMP/jamkit-$name.xcresult" --output-path "$RUNNER_TEMP/jamkit-$name-captures"^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7359660Z ^[[36;1m    xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-$name.xcresult" > "$RUNNER_TEMP/jamkit-$name-summary.json"^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7360260Z ^[[36;1m  fi^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7360680Z ^[[36;1mdone^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7360840Z ^[[36;1mpython3 - <<'PYTHON'^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7361050Z ^[[36;1mimport json,os^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7361230Z ^[[36;1mfrom pathlib import Path^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7361580Z ^[[36;1mfor name,minimum in [('iphone',3),('iphone-large',3),('ipad',3),('iphone-latest',3)]:^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7362260Z ^[[36;1m    path=Path(os.environ['RUNNER_TEMP'])/('jamkit-'+name+'-summary.json')^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7362590Z ^[[36;1m    if not path.exists():^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7362840Z ^[[36;1m        if os.environ['IOS_BUILD_SUCCEEDED']=='true':^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7363180Z ^[[36;1m            raise RuntimeError('Missing requested UI summary: '+name)^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7363470Z ^[[36;1m        continue^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7363780Z ^[[36;1m    if path.exists():^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7364220Z ^[[36;1m        r=json.loads(path.read_text())^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7364870Z ^[[36;1m        assert r['passedTests']>=minimum and r['failedTests']==0 and r['skippedTests']==0,r^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:33.7365350Z ^[[36;1mPYTHON^[[0m
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0703840Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0705470Z env:
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0706900Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0708980Z   JAMKIT_IPHONE: 0C95D7BB-B55C-4EE0-ACB9-8616BB736183
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0709980Z   JAMKIT_IPAD: 9370DCC5-8B8E-4FE3-9468-AECEED752C4C
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0710530Z   JAMKIT_IPHONE_LATEST: 40A21894-B2EA-46E8-86C3-96B6C28B749F
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0711190Z   IOS_BUILD_SUCCEEDED: true
+ios-app	Export simulator screenshots	2026-11-30T07:55:34.0711620Z ##[endgroup]
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0478650Z Exported 2 attachments for: JamkitUITests/testExplicitAudioRestartRecoversTheSelection():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0483730Z File: C5174BDD-1D91-4249-A339-F5ED193A5AA5.png, suggested name: "now-playing-restart_0_37ADCB03-A0DB-48E8-BF06-96A7AB7B76F9.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0487690Z File: 65FF348E-7371-497B-B3E4-31AF9E98E9F0.png, suggested name: "audio-restart_0_AD5667D2-CB85-4360-B1E7-1AC48E5B0FE3.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0488950Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0489470Z Exported 3 attachments for: JamkitUITests/testLocalPlayerControlsAndNowPlaying():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0490600Z File: 61EA6A1F-C8D4-4D8F-ACE7-8A450AE818CD.png, suggested name: "now-playing_0_119C81AC-D1AD-470C-94B8-D98AAC842798.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0491650Z File: A0F9B301-F19E-42A6-9D22-218C80E2E5EA.png, suggested name: "home-foreground_0_D53E063E-BB50-44C8-A525-0AF49A0B602A.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0492640Z File: 4408EDFB-2B16-41EB-B9AD-4241A47E7329.png, suggested name: "home_0_57F367AC-117C-494A-B604-D29C54E5833C.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0493220Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0493620Z Exported 1 attachment for: JamkitUITests/testSearchAndSavedLibrary():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0495260Z File: 3F3BFEFD-2AB7-4E10-A2BD-C6C30F878E95.png, suggested name: "search-empty_0_99CB0C4E-661D-4B97-84C1-1B07A6399D06.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0512080Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.0524950Z Generated manifest file with attachment details: /Users/runner/work/_temp/jamkit-iphone-captures/manifest.json
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6204320Z Exported 2 attachments for: JamkitUITests/testExplicitAudioRestartRecoversTheSelection():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6310750Z File: 2F6339EC-BCBF-44AA-A4A9-77D87698BAE5.png, suggested name: "now-playing-restart_0_3EF47B10-AEF6-4EE7-9261-99588E7A2060.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6418330Z File: 3A91BB60-F96E-44E6-9255-F956C27CF90D.png, suggested name: "audio-restart_0_0CC073CA-FEB2-418C-89DF-51521296C9F9.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6521220Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6642940Z Exported 3 attachments for: JamkitUITests/testLocalPlayerControlsAndNowPlaying():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6748280Z File: A084D724-8D34-4817-BDBE-C772BB7A7532.png, suggested name: "now-playing_0_18E5C357-02E8-4183-A269-0389066630B8.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6849140Z File: 32E1144B-B94C-4B93-BDC1-072EA0D0BB64.png, suggested name: "home-foreground_0_139F14D8-8668-4A84-A609-524968183C00.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.6953110Z File: CEAE0304-F69E-43DA-9209-D8D555934946.png, suggested name: "home_0_D7060EC1-8F98-4929-BDAE-5E7C9DE91124.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.7050930Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.7164830Z Exported 1 attachment for: JamkitUITests/testSearchAndSavedLibrary():
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.7269630Z File: 59F7F2BE-BF78-4A8B-A997-7D7153036E26.png, suggested name: "search-empty_0_608D5072-C7BF-44E1-B925-37E7CDBBF07E.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.7399140Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.7508140Z Generated manifest file with attachment details: /Users/runner/work/_temp/jamkit-iphone-large-captures/manifest.json
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.9816550Z Skipped export for JamkitUITests-Runner (50209) encountered an error: no matching attachments
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.9819770Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:35.9820430Z Generated manifest file with attachment details: /Users/runner/work/_temp/jamkit-ipad-captures/manifest.json
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4480920Z Exported 2 attachments for: JamkitUITests/testExplicitAudioRestartRecoversTheSelection():
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4482040Z File: 72BB9141-548C-465C-A40B-D5D3FDE850D3.png, suggested name: "now-playing-restart_0_7C736D3A-E628-4B5B-A0DE-60431A0128E8.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4493870Z File: A82DC875-4F36-43AF-A059-5269A81656C7.png, suggested name: "audio-restart_0_2C6A8AB8-13C7-4E4E-821C-C30BFE52C147.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4495160Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4495700Z Exported 3 attachments for: JamkitUITests/testLocalPlayerControlsAndNowPlaying():
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4499210Z File: AF31439F-8098-4CDE-A9DE-ED68B02865C5.png, suggested name: "now-playing_0_482F1723-6D80-4C24-AF9C-FE289099174E.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4500470Z File: 35B91355-9001-44DC-BA16-57ED086BF174.png, suggested name: "home-foreground_0_9AE81FDA-1647-4D04-98BA-97788A24A627.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4501820Z File: AA33727B-74FD-45E5-B26D-4A723B093018.png, suggested name: "home_0_A1E9E8AE-DBF5-4277-80BE-F86F0E59688C.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4505430Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4505920Z Exported 1 attachment for: JamkitUITests/testSearchAndSavedLibrary():
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4507440Z File: 8BE3FDAF-D6BB-4B81-8663-091D529E67B1.png, suggested name: "search-empty_0_B5F99FC8-9A85-4B1E-94C9-0D61C4BF4373.png"
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4508430Z 
+ios-app	Export simulator screenshots	2026-11-30T07:55:36.4509000Z Generated manifest file with attachment details: /Users/runner/work/_temp/jamkit-iphone-latest-captures/manifest.json
+ios-app	Export simulator screenshots	2026-11-30T07:55:37.0600530Z Traceback (most recent call last):
+ios-app	Export simulator screenshots	2026-11-30T07:55:37.0601740Z   File "<stdin>", line 11, in <module>
+ios-app	Export simulator screenshots	2026-11-30T07:55:37.0622250Z AssertionError: {'devicesAndConfigurations': [{'device': {'architecture': 'arm64', 'deviceId': '9370DCC5-8B8E-4FE3-9468-AECEED752C4C', 'deviceName': 'iPad Pro 11-inch (M4)', 'modelName': 'iPad Pro 11-inch (M4)', 'osBuildNumber': '22F77', 'osVersion': '18.5', 'platform': 'iOS Simulator'}, 'expectedFailures': 0, 'failedTests': 1, 'passedTests': 0, 'skippedTests': 0, 'testPlanConfiguration': {'configurationId': '1', 'configurationName': 'Test Scheme Action'}}], 'environmentDescription': 'Jamkit-iOS · Built with macOS 15.8.2', 'expectedFailures': 0, 'failedTests': 1, 'finishTime': 1796024843.389, 'passedTests': 0, 'result': 'Failed', 'skippedTests': 0, 'startTime': 1796024177.267, 'statistics': [], 'testFailures': [{'failureText': 'Early unexpected exit, operation never finished bootstrapping - no restart will be attempted. (Underlying Error: Test crashed with signal kill before establishing connection.)', 'targetName': 'JamkitUITests', 'testIdentifier': 1, 'testIdentifierString': 'JamkitUITests-Runner (50209) encountered an error', 'testName': 'JamkitUITests-Runner (50209) encountered an error'}], 'title': 'Test - Jamkit-iOS', 'topInsights': [], 'totalTestCount': 1}
+ios-app	Export simulator screenshots	2026-11-30T07:55:37.0719340Z ##[error]Process completed with exit code 1.

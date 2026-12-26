@@ -1,4 +1,4 @@
-name: Apple application
+name: Apple iOS application
 
 on:
   push:
@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  native-app:
+  ios-app:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash
@@ -29,23 +29,26 @@ jobs:
           xcrun swift --version
           xcrun simctl list devices available --json > "$RUNNER_TEMP/jamkit-simulators.json"
           xcrun xcresulttool help export attachments
-      - name: Build native macOS application
-        run: |
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-macOS -configuration Debug -destination 'platform=macOS' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-app-build.txt"
-      - name: Render macOS light, dark and enlarged text
-        run: |
-          app="$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app"
-          codesign --force --deep --sign - "$app"
-          open -W "$app" --args --ui-testing --render "$RUNNER_TEMP/jamkit-macos-light.png"
-          open -W "$app" --args --ui-testing --dark --render "$RUNNER_TEMP/jamkit-macos-dark.png"
-          open -W "$app" --args --ui-testing --dark --large-text --render "$RUNNER_TEMP/jamkit-macos-large.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-light.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-dark.png"
-          test -s "$RUNNER_TEMP/jamkit-macos-large.png"
+          xcrun simctl help bootstatus
       - name: Build iOS application and UI runner
+        timeout-minutes: 20
+        id: ios-build
         run: |
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee "$RUNNER_TEMP/jamkit-ios-app-build.txt"
+      - name: Check the built iOS scene ownership policy
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
+        run: |
+          python3 - <<'PYTHON'
+          import json,os,plistlib
+          from pathlib import Path
+          info=Path(os.environ['GITHUB_WORKSPACE'])/'.tooling/apple-apps/Build/Products/Debug-iphonesimulator/Jamkit.app/Info.plist'
+          data=plistlib.loads(info.read_bytes())
+          (Path(os.environ['RUNNER_TEMP'])/'jamkit-ios-app-info.json').write_text(json.dumps(data,indent=2,default=str))
+          assert data['CFBundlePackageType']=='APPL',data
+          assert data['UIApplicationSceneManifest']['UIApplicationSupportsMultipleScenes'] is False,data
+          PYTHON
       - name: Select installed iPhone and iPad simulators
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
           python3 - <<'PY'
           import json,os
@@ -55,9 +58,17 @@ jobs:
               for kind,key in [('iPhone','JAMKIT_IPHONE'),('iPad','JAMKIT_IPAD')]:
                   device=next(x for x in available if kind in x['name'])
                   output.write(key+'='+device['udid']+'\n')
+              runtimes={runtime:[x for x in devices if x.get('isAvailable') and 'iPhone' in x['name']] for runtime,devices in data['devices'].items() if '.iOS-' in runtime}
+              newest=max((r for r in runtimes if runtimes[r]),key=lambda r:tuple(int(x) for x in r.split('.iOS-')[1].split('-')))
+              output.write('JAMKIT_IPHONE_LATEST='+runtimes[newest][0]['udid']+'\n')
           PY
       - name: Run iPhone interaction tests
+        timeout-minutes: 15
+        id: iphone-tests
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPHONE" -b
           xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-tests.txt"
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-iphone.xcresult" > "$RUNNER_TEMP/jamkit-iphone-summary.json"
           python3 - <<'PY'
@@ -65,20 +76,52 @@ jobs:
           r=json.load(open(os.environ['RUNNER_TEMP']+'/jamkit-iphone-summary.json'))
           assert r['passedTests'] >= 3 and r['failedTests']==0 and r['skippedTests']==0,r
           PY
-      - name: Capture dark enlarged iPhone and iPad
+      - name: Run dark enlarged iPhone interaction tests
+        timeout-minutes: 15
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
         run: |
+          xcrun simctl bootstatus "$JAMKIT_IPHONE" -b
           xcrun simctl ui "$JAMKIT_IPHONE" appearance dark
           xcrun simctl ui "$JAMKIT_IPHONE" content_size accessibility-extra-extra-large
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -only-testing:JamkitUITests/JamkitUITests/testLocalPlayerControlsAndNowPlaying -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
-          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -only-testing:JamkitUITests/JamkitUITests/testLocalPlayerControlsAndNowPlaying -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-large.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-large-tests.txt"
+      - name: Run iPad interaction tests
+        timeout-minutes: 15
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
+        run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPAD" -b
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPAD" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-ipad.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-ipad-tests.txt"
+      - name: Run interaction tests on the newest installed iOS runtime
+        timeout-minutes: 15
+        if: ${{ !cancelled() && steps.ios-build.outcome == 'success' }}
+        run: |
+          xcrun simctl shutdown all
+          xcrun simctl bootstatus "$JAMKIT_IPHONE_LATEST" -b
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=$JAMKIT_IPHONE_LATEST" -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" -resultBundlePath "$RUNNER_TEMP/jamkit-iphone-latest.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "$RUNNER_TEMP/jamkit-iphone-latest-tests.txt"
       - name: Export simulator screenshots
         if: always()
+        env:
+          IOS_BUILD_SUCCEEDED: ${{ steps.ios-build.outcome == 'success' }}
         run: |
-          for name in iphone iphone-large ipad; do
+          for name in iphone iphone-large ipad iphone-latest; do
             if test -d "$RUNNER_TEMP/jamkit-$name.xcresult"; then
               xcrun xcresulttool export attachments --path "$RUNNER_TEMP/jamkit-$name.xcresult" --output-path "$RUNNER_TEMP/jamkit-$name-captures"
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/jamkit-$name.xcresult" > "$RUNNER_TEMP/jamkit-$name-summary.json"
             fi
           done
+          python3 - <<'PYTHON'
+          import json,os
+          from pathlib import Path
+          for name,minimum in [('iphone',3),('iphone-large',3),('ipad',3),('iphone-latest',3)]:
+              path=Path(os.environ['RUNNER_TEMP'])/('jamkit-'+name+'-summary.json')
+              if not path.exists():
+                  if os.environ['IOS_BUILD_SUCCEEDED']=='true':
+                      raise RuntimeError('Missing requested UI summary: '+name)
+                  continue
+              if path.exists():
+                  r=json.loads(path.read_text())
+                  assert r['passedTests']>=minimum and r['failedTests']==0 and r['skippedTests']==0,r
+          PYTHON
       - name: Retain application evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -88,5 +131,4 @@ jobs:
           path: |
             ${{ runner.temp }}/jamkit-*.txt
             ${{ runner.temp }}/jamkit-*.json
-            ${{ runner.temp }}/jamkit-macos-*.png
             ${{ runner.temp }}/jamkit-*-captures/**

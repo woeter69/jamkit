@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import XCTest
 
 @testable import JamkitCore
@@ -48,6 +49,8 @@ import XCTest
         closed = true
     }
 }
+@MainActor private final class LocalObservationProbe { var changed = false }
+
 @MainActor
 final class LocalDemoPlayerTests: XCTestCase {
     private var resources: [LocalTestResource] = []
@@ -115,6 +118,43 @@ final class LocalDemoPlayerTests: XCTestCase {
         XCTAssertEqual(resources[0].audio.plays.count, 1)
         player.refresh()
         XCTAssertEqual(player.positionMillis, 9000)
+    }
+    func testSilentForegroundRecoveryPublishesControlAvailability() {
+        let player = make()
+        player.setForeground(false)
+        let probe = LocalObservationProbe()
+        withObservationTracking {
+            _ = player.canPlay
+        } onChange: {
+            MainActor.assumeIsolated { probe.changed = true }
+        }
+        player.setForeground(true)
+        XCTAssertTrue(player.canPlay)
+        XCTAssertTrue(probe.changed)
+        XCTAssertTrue(resources.isEmpty)
+    }
+    func testSeekCannotReachInactiveUnavailableResetOrFailedAudio() async throws {
+        for blocked in 0..<4 {
+            let player = make()
+            player.play()
+            try await wait { player.phase == .playing }
+            let resource = try XCTUnwrap(resources.last)
+            player.seek(to: 7000)
+            switch blocked {
+            case 0: player.setForeground(false)
+            case 1: resource.emit(.servicesLost)
+            case 2: resource.emit(.restartRequired)
+            default:
+                resource.audio.state.status = .failed
+                player.refresh()
+            }
+            let phase = player.phase
+            player.seek(to: 19_000)
+            XCTAssertEqual(resource.audio.state.positionMillis, 7000)
+            XCTAssertEqual(player.positionMillis, 7000)
+            XCTAssertEqual(player.phase, phase)
+            XCTAssertEqual(resource.audio.plays.count, 1)
+        }
     }
     func testResetNeedsAnExplicitReopenAndDiscardsOldSourceCallbacks() async throws {
         let player = make()

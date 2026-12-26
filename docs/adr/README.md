@@ -35,3 +35,4 @@ Each ADR records context, decision, consequences, and status. Accepted initial d
 - [0031: Original PCM and Apple demo-audio provider](0031-apple-demo-audio-provider.md)
 - [0032: Native Apple playback environment](0032-apple-playback-environment.md)
 - [0033: SwiftUI local application and audio ownership](0033-swiftui-local-application.md)
+- [0034: AppKit ownership of the macOS application window](0034-macos-window-ownership.md)

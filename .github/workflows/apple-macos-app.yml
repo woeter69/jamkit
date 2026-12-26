@@ -1,0 +1,53 @@
+name: Apple macOS application
+
+on:
+  push:
+    paths: ['apple/**', '.github/workflows/apple-macos-app.yml', 'scripts/capture-macos-app.py', 'scripts/tests/test_capture_macos_app.py']
+  pull_request:
+    paths: ['apple/**', '.github/workflows/apple-macos-app.yml', 'scripts/capture-macos-app.py', 'scripts/tests/test_capture_macos_app.py']
+
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-app:
+    runs-on: macos-15
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect Xcode
+        run: |
+          xcodebuild -version
+          xcrun swift --version
+      - name: Check capture ownership and stale-output guards
+        run: python3 -B -m unittest discover -s scripts/tests -p test_capture_macos_app.py -v 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-capture-unit-tests.txt"
+      - name: Build native macOS application
+        run: |
+          xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-macOS -configuration Debug -destination 'platform=macOS' -derivedDataPath "$GITHUB_WORKSPACE/.tooling/apple-apps" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/jamkit-macos-app-build.txt"
+      - name: Inspect macOS application metadata
+        run: |
+          plutil -convert json -o "$RUNNER_TEMP/jamkit-macos-app-info.json" "$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app/Contents/Info.plist"
+      - name: Render macOS light, dark and enlarged text
+        timeout-minutes: 3
+        run: |
+          app="$GITHUB_WORKSPACE/.tooling/apple-apps/Build/Products/Debug/Jamkit.app"
+          codesign --force --deep --sign - "$app"
+          python3 -B scripts/capture-macos-app.py "$app" "$RUNNER_TEMP"
+      - name: Retain macOS capture diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-macos-application-validation
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/jamkit-macos-*.txt
+            ${{ runner.temp }}/jamkit-macos-*.png
+            ${{ runner.temp }}/jamkit-macos-*.json

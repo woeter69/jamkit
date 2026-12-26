@@ -32,10 +32,10 @@ public final class LocalDemoPlayer {
     @ObservationIgnored private var resourceID: UUID?
     @ObservationIgnored private var ticket = UUID()
     @ObservationIgnored private var started = false
-    @ObservationIgnored private var closed = false
-    @ObservationIgnored private var foreground = true
-    @ObservationIgnored private var audioAvailable = true
-    @ObservationIgnored private var needsRestart = false
+    private var closed = false
+    private var foreground = true
+    private var audioAvailable = true
+    private var needsRestart = false
     @ObservationIgnored private var rememberedPosition: Int64 = 0
 
     public init(
@@ -93,7 +93,7 @@ public final class LocalDemoPlayer {
         phase = needsRestart ? .restartRequired : .paused
     }
     public func seek(to millis: Int64) {
-        guard !closed, (0...selected.durationMillis).contains(millis) else { return }
+        guard canPlay, phase != .failed, (0...selected.durationMillis).contains(millis) else { return }
         rememberedPosition = millis
         if let provider = resource?.provider, provider.state.track?.id == selectedID, phase != .preparing {
             do {

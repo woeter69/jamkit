@@ -1,0 +1,291 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project apple/Apps/Jamkit.xcodeproj -scheme Jamkit-iOS -configuration Debug -destination "platform=iOS Simulator,id=0C95D7BB-B55C-4EE0-ACB9-8616BB736183" -derivedDataPath /Users/runner/work/jamkit/jamkit/.tooling/apple-apps -resultBundlePath /Users/runner/work/_temp/jamkit-iphone.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  swift-algorithms: https://github.com/apple/swift-algorithms.git @ 1.2.1
+  swift-http-types: https://github.com/apple/swift-http-types.git @ 1.8.0
+  grpc-swift-nio-transport: https://github.com/grpc/grpc-swift-nio-transport.git @ 2.13.3
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.105.2
+  swift-nio-http2: https://github.com/apple/swift-nio-http2.git @ 1.46.1
+  swift-nio-transport-services: https://github.com/apple/swift-nio-transport-services.git @ 1.28.0
+  swift-log: https://github.com/apple/swift-log.git @ 1.17.2
+  swift-system: https://github.com/apple/swift-system.git @ 1.9.0
+  grpc-swift-2: https://github.com/grpc/grpc-swift-2.git @ 2.4.4
+  swift-nio-ssl: https://github.com/apple/swift-nio-ssl.git @ 2.37.8
+  swift-numerics: https://github.com/apple/swift-numerics.git @ 1.1.1
+  SwiftProtobuf: https://github.com/apple/swift-protobuf.git @ 1.41.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 5.2.0
+  swift-nio-extras: https://github.com/apple/swift-nio-extras.git @ 1.35.3
+  swift-http-structured-headers: https://github.com/apple/swift-http-structured-headers.git @ 1.7.0
+  grpc-swift-protobuf: https://github.com/grpc/grpc-swift-protobuf.git @ 2.5.0
+  swift-async-algorithms: https://github.com/apple/swift-async-algorithms.git @ 1.1.7
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.7.6
+  swift-certificates: https://github.com/apple/swift-certificates.git @ 1.21.2
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.5
+  Jamkit: /Users/runner/work/jamkit/jamkit/apple @ local
+  swift-service-lifecycle: https://github.com/swift-server/swift-service-lifecycle.git @ 2.13.0
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/jamkit-iphone.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0C95D7BB-B55C-4EE0-ACB9-8616BB736183, OS:18.5, name:iPhone 16 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:0C95D7BB-B55C-4EE0-ACB9-8616BB736183, OS:18.5, name:iPhone 16 Pro }
+2026-11-30 05:46:52.760769+0000 JamkitUITests-Runner[37996:99574] [Default] Running tests...
+2026-11-30 05:46:52.816150+0000 JamkitUITests-Runner[37996:100162] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-30 05:46:52.842933+0000 JamkitUITests-Runner[37996:100164] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-30 05:47:28.250.
+Test Suite 'JamkitUITests.xctest' started at 2026-11-30 05:47:28.252.
+Test Suite 'JamkitUITests' started at 2026-11-30 05:47:28.252.
+Test Case '-[JamkitUITests.JamkitUITests testExplicitAudioRestartRecoversTheSelection]' started.
+    t =     0.00s Start Test at 2026-11-30 05:47:28.254
+    t =     1.11s Set Up
+    t =     1.12s Open dev.jamkit.app
+    t =     1.12s     Launch dev.jamkit.app
+    t =    39.82s         Setting up automation session
+    t =    40.14s         Wait for dev.jamkit.app to idle
+    t =    41.18s Tap "home.play" Button
+    t =    41.18s     Wait for dev.jamkit.app to idle
+    t =    41.19s     Find the "home.play" Button
+    t =    42.59s     Check for interrupting elements affecting "home.play" Button
+    t =    42.85s     Synthesize event
+    t =    43.64s     Wait for dev.jamkit.app to idle
+    t =    43.71s Waiting 5.0s for "audio.restart" Button to exist
+    t =    44.79s     Checking `Expect predicate `existsNoRetry == 1` for object "audio.restart" Button`
+    t =    44.79s         Checking existence of `"audio.restart" Button`
+    t =    44.93s Find the Target Application 'dev.jamkit.app'
+    t =    45.50s Added attachment named 'audio-restart'
+    t =    45.50s Tap "mini.open" Button
+    t =    45.50s     Wait for dev.jamkit.app to idle
+    t =    45.51s     Find the "mini.open" Button
+    t =    45.68s     Check for interrupting elements affecting "mini.open" Button
+    t =    46.34s     Synthesize event
+    t =    46.65s     Wait for dev.jamkit.app to idle
+    t =    46.94s Waiting 5.0s for "now.seek" Slider to exist
+    t =    48.00s     Checking `Expect predicate `existsNoRetry == 1` for object "now.seek" Slider`
+    t =    48.00s         Checking existence of `"now.seek" Slider`
+    t =    48.17s Find the Target Application 'dev.jamkit.app'
+    t =    48.56s Added attachment named 'now-playing-restart'
+    t =    48.56s Tap "audio.restart" Button
+    t =    48.56s     Wait for dev.jamkit.app to idle
+    t =    48.58s     Find the "audio.restart" Button
+    t =    48.67s Requesting snapshot of accessibility hierarchy for app with pid 38821
+/Users/runner/work/jamkit/jamkit/apple/Apps/UITests/JamkitUITests.swift:86: error: -[JamkitUITests.JamkitUITests testExplicitAudioRestartRecoversTheSelection] : Failed to tap "audio.restart" Button: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x60000211bc50>.
+Sparse tree of matches:
+→Application, pid: 38821, label: 'Jamkit'
+  ↳Window (Main)
+    ↳Other
+    ⋅ ↳Other
+    ⋅   ↳Other
+    ⋅     ↳Other
+    ⋅       ↳Other
+    ⋅         ↳Other
+    ⋅           ↳Other
+    ⋅             ↳Other
+    ⋅               ↳ScrollView
+    ⋅                 ↳Other
+    ⋅                   ↳Other
+    ⋅                     ↳Button, identifier: 'audio.restart', label: 'Restart audio'
+    ↳Other
+      ↳Other
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳Other
+                ↳Other
+                  ↳Other
+                    ↳Other
+                      ↳Other
+                        ↳Other
+                          ↳Other
+                            ↳Other
+                              ↳Other
+                                ↳Other
+                                  ↳ScrollView
+                                    ↳Other
+                                      ↳Other
+                                        ↳Button, identifier: 'audio.restart', label: 'Restart audio'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Button from legacy attributes vs PopUpButton from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 14;
+    "XC_kAXXCAttributeElementBaseType" = UIResponder;
+    "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
+    "XC_kAXXCAttributeTraits" = 1108101562369;
+}
+See test report attachments for more detail.
+    t =    51.17s Tear Down
+Test Case '-[JamkitUITests.JamkitUITests testExplicitAudioRestartRecoversTheSelection]' failed (57.227 seconds).
+Test Case '-[JamkitUITests.JamkitUITests testLocalPlayerControlsAndNowPlaying]' started.
+    t =     0.00s Start Test at 2026-11-30 05:48:25.483
+    t =     0.10s Set Up
+    t =     0.11s Open dev.jamkit.app
+    t =     0.11s     Launch dev.jamkit.app
+    t =     0.11s         Terminate dev.jamkit.app:38821
+    t =    10.52s         Setting up automation session
+    t =    12.37s         Wait for dev.jamkit.app to idle
+    t =    13.87s Waiting 5.0s for "home.play" Button to exist
+    t =    14.88s     Checking `Expect predicate `existsNoRetry == 1` for object "home.play" Button`
+    t =    14.88s         Checking existence of `"home.play" Button`
+    t =    15.07s Find the Target Application 'dev.jamkit.app'
+    t =    15.21s Added attachment named 'home'
+    t =    15.21s Pressing Home button
+    t =    15.76s Open dev.jamkit.app
+    t =    15.76s     Activate dev.jamkit.app
+    t =    17.11s         Wait for dev.jamkit.app to idle
+    t =    17.59s Waiting 5.0s for "home.play" Button to exist
+    t =    18.67s     Checking `Expect predicate `existsNoRetry == 1` for object "home.play" Button`
+    t =    18.67s         Checking existence of `"home.play" Button`
+    t =    19.80s Checking `Expect predicate `enabled == 1` for object "home.play" Button`
+    t =    19.80s     Find the "home.play" Button
+    t =    19.83s Find the Target Application 'dev.jamkit.app'
+    t =    20.02s Added attachment named 'home-foreground'
+    t =    20.02s Tap "home.play" Button
+    t =    20.02s     Wait for dev.jamkit.app to idle
+    t =    20.02s     Find the "home.play" Button
+    t =    20.06s     Check for interrupting elements affecting "home.play" Button
+    t =    20.10s     Synthesize event
+    t =    20.42s     Wait for dev.jamkit.app to idle
+    t =    20.42s Waiting 5.0s for "mini.play" Button to exist
+    t =    21.47s     Checking `Expect predicate `existsNoRetry == 1` for object "mini.play" Button`
+    t =    21.47s         Checking existence of `"mini.play" Button`
+    t =    22.57s Checking `Expect predicate `label == "Pause"` for object "mini.play" Button`
+    t =    22.58s     Find the "mini.play" Button
+    t =    23.68s Checking `Expect predicate `value == "Playing on this device"` for object "mini.open" Button`
+    t =    23.68s     Find the "mini.open" Button
+    t =    23.78s Tap "mini.open" Button
+    t =    23.78s     Wait for dev.jamkit.app to idle
+    t =    23.79s     Find the "mini.open" Button
+    t =    23.82s     Check for interrupting elements affecting "mini.open" Button
+    t =    23.92s     Synthesize event
+    t =    24.25s     Wait for dev.jamkit.app to idle
+    t =    24.59s Waiting 5.0s for "now.seek" Slider to exist
+    t =    25.68s     Checking `Expect predicate `existsNoRetry == 1` for object "now.seek" Slider`
+    t =    25.68s         Checking existence of `"now.seek" Slider`
+    t =    26.02s Find the Target Application 'dev.jamkit.app'
+    t =    26.17s Added attachment named 'now-playing'
+    t =    26.18s Set normalized position of "now.seek" Slider to 0.50
+    t =    26.18s     Wait for dev.jamkit.app to idle
+    t =    26.18s     Find the "now.seek" Slider
+    t =    26.36s     Check for interrupting elements affecting "now.seek" Slider
+    t =    26.48s     Synthesize event
+    t =    27.34s     Wait for dev.jamkit.app to idle
+    t =    28.40s Checking `Expect predicate `value BEGINSWITH "0:1"` for object "now.seek" Slider`
+    t =    28.40s     Find the "now.seek" Slider
+    t =    28.45s Tap "now.play" Button
+    t =    28.45s     Wait for dev.jamkit.app to idle
+    t =    28.45s     Find the "now.play" Button
+    t =    28.51s     Check for interrupting elements affecting "now.play" Button
+    t =    28.56s     Synthesize event
+    t =    28.87s     Wait for dev.jamkit.app to idle
+    t =    28.88s Find the "now.play" Button
+    t =    28.95s Tap "Done" Button
+    t =    28.95s     Wait for dev.jamkit.app to idle
+    t =    28.95s     Find the "Done" Button
+    t =    29.03s     Check for interrupting elements affecting "Done" Button
+    t =    29.06s     Synthesize event
+    t =    29.39s     Wait for dev.jamkit.app to idle
+    t =    29.78s Waiting 5.0s for "mini.open" Button to exist
+    t =    30.80s     Checking `Expect predicate `existsNoRetry == 1` for object "mini.open" Button`
+    t =    30.80s         Checking existence of `"mini.open" Button`
+    t =    30.85s Find the "mini.play" Button
+    t =    30.89s Tap "Next demo" Button
+    t =    30.89s     Wait for dev.jamkit.app to idle
+    t =    30.89s     Find the "Next demo" Button
+    t =    30.93s     Check for interrupting elements affecting "forward.end.fill" Button
+    t =    30.99s     Synthesize event
+    t =    31.31s     Wait for dev.jamkit.app to idle
+    t =    31.31s Waiting 5.0s for "Now Playing, Blue hour" Button to exist
+    t =    32.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Now Playing, Blue hour" Button`
+    t =    32.33s         Checking existence of `"Now Playing, Blue hour" Button`
+    t =    32.39s Find the "mini.play" Button
+    t =    32.43s Tear Down
+Test Case '-[JamkitUITests.JamkitUITests testLocalPlayerControlsAndNowPlaying]' passed (32.760 seconds).
+Test Case '-[JamkitUITests.JamkitUITests testSearchAndSavedLibrary]' started.
+    t =     0.00s Start Test at 2026-11-30 05:48:58.242
+    t =     0.08s Set Up
+    t =     0.08s Open dev.jamkit.app
+    t =     0.08s     Launch dev.jamkit.app
+    t =     0.08s         Terminate dev.jamkit.app:39071
+    t =     2.85s         Setting up automation session
+    t =     4.67s         Wait for dev.jamkit.app to idle
+    t =     6.27s Tap "Save Copper lines" Button
+    t =     6.27s     Wait for dev.jamkit.app to idle
+    t =     6.27s     Find the "Save Copper lines" Button
+    t =     6.37s     Check for interrupting elements affecting "heart" Button
+    t =     6.41s     Synthesize event
+    t =     6.70s     Wait for dev.jamkit.app to idle
+    t =     6.71s Get all elements bound by index for: Elements matching predicate '"Library" IN identifiers'
+    t =     6.77s Get all elements bound by index for: Elements matching predicate '"Library" IN identifiers'
+    t =     6.80s Get all elements bound by index for: Elements matching predicate '"Library" IN identifiers'
+    t =     6.82s Find the "Library" Button
+    t =     6.85s Tap "Library" Button
+    t =     6.85s     Wait for dev.jamkit.app to idle
+    t =     6.85s     Find the "Library" Button
+    t =     6.89s     Check for interrupting elements affecting "Library" Button
+    t =     6.95s     Synthesize event
+    t =     7.26s     Wait for dev.jamkit.app to idle
+    t =     7.84s Waiting 5.0s for "Library" NavigationBar to exist
+    t =     8.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Library" NavigationBar`
+    t =     8.88s         Checking existence of `"Library" NavigationBar`
+    t =     8.94s Waiting 5.0s for "Play Copper lines" Button to exist
+    t =     9.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Play Copper lines" Button`
+    t =     9.97s         Checking existence of `"Play Copper lines" Button`
+    t =    10.02s Get all elements bound by index for: Elements matching predicate '"Search" IN identifiers'
+    t =    10.04s Get all elements bound by index for: Elements matching predicate '"Search" IN identifiers'
+    t =    10.05s Get all elements bound by index for: Elements matching predicate '"Search" IN identifiers'
+    t =    10.07s Find the "Search" Button
+    t =    10.09s Tap "magnifyingglass" Button
+    t =    10.09s     Wait for dev.jamkit.app to idle
+    t =    10.10s     Find the "magnifyingglass" Button
+    t =    10.13s     Check for interrupting elements affecting "magnifyingglass" Button
+    t =    10.15s     Synthesize event
+    t =    10.44s     Wait for dev.jamkit.app to idle
+    t =    11.04s Waiting 5.0s for "Search" NavigationBar to exist
+    t =    12.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Search" NavigationBar`
+    t =    12.05s         Checking existence of `"Search" NavigationBar`
+    t =    12.11s Waiting 5.0s for SearchField (First Match) to exist
+    t =    13.12s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    13.12s         Checking existence of `SearchField (First Match)`
+    t =    13.15s Tap SearchField (First Match)
+    t =    13.15s     Wait for dev.jamkit.app to idle
+    t =    13.16s     Find the SearchField (First Match)
+    t =    13.21s     Check for interrupting elements affecting "Search original demos" SearchField
+    t =    13.25s     Synthesize event
+    t =    13.55s     Wait for dev.jamkit.app to idle
+    t =    15.58s Type 'not-a-demo' into "Search original demos" SearchField
+    t =    15.58s     Wait for dev.jamkit.app to idle
+    t =    15.69s     Find the "Search original demos" SearchField
+    t =    16.59s     Check for interrupting elements affecting "Search original demos" SearchField
+    t =    16.67s     Synthesize event
+    t =    17.12s     Wait for dev.jamkit.app to idle
+    t =    17.12s Waiting 5.0s for StaticText (First Match) to exist
+    t =    18.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.12s         Checking existence of `StaticText (First Match)`
+    t =    18.22s Find the Target Application 'dev.jamkit.app'
+    t =    18.33s Added attachment named 'search-empty'
+    t =    18.33s Tear Down
+Test Case '-[JamkitUITests.JamkitUITests testSearchAndSavedLibrary]' passed (18.654 seconds).
+Test Suite 'JamkitUITests' failed at 2026-11-30 05:49:16.896.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 108.641 (108.644) seconds
+Test Suite 'JamkitUITests.xctest' failed at 2026-11-30 05:49:16.896.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 108.641 (108.645) seconds
+Test Suite 'All tests' failed at 2026-11-30 05:49:16.897.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 108.641 (108.646) seconds
+2026-11-30 05:49:57.589 xcodebuild[35802:92102] [MT] IDETestOperationsObserverDebug: 293.712 elapsed -- Testing started completed.
+2026-11-30 05:49:57.589 xcodebuild[35802:92102] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 05:49:57.589 xcodebuild[35802:92102] [MT] IDETestOperationsObserverDebug: 293.712 sec, +293.712 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/jamkit-iphone.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

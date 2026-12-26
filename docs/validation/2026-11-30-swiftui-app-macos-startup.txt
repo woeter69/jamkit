@@ -1,0 +1,4 @@
+Jamkit render: application initialized
+Sampling process 15606 for 2 seconds with 1 millisecond of run time between samples
+Sampling completed, processing symbols...
+Sample analysis of process 15606 written to file /Users/runner/work/_temp/jamkit-macos-light.sample.txt
