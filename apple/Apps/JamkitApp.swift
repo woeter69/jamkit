@@ -41,6 +41,12 @@ import SwiftUI
             window.center()
             window.setFrameAutosaveName("JamkitMainWindow")
             window.delegate = self
+            #if DEBUG
+                let arguments = ProcessInfo.processInfo.arguments
+                if arguments.contains("--ui-testing") && arguments.contains("--render") {
+                    window.appearance = NSAppearance(named: arguments.contains("--dark") ? .darkAqua : .aqua)
+                }
+            #endif
             self.window = window
             showMainWindow()
             #if DEBUG
@@ -55,11 +61,17 @@ import SwiftUI
         }
         func windowWillClose(_ notification: Notification) { player.pause() }
         func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+            if player.phase == .closed { return .terminateNow }
             guard !quitting else { return .terminateLater }
             quitting = true
             player.pause()
             Task {
                 await player.close()
+                #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("--render") {
+                        FileHandle.standardError.write(Data("Jamkit render: player closed\n".utf8))
+                    }
+                #endif
                 sender.reply(toApplicationShouldTerminate: true)
             }
             return .terminateLater
@@ -167,12 +179,19 @@ import SwiftUI
                     }
                     try data.write(to: URL(fileURLWithPath: arguments[index + 1]))
                     FileHandle.standardError.write(Data("Jamkit render: capture saved\n".utf8))
-                    NSApplication.shared.terminate(nil)
+                    requestTermination()
                 } catch {
                     FileHandle.standardError.write(Data("Jamkit render failed: \(error)\n".utf8))
-                    NSApplication.shared.terminate(nil)
+                    requestTermination()
                 }
             #endif
         }
+        #if os(macOS)
+            private func requestTermination() {
+                RunLoop.main.perform(inModes: [.common]) {
+                    MainActor.assumeIsolated { NSApplication.shared.terminate(nil) }
+                }
+            }
+        #endif
     #endif
 }

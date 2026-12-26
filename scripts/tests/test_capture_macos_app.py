@@ -79,6 +79,15 @@ class CaptureTests(unittest.TestCase):
             capture.sample_and_stop(self.bundle / "Contents/MacOS/Jamkit", self.output, None, {421})
             kill.assert_called_once_with(422, signal.SIGKILL)
 
+    def test_sampling_timeout_still_stops_matching_pids(self):
+        with patch.object(capture, "running_pids", side_effect=[{421, 422}, {421, 422}, {422}]), \
+                patch.object(capture.subprocess, "run", side_effect=subprocess.TimeoutExpired("sample", 20)), \
+                patch.object(capture.os, "kill") as kill:
+            capture.sample_and_stop(self.bundle / "Contents/MacOS/Jamkit", self.output, None)
+            self.assertEqual(kill.call_count, 2)
+            kill.assert_any_call(421, signal.SIGKILL)
+            kill.assert_any_call(422, signal.SIGKILL)
+
     def test_process_match_is_anchored_to_the_exact_executable(self):
         with patch.object(capture.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "421\n", "")) as run:
             self.assertEqual(self.find_pids(self.bundle / "Contents/MacOS/Jamkit"), {421})

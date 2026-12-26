@@ -25,9 +25,12 @@ def sample_and_stop(executable, output, log, ignored_pids=frozenset()):
     for pid in running_pids(executable).difference(ignored_pids):
         try:
             subprocess.run(
-                ["/usr/bin/sample", str(pid), "2", "1", "-file", str(output.with_suffix(f".sample-{pid}.txt"))],
-                stdout=log, stderr=subprocess.STDOUT, timeout=10, check=False,
+                ["/usr/bin/sample", str(pid), "1", "1", "-file", str(output.with_suffix(f".sample-{pid}.txt"))],
+                stdout=log, stderr=subprocess.STDOUT, timeout=20, check=False,
             )
+        except subprocess.TimeoutExpired:
+            if log is not None:
+                log.write(f"Sampling process {pid} timed out\n")
         finally:
             # Recheck identity after sampling; never kill a reused or unrelated PID.
             if pid in running_pids(executable):
